@@ -16,7 +16,7 @@ import Avatar from '@mui/material/Avatar'
 
 import IconButton from '@mui/material/IconButton';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import TwitterIcon from '@mui/icons-material/Twitter';
+import XIcon from '@mui/icons-material/X';
 import HttpIcon from '@mui/icons-material/Http';
 import GitHubIcon from '@mui/icons-material/GitHub';
 
@@ -60,8 +60,8 @@ export default function AboutUs({contributors}) {
                     <IconButton href="https://www.linkedin.com/in/sebbarbier/">
                       <LinkedInIcon />
                     </IconButton>
-                    <IconButton href="https://twitter.com/SebBarbier">
-                      <TwitterIcon />
+                    <IconButton href="https://x.com/SebBarbier">
+                      <XIcon />
                     </IconButton>
                     <IconButton href="https://github.com/sebastienbarbier/">
                       <GitHubIcon />
@@ -113,7 +113,7 @@ export default function AboutUs({contributors}) {
         </Grid>
 
         <h2>Contact</h2>
-        <p>If you have any questions or need assistance, please don't hesitate to reach out to us. You can contact us by <a href="mailto:contact@seven23.io">email</a> or <a target="_blank" href="https://twitter.com/Seven23_app">twitter</a>, and we will do our best to get back to you as soon as possible.</p>
+        <p>If you have any questions or need assistance, please don't hesitate to reach out to us. You can contact us by <a href="mailto:contact@seven23.io">email</a> or <a target="_blank" href="https://x.com/Seven23_app">x</a>, and we will do our best to get back to you as soon as possible.</p>
       </Container>
     </Layout>
   )

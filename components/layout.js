@@ -158,8 +158,8 @@ export default function Layout({ children, home }) {
                     </ListItemButton>
                   </ListItem>
                   <ListItem disablePadding>
-                    <ListItemButton dense={true} component={Link} href="https://twitter.com/seven23_app">
-                      <ListItemText primary="Twitter"/>
+                    <ListItemButton dense={true} component={Link} href="https://x.com/seven23_app">
+                      <ListItemText primary="X"/>
                     </ListItemButton>
                   </ListItem>
                 </List>
@@ -181,14 +181,14 @@ export default function Layout({ children, home }) {
                 </List>
               </nav>
             </Grid>
-            <Grid item xs={6} sm={3} alignItems="flex-end">
+            <Grid container item xs={6} sm={3} alignItems="flex-end">
               <p style={{ fontSize: '0.9em', textAlign: 'right', fontStyle: 'italic', fontWeight: 300 }}>Developed by<br />
                 <Link href="https://sebastienbarbier.com">
                   <img src="/images/svg/sebastienbarbier_logo.svg" alt="sebastienbarbier logo" style={{ height: '1.4em' }} />
                 </Link>
               </p>
             </Grid>
-            <Grid item xs={12}>
+            <Grid item xs={12} sx={{ pt: 2, pb: 2 }}>
               <Typography style={{ textAlign: 'center', fontSize: '0.9em', paddingTop: 4, paddingBottom: 4 }}>{year} - Seven23</Typography>
             </Grid>
           </Grid>

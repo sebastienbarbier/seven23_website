@@ -13,7 +13,7 @@ import Paper from '@mui/material/Paper'
 import Divider from '@mui/material/Divider'
 import Typography from '@mui/material/Typography'
 
-import TwitterIcon from '@mui/icons-material/Twitter';
+import XIcon from '@mui/icons-material/X';
 import BugReportIcon from '@mui/icons-material/BugReport';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import HttpIcon from '@mui/icons-material/Http';
@@ -126,7 +126,7 @@ export default function Resources({ terms }) {
             <p>Latest news are share on the blog or on the  Twitter feed.</p>
             <Stack direction={{xs: 'column', lg: "row"}} alignItems="flex-start" spacing={0.5}>
               <Button href="https://blog.seven23.io">Blog</Button>
-              <Button href="https://twitter.com/seven23_app" startIcon={<TwitterIcon />}>Twitter</Button>
+              <Button href="https://x.com/seven23_app" startIcon={<XIcon />}>X</Button>
             </Stack>
             <h4>System status</h4>
             <p>This page displays the live status of seven23's services</p>

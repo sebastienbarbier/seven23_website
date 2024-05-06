@@ -1,14 +1,7 @@
-import Head from 'next/head'
-import Link from 'next/link'
-
 import * as React from 'react';
 import Stack from '@mui/material/Stack';
-import Button from '@mui/material/Button';
 
 import Layout, { siteTitle } from '../components/layout'
-import Date from '../components/date'
-
-import utilStyles from '../styles/utils.module.css'
 
 import Container from '@mui/material/Container'
 import Grid from '@mui/material/Grid'
@@ -16,6 +9,7 @@ import Paper from '@mui/material/Paper'
 import Typography from '@mui/material/Typography'
 import Divider from '@mui/material/Divider'
 
+import Head from 'next/head';
 import Box from '@mui/material/Box';
 
 import Avatar from '@mui/material/Avatar'
@@ -30,6 +24,9 @@ export default function AboutUs({contributors}) {
 
   return (
     <Layout>
+      <Head>
+        <title>Seven23 - About us</title>
+      </Head>
       <Container>
 
         <h2>About us</h2>

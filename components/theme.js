@@ -1,5 +1,5 @@
 import { createTheme } from '@mui/material/styles';
-import { cyan, orange, green, blue, red, blueGrey, indigo, pink, brown } from '@mui/material/colors';
+import { blue, red } from '@mui/material/colors';
 
 
 // Create a theme instance.

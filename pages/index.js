@@ -1,24 +1,15 @@
-import Head from 'next/head'
-import Link from 'next/link'
-
 import * as React from 'react';
 import Stack from '@mui/material/Stack';
 
 import Layout, { siteTitle } from '../components/layout'
-import Date from '../components/date'
 
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import Paper from '@mui/material/Paper';
 import FormatQuoteIcon from '@mui/icons-material/FormatQuote';
-
-import EnhancedEncryptionIcon from '@mui/icons-material/EnhancedEncryption';
-import DevicesIcon from '@mui/icons-material/Devices';
-import SummarizeIcon from '@mui/icons-material/Summarize';
-
+import Head from 'next/head';
 import Avatar from '@mui/material/Avatar';
 
 import theme from '../components/theme';
@@ -58,6 +49,9 @@ const styles = {
 export default function Home() {
   return (
     <Layout home>
+      <Head>
+        <title>Seven23 - Budget app</title>
+      </Head>
       <Container>
         <Box sx={{ 
           maxHeight: 660, 

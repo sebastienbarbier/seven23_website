@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 
 import Head from 'next/head'
 import styles from './layout.module.scss'
-import utilStyles from '../styles/utils.module.css'
-import Link from 'next/link'
 
 import Typography from '@mui/material/Typography';
 
@@ -15,9 +13,6 @@ import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 
 import Drawer from '@mui/material/Drawer';
-
-import Divider from '@mui/material/Divider';
-import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
 
 import List from '@mui/material/List';
 import ListItem from '@mui/material/ListItem';
@@ -43,7 +38,7 @@ export default function Layout({ children, home }) {
         <meta name="description" content="Fully manual budget app to track your expenses. Completely opensource, with privacy by design." />
       </Head>
       <header>
-        <Container justifyContent="space-between" alignItems="center">
+        <Container>
           <Stack container direction="row" justifyContent="space-between" alignItems="center">
             <a href="/" className={styles.title}>
               <h1><img src="/images/svg/seven23_logo.svg" alt="Seven23 logo" /> <img src="/images/svg/seven23.svg" alt="Seven23" style={{ height: 28, marginTop: 2 }} /></h1>

@@ -1,9 +1,7 @@
 import * as React from 'react';
 import Document, { Html, Head, Main, NextScript } from 'next/document';
 import createEmotionServer from '@emotion/server/create-instance';
-import theme from '../components/theme';
 import createEmotionCache from '../components/createEmotionCache';
-import CssBaseline from '@mui/material/CssBaseline'
   
 const name = 'Seven23'
 export const siteTitle = 'Seven23 - Blog'
@@ -13,7 +11,6 @@ export default class MyDocument extends Document {
         return (
             <Html lang="en">
                 <Head>
-                    <title>Seven23 - Budget app</title>
                     <meta name="description" content="Fully manual budget app to track your expenses. Completely opensource, with privacy by design." />
                     {/* PWA primary color */}
                     <link rel="shortcut icon" type="image/svg" href="/favicon.svg" />

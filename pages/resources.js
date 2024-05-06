@@ -1,16 +1,11 @@
-import Head from 'next/head'
-import Link from 'next/link'
-
 import * as React from 'react';
 import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 
 import { styled } from '@mui/material/styles';
 
+import Head from 'next/head';
 import Layout, { siteTitle } from '../components/layout'
-import Date from '../components/date'
-
-import utilStyles from '../styles/utils.module.css'
 
 import Container from '@mui/material/Container'
 import Grid from '@mui/material/Grid'
@@ -48,6 +43,9 @@ const Accordion = styled((props) => (
 export default function Resources({ terms }) {
   return (
     <Layout>
+      <Head>
+        <title>Seven23 - Resources</title>
+      </Head>
       <Container>
         <h2>Resources</h2>
 

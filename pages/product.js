@@ -1,6 +1,3 @@
-import Head from 'next/head'
-import Link from 'next/link'
-
 import { useEffect } from 'react'
 
 import * as React from 'react';
@@ -8,20 +5,17 @@ import Stack from '@mui/material/Stack';
 import Button from '@mui/material/Button';
 
 import Layout, { siteTitle } from '../components/layout'
-import Date from '../components/date'
-
-import utilStyles from '../styles/utils.module.css'
 
 import Container from '@mui/material/Container'
 import Grid from '@mui/material/Grid'
 
 import Typography from '@mui/material/Typography'
 import Paper from '@mui/material/Paper'
-import Divider from '@mui/material/Divider'
 
 import FormatQuoteIcon from '@mui/icons-material/FormatQuote';
 
 import theme from '../components/theme';
+import Head from 'next/head';
 
 const styles = {
   headline: {
@@ -109,6 +103,9 @@ export default function Product() {
 
   return (
     <Layout>
+      <Head>
+        <title>Seven23 - Product</title>
+      </Head>
       <Container>
         <Typography variant="h1" sx={styles.headline}>What gets measured,<br/>gets managed.</Typography>
         <div style={styles.wrapper} id="devices" className={'hidden'}>

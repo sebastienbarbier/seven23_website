@@ -1,16 +1,10 @@
-import Head from 'next/head'
-import Link from 'next/link'
-
 import * as React from 'react';
-import Stack from '@mui/material/Stack';
-import Button from '@mui/material/Button';
 
 import Layout, { siteTitle } from '../components/layout'
-import Date from '../components/date'
 
 import { getTermsData } from '../lib/posts'
-import utilStyles from '../styles/utils.module.css'
 
+import Head from 'next/head';
 import Container from '@mui/material/Container'
 
 export async function getStaticProps() {
@@ -25,6 +19,9 @@ export async function getStaticProps() {
 export default function Terms({ terms }) {
   return (
     <Layout>
+      <Head>
+        <title>Seven23 - Terms and conditions</title>
+      </Head>
       <Container>
 
         { terms ? <div dangerouslySetInnerHTML={{__html: terms.terms_and_conditions}}></div> : <div></div> }

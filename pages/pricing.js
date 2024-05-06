@@ -1,16 +1,9 @@
-import Head from 'next/head'
-import Link from 'next/link'
-
 import * as React from 'react';
 import Stack from '@mui/material/Stack';
-import Button from '@mui/material/Button';
 
 import { getTermsData } from '../lib/posts'
 
 import Layout, { siteTitle } from '../components/layout'
-import Date from '../components/date'
-
-import utilStyles from '../styles/utils.module.css'
 
 import Container from '@mui/material/Container'
 import Grid from '@mui/material/Grid'
@@ -24,6 +17,7 @@ import Divider from '@mui/material/Divider';
 import Paper from '@mui/material/Paper';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 
+import Head from 'next/head';
 import theme from '../components/theme';
 
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
@@ -55,6 +49,9 @@ const FAQ = [
 export default function Pricing({ terms }) {
   return (
     <Layout>
+      <Head>
+        <title>Seven23 - Pricing</title>
+      </Head>
       <Container>
         <Grid container spacing={4} alignItems="center" justifyContent="space-around" sx={{ pt: 3, pb: 6}}>
           <Grid item xs={12} md={5} lg={4}>

@@ -79,7 +79,7 @@ export default function AboutUs({contributors}) {
         <h3>Contributors</h3>
 
         <Grid container spacing={4}>
-          <Grid item xs={12} md={4}>
+          <Grid item xs={12} md={4} sx={{ pr: 2 }}>
             <p>Thanks to the contributors who helped improving this project.</p>
           </Grid>
           <Divider orientation="vertical" flexItem />

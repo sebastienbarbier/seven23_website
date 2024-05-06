@@ -53,8 +53,8 @@ export default function Home() {
       <Head>
         <title>Seven23 - Budget app</title>
       </Head>
-      <Container>
-        <Box sx={{ 
+      <Box>
+        <Container sx={{ 
           maxHeight: 660, 
           display: 'flex', 
           alignItems: 'center',
@@ -86,7 +86,7 @@ export default function Home() {
             </Box>
 
           </Stack>
-        </Box>
+        </Container>
 
         <Grid container spacing={2} mt={theme.spacing(4)}>
           <Grid item xs={12}>
@@ -136,7 +136,7 @@ export default function Home() {
             }}>Our app is very easy to try out - you can use it directly in your browser without needing to create an account.<br/>If you like it, you can at any time sign up, select a subscription plan, and start syncing your data.</Typography>
           <Link href="https://app.seven23.io"><Button style={{ marginTop: theme.spacing(4) }} variant="contained" disableElevation>Try it now</Button></Link>
         </Stack>
-      </Container>
+      </Box>
     </Layout>
   )
 }

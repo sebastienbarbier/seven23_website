@@ -112,13 +112,14 @@ export default function Home() {
               />
               <div>
                 <p><FormatQuoteIcon fontSize="large" style={{ float: 'left', marginRight: 10 }} />"I started this project in April 2011 as a way to track my expenses more efficiently. At the time, I was earning a relatively low salary of 723€ and needed to be mindful of my spending. This project began as a personal tool, but as I used it more and more, I realized that it could be helpful to others as well. As a result, I put in the time and effort to turn it into a SaaS application that could be used by a wider audience. I continue to use this tool on a daily basis and don't see myself stopping anytime soon.</p>
+                <Avatar
+                  alt="Sébastien Barbier"
+                  src="/images/avatar/sebastienbarbier_profile_256.jpg"
+                  sx={{ width: '2em', height: '2em', marginRight: 2 ,display: { xs: 'flex', md: 'none'} }}
+                />               
                 <Typography variant="body2" display="flex" gutterBottom sx={{ alignItems: 'center'}}>
-                  <Avatar
-                    alt="Sébastien Barbier"
-                    src="/images/avatar/sebastienbarbier_profile_256.jpg"
-                    sx={{ width: '2em', height: '2em', marginRight: 2 ,display: { xs: 'flex', md: 'none'} }}
-                  />
-                  <strong>Sébastien Barbier</strong>, Founder.</Typography>
+                  <strong>Sébastien Barbier</strong>, Founder.
+                </Typography>
               </div>
             </Stack>
             <Stack direction="row" alignItems="center" justifyContent="center" style={{ marginTop: theme.spacing(4) }}>

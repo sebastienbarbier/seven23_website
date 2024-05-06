@@ -9,7 +9,7 @@ import Paper from '@mui/material/Paper'
 import Typography from '@mui/material/Typography'
 import Divider from '@mui/material/Divider'
 
-import Head from 'next/head';
+import Head from 'next/head'; 
 import Box from '@mui/material/Box';
 
 import Avatar from '@mui/material/Avatar'

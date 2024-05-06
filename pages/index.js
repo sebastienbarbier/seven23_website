@@ -1,7 +1,7 @@
 import * as React from 'react';
 import Stack from '@mui/material/Stack';
 
-import Layout, { siteTitle } from '../components/layout'
+import Layout from '../components/layout'
 
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
@@ -10,6 +10,7 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import FormatQuoteIcon from '@mui/icons-material/FormatQuote';
 import Head from 'next/head';
+import Link from 'next/link';
 import Avatar from '@mui/material/Avatar';
 
 import theme from '../components/theme';
@@ -68,7 +69,7 @@ export default function Home() {
             <div id="title_text">
               <Stack direction="column" alignItems="flex-start" justifyContent="flex-start" spacing={2}>
                 <Typography variant="h5" gutterBottom>Fully manual budget app to track personal expenses.<br />Completely <strong>opensource</strong>, with <strong>privacy by design</strong>.</Typography>
-                <Button href="https://app.seven23.io" variant="contained" disableElevation>Launch app</Button>
+                <Link href="https://app.seven23.io"><Button variant="contained" disableElevation>Launch app</Button></Link>
                 <Typography variant="subtitle2" gutterBottom>Try it now — No account needed</Typography> 
               </Stack>
             </div>
@@ -93,7 +94,7 @@ export default function Home() {
           </Grid>
 
           <Grid item xs={12} container direction="column" justifyContent="center" alignItems="center"  mt={theme.spacing(1)}>
-            <Button href="/product" style={{float: 'right' }} variant="outlined" disableElevation>See all features</Button>
+            <Link href="/product"><Button style={{float: 'right' }} variant="outlined" disableElevation>See all features</Button></Link>
           </Grid>
         </Grid>
 
@@ -121,7 +122,7 @@ export default function Home() {
               </div>
             </Stack>
             <Stack direction="row" alignItems="center" justifyContent="center" style={{ marginTop: theme.spacing(4) }}>
-              <Button href="/about-us" variant="outlined" disableElevation>More about us</Button>
+              <Link href="/about-us"><Button variant="outlined" disableElevation>More about us</Button></Link>
             </Stack>
           </Grid>
         </Grid>
@@ -132,7 +133,7 @@ export default function Home() {
             sx={{ 
               textAlign: { sm: 'justify', md: 'center'}
             }}>Our app is very easy to try out - you can use it directly in your browser without needing to create an account.<br/>If you like it, you can at any time sign up, select a subscription plan, and start syncing your data.</Typography>
-          <Button style={{ marginTop: theme.spacing(4) }} href="https://app.seven23.io" variant="contained" disableElevation>Try it now</Button>
+          <Link href="https://app.seven23.io"><Button style={{ marginTop: theme.spacing(4) }} variant="contained" disableElevation>Try it now</Button></Link>
         </Stack>
       </Container>
     </Layout>

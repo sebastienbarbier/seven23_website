@@ -2,16 +2,12 @@ import * as React from 'react';
 import Document, { Html, Head, Main, NextScript } from 'next/document';
 import createEmotionServer from '@emotion/server/create-instance';
 import createEmotionCache from '../components/createEmotionCache';
-  
-const name = 'Seven23'
-export const siteTitle = 'Seven23 - Blog'
 
 export default class MyDocument extends Document {
     render() {
         return (
             <Html lang="en">
                 <Head>
-                    <meta name="description" content="Fully manual budget app to track your expenses. Completely opensource, with privacy by design." />
                     {/* PWA primary color */}
                     <link rel="shortcut icon" type="image/svg" href="/favicon.svg" />
                     {/* Inject MUI styles first to match with the prepend: true configuration. */}

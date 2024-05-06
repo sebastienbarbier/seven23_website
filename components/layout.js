@@ -22,8 +22,7 @@ import ListItemText from '@mui/material/ListItemText';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 
-const name = 'Seven23'
-export const siteTitle = 'Seven23 - Blog'
+import Link from 'next/link'
 
 export default function Layout({ children, home }) {
 
@@ -40,14 +39,14 @@ export default function Layout({ children, home }) {
       <header>
         <Container>
           <Stack container direction="row" justifyContent="space-between" alignItems="center">
-            <a href="/" className={styles.title}>
-              <h1><img src="/images/svg/seven23_logo.svg" alt="Seven23 logo" /> <img src="/images/svg/seven23.svg" alt="Seven23" style={{ height: 28, marginTop: 2 }} /></h1>
-            </a>
+            <Link href="/">
+              <h1 className={styles.title}><img src="/images/svg/seven23_logo.svg" alt="Seven23 logo" /> <img src="/images/svg/seven23.svg" alt="Seven23" style={{ height: 28, marginTop: 2 }} /></h1>
+            </Link>
             <Stack direction="row" alignItems="center" spacing={2} display={{ xs: 'none', md: 'flex' }}>
-              <Button href="/product">Product</Button>
-              <Button href="/pricing">Pricing</Button>
-              <Button href="/resources">Resources</Button>
-              <Button href="/about-us">About us</Button>
+              <Link href="/product"><Button>Product</Button></Link>
+              <Link href="/pricing"><Button>Pricing</Button></Link>
+              <Link href="/about-us"><Button>About us</Button></Link>
+              <Link href="/resources"><Button>Resources</Button></Link>
             </Stack>
 
             <Box  display={{ xs: 'flex', md: 'none' }}>
@@ -108,60 +107,39 @@ export default function Layout({ children, home }) {
               <nav>
                 <List>
                   <ListItem disablePadding>
-                    <ListItemButton dense={true} component="a" href="/">
-                      <ListItemText primary="Home"/>
-                    </ListItemButton>
+                    <Link href="/">
+                      <ListItemButton dense={true}>
+                        <ListItemText primary="Home"/>
+                      </ListItemButton>
+                    </Link>
                   </ListItem>
                   <ListItem disablePadding>
-                    <ListItemButton dense={true} component="a" href="/product">
-                      <ListItemText primary="Product"/>
-                    </ListItemButton>
+                    <Link href="/product">
+                      <ListItemButton dense={true}>
+                        <ListItemText primary="Product"/>
+                      </ListItemButton>
+                    </Link>
                   </ListItem>
                   <ListItem disablePadding>
-                    <ListItemButton dense={true} component="a" href="/pricing">
-                      <ListItemText primary="Pricing"/>
-                    </ListItemButton>
+                    <Link href="/pricing">
+                      <ListItemButton dense={true}>
+                        <ListItemText primary="Pricing"/>
+                      </ListItemButton>
+                    </Link>
                   </ListItem>
                   <ListItem disablePadding>
-                    <ListItemButton dense={true} component="a" href="/resources">
-                      <ListItemText primary="Resources"/>
-                    </ListItemButton>
+                    <Link href="/resources">
+                      <ListItemButton dense={true}>
+                        <ListItemText primary="Resources"/>
+                      </ListItemButton>
+                    </Link>
                   </ListItem>
                   <ListItem disablePadding>
-                    <ListItemButton dense={true} component="a" href="/about-us">
-                      <ListItemText primary="About us"/>
-                    </ListItemButton>
-                  </ListItem>
-                </List>
-              </nav>
-            </Grid>
-            <Grid item xs={6} sm={3}>
-              <nav>
-                <List>
-                  <ListItem disablePadding>
-                    <ListItemButton dense={true} component="a" href="https://github.com/sebastienbarbier/seven23">
-                      <ListItemText primary="Github"/>
-                    </ListItemButton>
-                  </ListItem>
-                  <ListItem disablePadding>
-                    <ListItemButton dense={true} component="a" href="https://seven23.readthedocs.io/en/latest/">
-                      <ListItemText primary="Documentation"/>
-                    </ListItemButton>
-                  </ListItem>
-                  <ListItem disablePadding>
-                    <ListItemButton dense={true} component="a" href="https://blog.seven23.io/">
-                      <ListItemText primary="Blog"/>
-                    </ListItemButton>
-                  </ListItem>
-                  <ListItem disablePadding>
-                    <ListItemButton dense={true} component="a" href="https://status.seven23.io/">
-                      <ListItemText primary="Status"/>
-                    </ListItemButton>
-                  </ListItem>
-                  <ListItem disablePadding>
-                    <ListItemButton dense={true} component="a" href="https://twitter.com/seven23_app">
-                      <ListItemText primary="Twitter"/>
-                    </ListItemButton>
+                    <Link href="/about-us">
+                      <ListItemButton dense={true}>
+                        <ListItemText primary="About us"/>
+                      </ListItemButton>
+                    </Link>
                   </ListItem>
                 </List>
               </nav>
@@ -170,14 +148,59 @@ export default function Layout({ children, home }) {
               <nav>
                 <List>
                   <ListItem disablePadding>
-                    <ListItemButton dense={true} component="a" href="/terms/">
-                      <ListItemText primary="Terms of Service"/>
-                    </ListItemButton>
+                    <Link href="https://github.com/sebastienbarbier/seven23">
+                      <ListItemButton dense={true}>
+                        <ListItemText primary="Github"/>
+                      </ListItemButton>
+                    </Link>
                   </ListItem>
                   <ListItem disablePadding>
-                    <ListItemButton dense={true} component="a" href="/legals/">
-                      <ListItemText primary="Legals & Copyright"/>
-                    </ListItemButton>
+                    <Link href="https://seven23.readthedocs.io/en/latest/">
+                      <ListItemButton dense={true}>
+                        <ListItemText primary="Documentation"/>
+                      </ListItemButton>
+                    </Link>
+                  </ListItem>
+                  <ListItem disablePadding>
+                    <Link href="https://blog.seven23.io/">
+                      <ListItemButton dense={true}>
+                        <ListItemText primary="Blog"/>
+                      </ListItemButton>
+                    </Link>
+                  </ListItem>
+                  <ListItem disablePadding>
+                    <Link href="https://status.seven23.io/">
+                      <ListItemButton dense={true}>
+                        <ListItemText primary="Status"/>
+                      </ListItemButton>
+                    </Link>
+                  </ListItem>
+                  <ListItem disablePadding>
+                    <Link href="https://twitter.com/seven23_app">
+                      <ListItemButton dense={true}>
+                        <ListItemText primary="Twitter"/>
+                      </ListItemButton>
+                    </Link>
+                  </ListItem>
+                </List>
+              </nav>
+            </Grid>
+            <Grid item xs={6} sm={3}>
+              <nav>
+                <List>
+                  <ListItem disablePadding>
+                    <Link href="/terms/">
+                      <ListItemButton dense={true}>
+                        <ListItemText primary="Terms of Service"/>
+                      </ListItemButton>
+                    </Link>
+                  </ListItem>
+                  <ListItem disablePadding>
+                    <Link href="/legals/">
+                      <ListItemButton dense={true}>
+                        <ListItemText primary="Legals & Copyright"/>
+                      </ListItemButton>
+                    </Link>
                   </ListItem>
                 </List>
               </nav>

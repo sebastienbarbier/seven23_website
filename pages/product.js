@@ -16,6 +16,7 @@ import FormatQuoteIcon from '@mui/icons-material/FormatQuote';
 
 import theme from '../components/theme';
 import Head from 'next/head';
+import Link from 'next/link';
 
 const styles = {
   headline: {
@@ -266,7 +267,7 @@ export default function Product() {
         <Stack direcion="column" justifyContent="center" alignItems="center" spacing={2}  mt={theme.spacing(18)} mb={theme.spacing(6)}>
           <h2 style={{ marginBottom: 8 }}>Quickly find out if it works for you !</h2>
           <p style={{ textAlign: 'center' }}>We made it very easy to try our app - you can use it directly in your browser without needing to create an account.</p>
-          <Button href="https://app.seven23.io" variant="contained" disableElevation>Try it now</Button>
+          <Link href="https://app.seven23.io"><Button variant="contained" disableElevation>Try it now</Button></Link>
         </Stack>
       </Container>
     </Layout>

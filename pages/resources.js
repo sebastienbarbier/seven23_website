@@ -126,7 +126,7 @@ export default function Resources({ terms }) {
             <p>Latest news are share on the blog or on the  Twitter feed.</p>
             <Stack direction={{xs: 'column', lg: "row"}} alignItems="flex-start" spacing={0.5}>
               <Button href="https://blog.seven23.io">Blog</Button>
-              <Button href="https://x.com/seven23_app" startIcon={<XIcon />}>X</Button>
+              <Button href="https://x.com/seven23_app" startIcon={<XIcon />}>@seven23_app</Button>
             </Stack>
             <h4>System status</h4>
             <p>This page displays the live status of seven23's services</p>

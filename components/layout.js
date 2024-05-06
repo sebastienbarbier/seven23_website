@@ -38,7 +38,7 @@ export default function Layout({ children, home }) {
       </Head>
       <header>
         <Container>
-          <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ pt: 1 }}>
             <Link href="/">
               <h1 className={styles.title}><img src="/images/svg/seven23_logo.svg" alt="Seven23 logo" /> <img src="/images/svg/seven23.svg" alt="Seven23" style={{ height: 28, marginTop: 2 }} /></h1>
             </Link>

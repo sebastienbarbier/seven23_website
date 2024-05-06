@@ -102,7 +102,7 @@ export default function Layout({ children, home }) {
       </main>
       <footer id="footer" className={styles.footer}>
         <Container>
-          <Grid container>
+          <Grid container sx={{ pb: 3 }}>
             <Grid item xs={6} sm={3}>
               <nav>
                 <List>
@@ -187,9 +187,6 @@ export default function Layout({ children, home }) {
                   <img src="/images/svg/sebastienbarbier_logo.svg" alt="sebastienbarbier logo" style={{ height: '1.4em' }} />
                 </Link>
               </p>
-            </Grid>
-            <Grid item xs={12} sx={{ pt: 2, pb: 2 }}>
-              <Typography style={{ textAlign: 'center', fontSize: '0.9em', paddingTop: 4, paddingBottom: 4 }}>{year} - Seven23</Typography>
             </Grid>
           </Grid>
         </Container>

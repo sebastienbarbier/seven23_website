@@ -105,7 +105,7 @@ export default function Product() {
   return (
     <Layout>
       <Head>
-        <title>Seven23 - Product</title>
+        <title>Seven23 - Features</title>
       </Head>
       <Container>
         <Typography variant="h1" sx={styles.headline}>What gets measured,<br/>gets managed.</Typography>

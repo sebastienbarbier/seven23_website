@@ -21,6 +21,7 @@ import ListItemText from '@mui/material/ListItemText';
 
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 
 import Link from 'next/link'
 
@@ -44,10 +45,14 @@ export default function Layout({ children, home }) {
                 <h1 className={styles.title}><img src="/images/svg/seven23_logo.svg" alt="Seven23 logo" /> <img src="/images/svg/seven23.svg" alt="Seven23" style={{ height: 28, marginTop: 2 }} /></h1>
               </Link>
               <Stack direction="row" alignItems="center" spacing={2} display={{ xs: 'none', md: 'flex' }}>
-                <Link href="/product"><Button>Product</Button></Link>
+                <Link href="/features"><Button>Features</Button></Link>
                 <Link href="/pricing"><Button>Pricing</Button></Link>
-                <Link href="/resources"><Button>Resources</Button></Link>
                 <Link href="/about-us"><Button>About us</Button></Link>
+                <Link href="https://app.seven23.io" target="_blank">
+                  <Button variant="contained" disableElevation>
+                    Open app <OpenInNewIcon sx={{ fontSize: 16, marginLeft: 1 }}/>
+                  </Button>
+                </Link>
               </Stack>
 
               <Box display={{ xs: 'flex', md: 'none' }}>
@@ -60,40 +65,40 @@ export default function Layout({ children, home }) {
                 anchor="right"
                 open={isDrawerOpen}
                 onClose={() => setDrawerOpen(false)}>
-                <Box style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: 20, paddingRight: 26  }}>
-                  <IconButton onClick={() => setDrawerOpen(false) }>
-                    <CloseIcon />
-                  </IconButton>
-                </Box>
-                <nav>
-                  <List style={{ width: 300, maxWidth: '80vw'}}>
-                    <ListItem>
-                      <ListItemButton component="a" href="/">
-                        <ListItemText primary="Home"/>
-                      </ListItemButton>
-                    </ListItem>
-                    <ListItem>
-                      <ListItemButton component="a" href="/product">
-                        <ListItemText primary="Product"/>
-                      </ListItemButton>
-                    </ListItem>
-                    <ListItem>
-                      <ListItemButton component="a" href="/pricing">
-                        <ListItemText primary="Pricing"/>
-                      </ListItemButton>
-                    </ListItem>
-                    <ListItem>
-                      <ListItemButton component="a" href="/resources">
-                        <ListItemText primary="Resources"/>
-                      </ListItemButton>
-                    </ListItem>
-                    <ListItem>
-                      <ListItemButton component="a" href="/about-us">
-                        <ListItemText primary="About us"/>
-                      </ListItemButton>
-                    </ListItem>
-                  </List>
-                </nav>
+                  <Box style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: 20, paddingRight: 26  }}>
+                    <IconButton onClick={() => setDrawerOpen(false) }>
+                      <CloseIcon />
+                    </IconButton>
+                  </Box>
+                  <nav>
+                    <List style={{ width: 300, maxWidth: '80vw'}}>
+                      <ListItem>
+                        <ListItemButton component="a" href="/">
+                          <ListItemText primary="Home"/>
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem>
+                        <ListItemButton component="a" href="/features">
+                          <ListItemText primary="Features"/>
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem>
+                        <ListItemButton component="a" href="/pricing">
+                          <ListItemText primary="Pricing"/>
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem>
+                        <ListItemButton component="a" href="/about-us">
+                          <ListItemText primary="About us"/>
+                        </ListItemButton>
+                      </ListItem>
+                      <ListItem sx={{ paddingTop: 4, width: '100%'}}>
+                        <Link href="https://app.seven23.io">
+                          <Button variant="contained" disableElevation>Open app</Button>
+                        </Link>
+                      </ListItem>
+                    </List>
+                  </nav>
               </Drawer>
             </Stack>
           </Box>
@@ -113,8 +118,8 @@ export default function Layout({ children, home }) {
                       </ListItemButton>
                     </ListItem>
                     <ListItem disablePadding>
-                      <ListItemButton dense={true} component={Link} href="/product">
-                        <ListItemText primary="Product"/>
+                      <ListItemButton dense={true} component={Link} href="/features">
+                        <ListItemText primary="Features"/>
                       </ListItemButton>
                     </ListItem>
                     <ListItem disablePadding>

@@ -1,22 +1,49 @@
 (() => {
   const toggle = document.querySelector(".nav-toggle");
-  const drawer = document.querySelector(".nav-drawer");
-  const backdrop = document.querySelector(".nav-backdrop");
-  const closeBtn = document.querySelector(".nav-close");
+  const layer = document.querySelector(".nav-layer");
+  let hideTimer = 0;
+  let openToken = 0;
 
   function setOpen(open) {
-    if (!drawer || !toggle || !backdrop) return;
-    drawer.hidden = !open;
-    backdrop.hidden = !open;
+    if (!layer || !toggle) return;
+    const token = ++openToken;
+
     toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     document.body.classList.toggle("nav-open", open);
+    layer.setAttribute("aria-hidden", String(!open));
+    window.clearTimeout(hideTimer);
+
+    if (open) {
+      layer.hidden = false;
+      requestAnimationFrame(() => {
+        if (token !== openToken) return;
+        layer.classList.add("is-open");
+      });
+      return;
+    }
+
+    layer.classList.remove("is-open");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    hideTimer = window.setTimeout(
+      () => {
+        layer.hidden = true;
+      },
+      reduceMotion ? 0 : 280
+    );
   }
 
-  toggle?.addEventListener("click", () => setOpen(true));
-  closeBtn?.addEventListener("click", () => setOpen(false));
-  backdrop?.addEventListener("click", () => setOpen(false));
+  toggle?.addEventListener("click", () => {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+  layer?.querySelectorAll("[data-nav-close]").forEach((el) => {
+    el.addEventListener("click", () => setOpen(false));
+  });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") setOpen(false);
+  });
+  window.matchMedia("(min-width: 900px)").addEventListener("change", (event) => {
+    if (event.matches) setOpen(false);
   });
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

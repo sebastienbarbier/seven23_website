@@ -1,38 +1,28 @@
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-grid">
-      <nav aria-label="Site">
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/product/">Product</a></li>
-          <li><a href="/pricing/">Pricing</a></li>
-          <li><a href="/blog/">Blog</a></li>
-          <li><a href="/resources/">Resources</a></li>
-          <li><a href="/about-us/">About</a></li>
-        </ul>
-      </nav>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="/">Home</a>
+      <a href="/product/">Product</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/blog/">Blog</a>
+      <a href="/resources/">Resources</a>
+      <a href="/about-us/">About</a>
+    </nav>
 
-      <nav aria-label="External">
-        <ul>
-          <li><a href="https://github.com/sebastienbarbier/seven23">GitHub</a></li>
-          <li><a href="https://seven23.readthedocs.io/en/latest/">Documentation</a></li>
-        </ul>
+    <div class="footer-bar">
+      <p class="footer-copy">{{ "" | year }} · Seven23</p>
+      <nav class="footer-meta" aria-label="Project and legal">
+        <a href="https://github.com/sebastienbarbier/seven23">GitHub</a>
+        <a href="https://seven23.readthedocs.io/en/latest/">Docs</a>
+        <a href="/terms/">Terms</a>
+        <a href="/legals/">Legals</a>
       </nav>
-
-      <nav aria-label="Legal">
-        <ul>
-          <li><a href="/terms/">Terms of Service</a></li>
-          <li><a href="/legals/">Legals &amp; Copyright</a></li>
-        </ul>
-      </nav>
-
       <p class="footer-credit">
-        Developed by<br>
+        <span>By</span>
         <a href="https://sebastienbarbier.com">
           <img src="/images/svg/sebastienbarbier_logo.svg" alt="Sébastien Barbier">
         </a>
       </p>
     </div>
-    <p class="footer-copy">{{ "" | year }} - Seven23</p>
   </div>
 </footer>

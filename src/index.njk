@@ -40,18 +40,21 @@ description: A fully manual budget app to track personal expenses. Open source, 
   </div>
 </section>
 
-<section class="problem container">
-  <p><strong>Seven23</strong> answers one simple question: <em>How much did I spend on <span class="censored">drinks</span> this month?</em> Not what you saved - where it went.</p>
+<section class="band band-paper" aria-label="The idea">
+  <div class="container">
+    <p class="problem">
+      <strong>Seven23</strong> answers one simple question: <em>How much did I spend on <span class="censored">drinks</span> this month?</em> Not what you saved - where it went.
+    </p>
+    <ul class="trust-strip">
+      <li>Fully manual</li>
+      <li>End-to-end encrypted</li>
+      <li>Open source</li>
+      <li>Hosted in France</li>
+    </ul>
+  </div>
 </section>
 
-<ul class="trust-strip">
-  <li>Fully manual</li>
-  <li>End-to-end encrypted</li>
-  <li>Open source</li>
-  <li>Hosted in France</li>
-</ul>
-
-<section class="shot-section">
+<section class="band shot-section">
   <div class="container shot-layout">
     <div class="shot-copy">
       <h2>Reports that show the pattern.</h2>
@@ -71,9 +74,9 @@ description: A fully manual budget app to track personal expenses. Open source, 
   </div>
 </section>
 
-<section class="home-band">
+<section class="band band-mist">
   <div class="container">
-    <div class="quote-block">
+    <div class="quote-card">
       <img class="avatar avatar-lg avatar-desktop" src="/images/avatar/sebastienbarbier_profile_256.jpg" width="256" height="256" alt="Sébastien Barbier" loading="lazy">
       <div>
         <p><span class="quote-icon" aria-hidden="true">“</span>I started this in 2011 to track expenses on a 723€ salary. It is still the tool I open every day.</p>
@@ -91,21 +94,27 @@ description: A fully manual budget app to track personal expenses. Open source, 
 
 {% set latestPost = collections.posts | reverse | first %}
 {% if latestPost %}
-<section class="home-blog container" aria-labelledby="home-blog-heading">
-  <p class="home-blog-kicker" id="home-blog-heading">From the blog</p>
-  <article class="home-blog-card">
-    <time datetime="{{ latestPost.date | htmlDate }}">{{ latestPost.date | readableDate }}</time>
-    <h2><a href="{{ latestPost.url }}">{{ latestPost.data.title }}</a></h2>
-    {% if latestPost.data.description %}
-    <p>{{ latestPost.data.description }}</p>
-    {% endif %}
-    <a class="home-blog-more" href="{{ latestPost.url }}">Read the article</a>
-  </article>
+<section class="band band-paper" aria-labelledby="home-blog-heading">
+  <div class="container home-blog">
+    <p class="home-blog-kicker" id="home-blog-heading">From the blog</p>
+    <article class="home-blog-card">
+      <time datetime="{{ latestPost.date | htmlDate }}">{{ latestPost.date | readableDate }}</time>
+      <h2><a href="{{ latestPost.url }}">{{ latestPost.data.title }}</a></h2>
+      {% if latestPost.data.description %}
+      <p>{{ latestPost.data.description }}</p>
+      {% endif %}
+      <a class="home-blog-more" href="{{ latestPost.url }}">Read the article</a>
+    </article>
+  </div>
 </section>
 {% endif %}
 
-<section class="cta-section container mb-12">
-  <h2>Try it without an account.</h2>
-  <p>Use Seven23 in the browser first. If it fits, you can sign up later to sync and back up encrypted data.</p>
-  <a class="btn btn-contained mt-2" href="{{ site.appUrl }}">Launch app</a>
+<section class="band">
+  <div class="container">
+    <div class="cta-panel">
+      <h2>Try it without an account.</h2>
+      <p>Use Seven23 in the browser first. If it fits, you can sign up later to sync and back up encrypted data.</p>
+      <a class="btn btn-contained mt-2" href="{{ site.appUrl }}">Launch app</a>
+    </div>
+  </div>
 </section>

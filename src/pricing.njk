@@ -1,0 +1,68 @@
+---
+layout: layouts/base.njk
+permalink: /pricing/
+---
+
+<div class="container">
+  <div class="pricing-layout">
+    <div>
+      <h2>Pricing</h2>
+      <div class="paper" style="margin-top: 30px; padding: 6px 20px 0;">
+        <div class="price-row">
+          <p class="price">
+            {{ terms.stripe_prices[0].price if terms.stripe_prices else '--' }}<span>€</span>
+            <small>per month</small>
+          </p>
+          <p class="price">
+            {{ terms.stripe_prices[1].price if terms.stripe_prices else '--' }}<span>€</span>
+            <small>per year</small>
+          </p>
+        </div>
+
+        <div class="price-list">
+          <p>
+            <span class="check" aria-hidden="true">✓</span>
+            <span>{{ terms.trial_period }} days trial period, <span style="font-size: 0.8em;">no credit card needed</span></span>
+          </p>
+          <p>
+            <span class="check" aria-hidden="true">✓</span>
+            <span>Multi device syncing</span>
+          </p>
+          <p>
+            <span class="check" aria-hidden="true">✓</span>
+            <span>Encrypted data backup</span>
+          </p>
+          <div style="padding: 8px 0 16px;">
+            <p class="center" style="font-weight: 400; border: 0; padding: 0;">All data are hosted in France</p>
+            <div class="host-logos mt-2">
+              <a href="https://clever-cloud.com"><img src="/images/svg/clevercloud_mono_logo.svg" alt="Clever Cloud"></a>
+              <a href="https://ovh.com"><img src="/images/svg/ovh_mono_logo.svg" alt="OVH"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="note">Subscription is handle directly in app</p>
+    </div>
+
+    <div>
+      <h3>We want to contribute back</h3>
+      <p>For each new subscription, <strong>10% will be donated</strong> to projects we love.</p>
+      <p>All organisations will be selected later this year, but only focused around <strong>ecology</strong> and <strong>tech community</strong>. We hope to support many projects, and will be sharing more about our actions at the end of 2023 in a public report.</p>
+    </div>
+  </div>
+
+  <section class="mt-6">
+    <h3>Also works perfectly as self-hosted</h3>
+    <p>We made it simple for you to install and run your own instance at no cost. You will have access to all features without any limitation. Have a look at our documentation about how to do so.</p>
+  </section>
+
+  <section class="py-6">
+    <h2 class="center" style="margin-bottom: 40px;">Frequently Asked Questions</h2>
+    {% for item in faq %}
+    <details class="accordion">
+      <summary>{{ item.q | safe }}</summary>
+      <div class="accordion-body">{{ item.a | safe }}</div>
+    </details>
+    {% endfor %}
+  </section>
+</div>

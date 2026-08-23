@@ -1,31 +1,29 @@
-# Seven23_website
+# Seven23 website
 
 [![Build action badge](https://github.com/sebastienbarbier/seven23_website/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/sebastienbarbier/seven23_website/actions)
 
-This is a starter template for [Learn Next.js](https://nextjs.org/learn).
+Static marketing site for [Seven23](https://seven23.io), built with [Eleventy](https://www.11ty.dev/).
 
 ## Installation
 
-```
-npm i
+```bash
+pnpm install
 ```
 
 ## Run locally
 
-```
-npm run dev
-```
-
-## Build static version
-
-```
-npm run build
+```bash
+pnpm dev
 ```
 
-## Deploy to production
+## Build
 
-```
-npm run deploy
+```bash
+pnpm build
 ```
 
-Required to run `npm run predeploy` at least once to install python dependencies, then to define `OS_TENANT_ID`, `OS_TENANT_NAME`, `OS_USERNAME`, and `OS_PASSWORD` as global variables.
+Output is written to `_site/`.
+
+## Deploy
+
+Pushes to `main` or `develop` build with pnpm and deploy to GitHub Pages.

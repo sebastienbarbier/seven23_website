@@ -1,15 +1,34 @@
 ---
 layout: layouts/base.njk
 permalink: /product/
+title: Product — Seven23
+description: Dashboard, reports, categories, and exchange rates — a fully manual budget app with end-to-end encryption.
 ---
+{% from "macros/device.njk" import frame %}
 
 <div class="container">
   <h1 class="product-headline">What gets measured,<br>gets managed.</h1>
+  <p class="product-lede">Write each transaction down. Categorize it. Convert it. Sync it. That is the whole idea.</p>
 
   <div id="devices" class="devices-showcase hidden">
-    <img class="screen" src="/images/screenshots/1-xdr-dashboard.png" alt="Dashboard on desktop">
-    <img class="tablet" src="/images/screenshots/5-ipad-report.png" alt="Report on tablet">
-    <img class="mobile" src="/images/screenshots/2-iphone-transactions.png" alt="Transactions on phone">
+    {{ frame(
+      src="/images/screenshots/hero-dashboard-ipad.png",
+      alt="Seven23 dashboard on iPad with charts, heatmap, and monthly stats",
+      kind="ipad",
+      orientation="landscape",
+      width="2732",
+      height="2048",
+      extra="devices-ipad"
+    ) }}
+    {{ frame(
+      src="/images/screenshots/hero-dashboard-iphone.png",
+      alt="Seven23 dashboard on iPhone",
+      kind="iphone",
+      orientation="portrait",
+      width="1179",
+      height="2556",
+      extra="devices-iphone"
+    ) }}
   </div>
 
   <div class="pillars">
@@ -18,68 +37,93 @@ permalink: /product/
     <p class="pillar">Convert them all in a unique currency.</p>
     <p class="pillar">Synchronize between all your devices.</p>
   </div>
-
-  <section class="stack stack-lg mb-12">
-    <div class="feature-section">
-      <h2 class="center"><span aria-hidden="true">“</span> Keep it simple and stupid</h2>
-      <div class="grid grid-features mt-4">
-        <div>
-          <h3>Dashboard</h3>
-          <p>Keep an eye on your latest spending, to be more aware and keep control.</p>
-        </div>
-        <div>
-          <h3>Transactions</h3>
-          <p>A full list of transactions often allows you realise we underestimate small things.</p>
-        </div>
-        <div>
-          <h3>Categories</h3>
-          <p>You might be spending more on beer than you think, find out quickly.</p>
-        </div>
-        <div>
-          <h3>Changes</h3>
-          <p>Have a realistic exchange rate by keeping track of your exchanges.</p>
-        </div>
-        <div>
-          <h3>Report</h3>
-          <p>Pick a date range, and see how things went.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="split">
-      <img src="/images/screenshots/browser-changes.png" alt="Currency changes screen">
-      <div>
-        <h3>Why manually tracking exchange rate ?</h3>
-        <p>When exchanging currencies at an ATM or an exchanger booth, the applied rate never really match our expectation and often include hidden fees. To provide an accurate exchange rate, manually write down each exchanges to let the application know the actual rate.</p>
-        <p>All transactions can then be displayed in a currency of your choice, which can be especially helpful for those who travel frequently or need to track expenses in multiple currencies.</p>
-      </div>
-    </div>
-
-    <div class="privacy-row">
-      <h3>Privacy by design</h3>
-      <p>We provides secure end-to-end encryption within an open source code base to protect the confidentiality of your data. This ensures that only you can access and read them.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2 class="center">Other Features</h2>
-    <div class="grid grid-4 mt-2">
-      <div class="paper feature-chip">👥 Multi-account</div>
-      <div class="paper feature-chip">💱 Convertor</div>
-      <div class="paper feature-chip">🌗 Dark mode</div>
-      <div class="paper feature-chip">📥 Import/export</div>
-      <div class="paper feature-chip">💚 Opensource</div>
-      <div class="paper feature-chip">👩‍💻 API access for developers</div>
-      <div class="paper feature-chip" style="grid-column: span 2;">🏠 Self-hostable</div>
-      <div class="paper feature-chip" style="grid-column: span 2;">🔁 Recurant transactions</div>
-      <div class="paper feature-chip">🔎 Search</div>
-      <div class="paper feature-chip">🏝️ Offline capacity</div>
-    </div>
-  </section>
-
-  <section class="cta-section mt-12 mb-6">
-    <h2 style="margin-bottom: 8px;">Quickly find out if it works for you !</h2>
-    <p class="center">We made it very easy to try our app - you can use it directly in your browser without needing to create an account.</p>
-    <a class="btn btn-contained" href="{{ site.appUrl }}">Try it now</a>
-  </section>
 </div>
+
+<section class="container stack stack-lg mb-12">
+  <article class="feature-pair js-reveal">
+    {{ frame(
+      src="/images/screenshots/feature-report-ipad.png",
+      alt="Yearly report with category pie chart, activity heatmaps, and income versus expenses",
+      kind="ipad",
+      orientation="portrait",
+      width="2048",
+      height="2732",
+      extra="feature-device",
+      loading="lazy"
+    ) }}
+    <div class="feature-copy">
+      <h2>Dashboard &amp; report</h2>
+      <p>Keep an eye on latest spending, then pick a date range and see how things went — by category, by day, by month.</p>
+    </div>
+  </article>
+
+  <article class="feature-pair feature-pair-reverse js-reveal">
+    {{ frame(
+      src="/images/screenshots/feature-changes-ipad.png",
+      alt="Exchange-rate history for Swiss francs, with each change recorded by hand",
+      kind="ipad",
+      orientation="landscape",
+      width="2732",
+      height="2048",
+      extra="feature-device",
+      loading="lazy"
+    ) }}
+    <div class="feature-copy">
+      <h2>Why track exchange rates by hand?</h2>
+      <p>ATM and booth rates never quite match the headline number, and often hide fees. Write down each exchange so the app knows the rate you actually got.</p>
+      <p>Every transaction can then be shown in a currency of your choice — useful if you travel or live across more than one currency.</p>
+    </div>
+  </article>
+
+  <article class="js-reveal">
+    <h2 class="center">Categories &amp; transactions</h2>
+    <p class="center" style="color: var(--color-ink-muted); max-width: 36rem; margin-left: auto; margin-right: auto;">You might be spending more on one category than you think. Add a transaction in seconds, in any currency.</p>
+    <div class="phone-pair mt-4">
+      {{ frame(
+        src="/images/screenshots/feature-categories-iphone.png",
+        alt="Category detail on iPhone with multi-currency amounts",
+        kind="iphone",
+        orientation="portrait",
+        width="1179",
+        height="2556",
+        loading="lazy"
+      ) }}
+      {{ frame(
+        src="/images/screenshots/feature-transaction-iphone.png",
+        alt="Add transaction form on iPhone",
+        kind="iphone",
+        orientation="portrait",
+        width="1179",
+        height="2556",
+        loading="lazy"
+      ) }}
+    </div>
+  </article>
+
+  <div class="js-reveal">
+    <h2 class="center">Privacy by design</h2>
+    <p class="center" style="max-width: 40rem; margin-left: auto; margin-right: auto; color: var(--color-ink-muted);">We provide secure end-to-end encryption in an open-source codebase. Only you can read your data.</p>
+  </div>
+</section>
+
+<section class="container mb-12">
+  <h2 class="center">Also included</h2>
+  <ul class="other-features">
+    <li>Multi-account</li>
+    <li>Convertor</li>
+    <li>Dark mode</li>
+    <li>Import / export</li>
+    <li>Open source</li>
+    <li>API for developers</li>
+    <li>Self-hostable</li>
+    <li>Recurring transactions</li>
+    <li>Search</li>
+    <li>Works offline</li>
+  </ul>
+</section>
+
+<section class="cta-section container mb-6">
+  <h2>Find out if it works for you.</h2>
+  <p>Use it in the browser without creating an account.</p>
+  <a class="btn btn-contained" href="{{ site.appUrl }}">Launch app</a>
+</section>

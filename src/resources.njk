@@ -1,85 +1,110 @@
 ---
 layout: layouts/base.njk
 permalink: /resources/
+title: Resources — Seven23
+description: App, backend, and community links for Seven23 — documentation, source code, API, and the blog.
 ---
 
-<div class="container">
-  <h2>Resources</h2>
-  <p>Everything you might be looking for as online resources from this project and which might be helpful.</p>
+<div class="container resources">
+  <header class="page-header">
+    <h1>Resources</h1>
+    <p class="page-intro">Everything around the app: run it, host it, read the docs, or grab the source.</p>
+  </header>
 
-  <div class="resources-layout">
-    <div>
-      <h3>Web application</h3>
-      <p>The web application is the main way to interact with our backend.</p>
-      <div class="stack">
-        <div class="btn-row">
-          <a class="btn btn-icon" href="https://app.seven23.io">
-            <img class="icon-img" src="/images/icons/android-chrome-512x512.png" alt="">
-            Latest release (stable)
+  <div class="resource-grid">
+    <section class="resource-card">
+      <p class="resource-kicker">Product</p>
+      <h2>App</h2>
+      <p>The browser app is the main way to use Seven23.</p>
+
+      <div class="resource-launches">
+        <a class="resource-launch" href="{{ site.appUrl }}">
+          <img src="/images/icons/android-chrome-512x512.png" width="40" height="40" alt="">
+          <span>
+            <strong>Launch app</strong>
+            <small>Stable</small>
+          </span>
+        </a>
+        <a class="resource-launch resource-launch-muted" href="https://next.seven23.io">
+          <img src="/images/icons/android-chrome-512x512.png" width="40" height="40" alt="">
+          <span>
+            <strong>Next</strong>
+            <small>Unstable</small>
+          </span>
+        </a>
+      </div>
+
+      <ul class="resource-links">
+        <li><a href="https://seven23.readthedocs.io/en/latest/">Documentation</a></li>
+        <li><a href="https://github.com/sebastienbarbier/seven23">Source code</a></li>
+        <li><a href="https://github.com/sebastienbarbier/seven23/issues">Bug tracker</a></li>
+      </ul>
+    </section>
+
+    <section class="resource-card">
+      <p class="resource-kicker">Sync</p>
+      <h2>Backend</h2>
+      <p>The API stores and syncs encrypted data. You can also run your own.</p>
+
+      <ul class="resource-links">
+        <li><a href="https://api.seven23.io">api.seven23.io</a></li>
+        <li><a href="https://seven23-server.readthedocs.io/en/latest/">Documentation</a></li>
+        <li><a href="https://api.seven23.io/redoc/">ReDoc</a></li>
+        <li><a href="https://api.seven23.io/swagger/">Swagger</a></li>
+        <li><a href="https://github.com/sebastienbarbier/seven23_server">Source code</a></li>
+        <li><a href="https://github.com/sebastienbarbier/seven23_server/issues">Bug tracker</a></li>
+      </ul>
+    </section>
+
+    <section class="resource-card">
+      <p class="resource-kicker">Around the project</p>
+      <h2>Community</h2>
+      <p>News, extras, and this website.</p>
+
+      <ul class="resource-links">
+        <li>
+          <a href="https://blog.seven23.io">
+            Blog
+            <small>News and notes</small>
           </a>
-          <a class="btn btn-icon" href="https://next.seven23.io">
-            <img class="icon-img" src="/images/icons/android-chrome-512x512.png" alt="">
-            Next release (unstable)
+        </li>
+        <li>
+          <a href="https://generator.seven23.io">
+            Sample data
+            <small>Fake import set for tests</small>
           </a>
-        </div>
-        <div class="btn-row">
-          <a class="btn" href="https://seven23.readthedocs.io/en/latest/">Documentation</a>
-          <a class="btn" href="https://github.com/sebastienbarbier/seven23">Code repository</a>
-          <a class="btn" href="https://github.com/sebastienbarbier/seven23/issues">Bug tracker</a>
-        </div>
-      </div>
-
-      <h3>Backend</h3>
-      <p>To store and sync data, the application needs to connect to the backend.</p>
-      <div class="stack">
-        <div class="btn-row">
-          <a class="btn" href="https://api.seven23.io">api.seven23.io</a>
-          <a class="btn" href="https://seven23-server.readthedocs.io/en/latest/">Documentation</a>
-          <a class="btn" href="https://api.seven23.io/redoc/">Redoc</a>
-          <a class="btn" href="https://api.seven23.io/swagger/">Swagger</a>
-        </div>
-        <div class="btn-row">
-          <a class="btn" href="https://github.com/sebastienbarbier/seven23_server">Code repository</a>
-          <a class="btn" href="https://github.com/sebastienbarbier/seven23_server/issues">Bug tracker</a>
-        </div>
-      </div>
-
-      <h3>Assets</h3>
-      <details class="accordion">
-        <summary>Logo and Icons</summary>
-        <div class="accordion-body">
-          <div class="asset-grid">
-            <a href="/images/svg/seven23.svg" download><img src="/images/svg/seven23.svg" alt="Seven23 wordmark"></a>
-            <a href="/images/svg/seven23_white.svg" download><img class="on-dark" src="/images/svg/seven23_white.svg" alt="Seven23 white wordmark"></a>
-            <div class="icons">
-              <a href="/images/svg/seven23_logo.svg" download><img src="/images/svg/seven23_logo.svg" alt="Seven23 logo"></a>
-              <a href="/images/svg/seven23_round.svg" download><img src="/images/svg/seven23_round.svg" alt="Seven23 round icon"></a>
-              <a href="/images/svg/seven23_square.svg" download><img src="/images/svg/seven23_square.svg" alt="Seven23 square icon"></a>
-            </div>
-            <p class="center" style="grid-column: 1 / -1; font-size: 0.75rem; opacity: 0.7;">(Click to download)</p>
-          </div>
-        </div>
-      </details>
-    </div>
-
-    <div class="resources-divider" aria-hidden="true"></div>
-
-    <aside>
-      <h3>Around the project</h3>
-
-      <h4>News feed</h4>
-      <p>Latest news are share on the blog.</p>
-      <div class="btn-row">
-        <a class="btn" href="https://blog.seven23.io">Blog</a>
-      </div>
-
-      <h4>Generate data set</h4>
-      <p>Quickly generate a fake data set to import for testing purposes.</p>
-      <a class="btn" href="https://generator.seven23.io">generator.seven23.io</a>
-
-      <h4>About this website</h4>
-      <p>This website is open source. View the code on GitHub.</p>
-      <a class="btn" href="https://github.com/sebastienbarbier/seven23_website">Code repository</a>
-    </aside>
+        </li>
+        <li>
+          <a href="https://github.com/sebastienbarbier/seven23_website">
+            This website
+            <small>Source on GitHub</small>
+          </a>
+        </li>
+      </ul>
+    </section>
   </div>
+
+  <section class="resource-brand" aria-labelledby="brand-heading">
+    <div class="resource-brand-copy">
+      <h2 id="brand-heading">Logo and icons</h2>
+      <p>Click any file to download.</p>
+    </div>
+    <div class="brand-assets">
+      <a href="/images/svg/seven23.svg" download>
+        <img src="/images/svg/seven23.svg" alt="Seven23 wordmark">
+      </a>
+      <a class="brand-asset-dark" href="/images/svg/seven23_white.svg" download>
+        <img src="/images/svg/seven23_white.svg" alt="Seven23 white wordmark">
+      </a>
+      <a href="/images/svg/seven23_logo.svg" download>
+        <img src="/images/svg/seven23_logo.svg" alt="Seven23 mark">
+      </a>
+      <a href="/images/svg/seven23_round.svg" download>
+        <img src="/images/svg/seven23_round.svg" alt="Seven23 round icon">
+      </a>
+      <a href="/images/svg/seven23_square.svg" download>
+        <img src="/images/svg/seven23_square.svg" alt="Seven23 square icon">
+      </a>
+    </div>
+  </section>
 </div>

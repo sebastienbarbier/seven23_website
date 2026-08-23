@@ -5,6 +5,7 @@
 
 # eleventy
 /_site
+/.cache
 
 # production
 /build

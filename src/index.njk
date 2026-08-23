@@ -1,50 +1,96 @@
 ---
 layout: layouts/base.njk
 permalink: /
+title: Seven23 — Fully manual budget app
+description: A fully manual budget app to track personal expenses. Open source, end-to-end encrypted, hosted in France. Try it without an account.
 ---
+{% from "macros/device.njk" import frame %}
 
-<div class="container">
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <h1>Fully manual budget app to track personal expenses.<br>Completely <strong>opensource</strong>, with <strong>privacy by design</strong>.</h1>
+<section class="hero" aria-label="Introduction">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1>See where your money actually goes.</h1>
+      <p class="hero-support">A fully manual budget app — open source, end-to-end encrypted, hosted in France.</p>
+      <div class="cta-group">
         <a class="btn btn-contained" href="{{ site.appUrl }}">Launch app</a>
-        <p class="subtitle mt-2">Try it now — No account needed</p>
-      </div>
-
-      <div class="device-stack">
-        <img class="tablet" src="/images/screenshots/browser-transactions.png" alt="Browser visual of Seven23">
-        <img class="phone" src="/images/screenshots/2-iphone-transactions.png" alt="iPhone visual of Seven23">
+        <p class="cta-note">Try it now — no account needed</p>
       </div>
     </div>
-  </section>
-
-  <section class="mt-4">
-    <p><strong>Seven23</strong> is designed to answer the very simple question: <span style="font-style: italic;">'How much did I spend on <span class="censored">drinks</span> this month</span>'. The idea is not to track your portfolio, how much you saved or is left, but to understand where money goes and identify potential cognitive biases.</p>
-    <div class="center mt-3">
-      <a class="btn btn-outlined" href="/product/">See all features</a>
+    <div class="hero-stage">
+      {{ frame(
+        src="/images/screenshots/hero-dashboard-ipad.png",
+        alt="Seven23 dashboard on iPad: monthly totals, income and expense charts, and a spending heatmap",
+        kind="ipad",
+        orientation="landscape",
+        width="2732",
+        height="2048",
+        extra="hero-ipad",
+        fetchpriority="high"
+      ) }}
+      {{ frame(
+        src="/images/screenshots/hero-dashboard-iphone.png",
+        alt="Seven23 dashboard on iPhone",
+        kind="iphone",
+        orientation="portrait",
+        width="1179",
+        height="2556",
+        extra="hero-iphone"
+      ) }}
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="mt-12">
+<section class="problem container">
+  <p><strong>Seven23</strong> answers one simple question: <em>How much did I spend on <span class="censored">drinks</span> this month?</em> Not what you saved — where it went.</p>
+</section>
+
+<ul class="trust-strip">
+  <li>Fully manual</li>
+  <li>End-to-end encrypted</li>
+  <li>Open source</li>
+  <li>Hosted in France</li>
+</ul>
+
+<section class="shot-section">
+  <div class="container shot-layout">
+    <div class="shot-copy">
+      <h2>Reports that show the pattern.</h2>
+      <p>Pick a date range and see income, expenses, and categories together. The product UI does the talking.</p>
+      <a class="btn btn-outlined" href="/product/">See the product</a>
+    </div>
+    {{ frame(
+      src="/images/screenshots/feature-report-ipad.png",
+      alt="Seven23 report on iPad with category breakdown, heatmaps, and totals",
+      kind="ipad",
+      orientation="portrait",
+      width="2048",
+      height="2732",
+      extra="shot-ipad",
+      loading="lazy"
+    ) }}
+  </div>
+</section>
+
+<section class="home-band">
+  <div class="container">
     <div class="quote-block">
-      <img class="avatar avatar-lg avatar-desktop" src="/images/avatar/sebastienbarbier_profile_256.jpg" alt="Sébastien Barbier">
+      <img class="avatar avatar-lg avatar-desktop" src="/images/avatar/sebastienbarbier_profile_256.jpg" width="256" height="256" alt="Sébastien Barbier" loading="lazy">
       <div>
-        <p><span class="quote-icon" aria-hidden="true">“</span>I started this project in April 2011 as a way to track my expenses more efficiently. At the time, I was earning a relatively low salary of 723€ and needed to be mindful of my spending. This project began as a personal tool, but as I used it more and more, I realized that it could be helpful to others as well. As a result, I put in the time and effort to turn it into a SaaS application that could be used by a wider audience. I continue to use this tool on a daily basis and don't see myself stopping anytime soon.</p>
+        <p><span class="quote-icon" aria-hidden="true">“</span>I started this in 2011 to track expenses on a 723€ salary. It is still the tool I open every day.</p>
         <p class="author-line">
-          <img class="avatar avatar-sm avatar-mobile" src="/images/avatar/sebastienbarbier_profile_256.jpg" alt="">
-          <strong>Sébastien Barbier</strong>, Founder.
+          <img class="avatar avatar-sm avatar-mobile" src="/images/avatar/sebastienbarbier_profile_256.jpg" width="256" height="256" alt="" loading="lazy">
+          <span><strong>Sébastien Barbier</strong>, founder</span>
         </p>
       </div>
     </div>
     <div class="center mt-4">
-      <a class="btn btn-outlined" href="/about-us/">More about us</a>
+      <a class="btn btn-outlined" href="/about-us/">About us</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="cta-section mt-12 mb-12">
-    <h2>We made it very easy for you to try it.</h2>
-    <p>Our app is very easy to try out - you can use it directly in your browser without needing to create an account.<br>If you like it, you can at any time sign up, select a subscription plan, and start syncing your data.</p>
-    <a class="btn btn-contained mt-2" href="{{ site.appUrl }}">Try it now</a>
-  </section>
-</div>
+<section class="cta-section container mb-12">
+  <h2>Try it without an account.</h2>
+  <p>Use Seven23 in the browser first. If it fits, you can sign up later to sync and back up encrypted data.</p>
+  <a class="btn btn-contained mt-2" href="{{ site.appUrl }}">Launch app</a>
+</section>

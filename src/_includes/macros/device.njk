@@ -1,0 +1,25 @@
+{# kind: ipad | iphone — orientation: landscape | portrait #}
+{% macro frame(src, alt, kind="ipad", orientation="landscape", width="", height="", extra="", fetchpriority="", loading="") %}
+<figure class="device device-{{ kind }} device-{{ orientation }} {{ extra }}">
+  <div class="device-chassis">
+    <span class="device-camera" aria-hidden="true"></span>
+    {% if kind == "iphone" %}
+    <span class="device-btn device-btn-silent" aria-hidden="true"></span>
+    {% endif %}
+    <span class="device-btn device-btn-vol-up" aria-hidden="true"></span>
+    <span class="device-btn device-btn-vol-down" aria-hidden="true"></span>
+    <span class="device-btn device-btn-power" aria-hidden="true"></span>
+    <div class="device-screen">
+      <img
+        src="{{ src }}"
+        alt="{{ alt }}"
+        {% if width %}width="{{ width }}"{% endif %}
+        {% if height %}height="{{ height }}"{% endif %}
+        {% if fetchpriority %}fetchpriority="{{ fetchpriority }}"{% endif %}
+        {% if loading %}loading="{{ loading }}"{% endif %}
+        decoding="async"
+      >
+    </div>
+  </div>
+</figure>
+{% endmacro %}

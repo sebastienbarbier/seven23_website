@@ -26,4 +26,6 @@ Output is written to `_site/`.
 
 ## Deploy
 
-Pushes to `main` or `develop` build with pnpm and deploy to GitHub Pages.
+Pushes to `main` or `develop` run the build. Only `main` deploys to GitHub Pages.
+
+The site is served at [seven23.io](https://seven23.io) via `public/CNAME`. Set the same custom domain once in the repo **Settings → Pages** if GitHub has not picked it up yet.

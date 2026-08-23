@@ -5,11 +5,14 @@ title: Pricing - Seven23
 description: Simple subscription with a free trial. Encrypted backups, hosting in France, or run your own instance.
 ---
 
-<div class="container">
+<div class="container pricing">
+  <header class="page-header">
+    <h1>Pricing</h1>
+  </header>
+
   <div class="pricing-layout">
     <div>
-      <h1>Pricing</h1>
-      <div class="paper" style="margin-top: 24px; padding: 8px 20px 0;">
+      <div class="paper" style="padding: 8px 20px 0;">
         <div class="price-row">
           <p class="price">
             {{ terms.monthly_price }}<span>€</span>
@@ -34,12 +37,15 @@ description: Simple subscription with a free trial. Encrypted backups, hosting i
             <span class="check" aria-hidden="true">✓</span>
             <span>Encrypted data backup</span>
           </p>
-          <div style="padding: 8px 0 16px;">
-            <p class="center" style="font-weight: 500; border: 0; padding: 0; margin-bottom: 8px;">Hosted in France</p>
-            <div class="host-logos">
-              <a href="https://www.ovhcloud.com"><img src="/images/svg/ovh_mono_logo.svg" alt="OVH"></a>
-            </div>
-          </div>
+          <p class="price-host">
+            <span class="check" aria-hidden="true">✓</span>
+            <span class="price-host-copy">
+              Hosted in France
+              <a class="price-host-logo" href="https://www.ovhcloud.com">
+                <img src="/images/svg/ovh_mono_logo.svg" alt="OVH">
+              </a>
+            </span>
+          </p>
         </div>
       </div>
       <p class="note">Subscription is handled in the app</p>

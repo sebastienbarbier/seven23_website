@@ -1,4 +1,4 @@
-name: Build and Deploy
+name: Build and deploy
 
 on:
   push:
@@ -35,6 +35,7 @@ jobs:
           path: _site
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:

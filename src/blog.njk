@@ -1,0 +1,27 @@
+---
+layout: layouts/base.njk
+permalink: /blog/
+title: Blog — Seven23
+description: News and notes about Seven23 — releases, self-hosting, and how the app is built.
+---
+
+<div class="container blog">
+  <header class="page-header">
+    <h1>Blog</h1>
+    <p class="page-intro">Release notes and notes from building Seven23.</p>
+  </header>
+
+  <ol class="post-list">
+    {% for post in collections.posts | reverse %}
+    <li>
+      <article class="post-teaser">
+        <time datetime="{{ post.date | htmlDate }}">{{ post.date | readableDate }}</time>
+        <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+        {% if post.data.description %}
+        <p>{{ post.data.description }}</p>
+        {% endif %}
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+</div>

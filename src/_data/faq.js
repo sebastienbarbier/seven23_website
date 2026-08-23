@@ -9,6 +9,6 @@ export default [
   },
   {
     q: "Can I help and contribute?",
-    a: "<strong>We love community feedback</strong> and are glad to review contributions of any size — from typos in the documentation to critical bug fixes — so don’t be shy!",
+    a: "<strong>We love community feedback</strong> and are glad to review contributions of any size - from typos in the documentation to critical bug fixes - so don’t be shy!",
   },
 ];

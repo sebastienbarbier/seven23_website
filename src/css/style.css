@@ -1032,6 +1032,62 @@ h4 {
   padding: 80px 0 96px;
 }
 
+.home-blog {
+  max-width: 42rem;
+  margin: 0 auto 64px;
+}
+
+.home-blog-kicker {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.home-blog-card {
+  padding: 22px 24px 20px;
+  background: color-mix(in srgb, var(--color-paper) 88%, #fff);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+
+.home-blog-card time {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+
+.home-blog-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.45rem;
+}
+
+.home-blog-card h2 a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.home-blog-card h2 a:hover {
+  color: var(--color-accent);
+}
+
+.home-blog-card p {
+  margin: 0 0 14px;
+  color: var(--color-ink-muted);
+}
+
+.home-blog-more {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-blog-more::after {
+  content: " →";
+}
+
 /* Product */
 .product-headline {
   text-align: center;
@@ -1811,8 +1867,14 @@ details.accordion .accordion-body {
 
 .post {
   max-width: 42rem;
-  padding-top: 16px;
+  padding-top: 48px;
   padding-bottom: 72px;
+}
+
+@media (min-width: 600px) {
+  .post {
+    padding-top: 64px;
+  }
 }
 
 .post-header {

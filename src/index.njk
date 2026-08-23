@@ -89,6 +89,21 @@ description: A fully manual budget app to track personal expenses. Open source, 
   </div>
 </section>
 
+{% set latestPost = collections.posts | reverse | first %}
+{% if latestPost %}
+<section class="home-blog container" aria-labelledby="home-blog-heading">
+  <p class="home-blog-kicker" id="home-blog-heading">From the blog</p>
+  <article class="home-blog-card">
+    <time datetime="{{ latestPost.date | htmlDate }}">{{ latestPost.date | readableDate }}</time>
+    <h2><a href="{{ latestPost.url }}">{{ latestPost.data.title }}</a></h2>
+    {% if latestPost.data.description %}
+    <p>{{ latestPost.data.description }}</p>
+    {% endif %}
+    <a class="home-blog-more" href="{{ latestPost.url }}">Read the article</a>
+  </article>
+</section>
+{% endif %}
+
 <section class="cta-section container mb-12">
   <h2>Try it without an account.</h2>
   <p>Use Seven23 in the browser first. If it fits, you can sign up later to sync and back up encrypted data.</p>

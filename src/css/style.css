@@ -2072,3 +2072,15 @@ details.accordion .accordion-body {
     transform: none;
   }
 }
+
+.error-page {
+  padding-top: 56px;
+  padding-bottom: 72px;
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}

@@ -34,3 +34,10 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 - Contributors list on the About page.
 - Open Graph and Twitter card metadata.
 - Deploy to GitHub Pages from `main`, served at seven23.io.
+- robots.txt, XML sitemap, and Atom feed for the blog.
+- JSON-LD for Organization, WebSite, SoftwareApplication, FAQPage, BlogPosting, and breadcrumbs.
+- Custom 404 page for GitHub Pages.
+
+### 🛠 Improvements
+
+- Page titles, Open Graph article tags, FAQ structured data, and apple-touch-icon.

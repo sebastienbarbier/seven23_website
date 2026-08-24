@@ -1,8 +1,8 @@
 ---
-title: "A new website, and a quieter pace"
+title: "A new website"
 date: "2026-08-23"
 author: "Sébastien Barbier"
-description: "seven23.io has a refresh. I still open the app every day, and I will keep maintaining it - just less actively, as most of my work now goes to Shellui. Also: August releases 2.2.1, 2.2.0, and server 1.6.0."
+description: "seven23.io has a refresh. I still open the app every day, and I will keep maintaining it - AI makes it easier to improve things without a lot of time. Also: August releases 2.2.1, 2.2.0, and server 1.6.0."
 ---
 
 **[seven23.io](https://seven23.io) has a new coat of paint.** The marketing site was rebuilt this month - layout, copy, and this blog, which now lives on the same site instead of a separate project. A lot of that work was done with AI in the loop: faster to try ideas, easier to keep the pages consistent.
@@ -11,9 +11,9 @@ The product itself has not changed its mind. Seven23 is still a fully manual bud
 
 ## What this means for the project
 
-I will **keep maintaining Seven23**: bug fixes, dependency updates, the occasional small improvement, and the encrypted hosted option. I will just do it **less actively**.
+The site, the app, and the server did not get much attention for a few years. I never stopped using Seven23, but I also did not ship much. That is changing - not because I suddenly have more hours, but because AI makes it realistic to try improvements in small windows of time.
 
-Most of my building time now goes to [Shellui](https://shellui.com), a microfrontend shell so you can work on the app instead of the infrastructure around it. Seven23 stays open source, still MIT, still there. The pace simply matches a project I run for myself and for whoever else finds it useful - not a full-time product company.
+I will **keep maintaining Seven23**: bug fixes, dependency updates, the encrypted hosted option, and, I hope, a few upgrades when the opportunity is there. The project stays open source, still MIT, still there.
 
 If something is broken, the [bug tracker](https://github.com/sebastienbarbier/seven23/issues) is still the right place.
 

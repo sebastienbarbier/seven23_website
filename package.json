@@ -5,6 +5,7 @@
   "packageManager": "pnpm@10.28.1",
   "scripts": {
     "fetch-init": "bash scripts/fetch-init.sh",
+    "start": "pnpm run dev",
     "dev": "bash scripts/fetch-init.sh && eleventy --serve --watch",
     "build": "bash scripts/fetch-init.sh && eleventy",
     "clean": "rm -rf _site .cache"

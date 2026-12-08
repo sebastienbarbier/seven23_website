@@ -36,44 +36,62 @@
     var rand = mulberry32(opts.seed >>> 0);
     var colors = opts.colors && opts.colors.length ? opts.colors : PALETTE;
     var hero = opts.mode === "hero";
-    var count = hero ? 6 : 3;
-    var peak = hero ? 0.78 : 0.32;
+    var count = hero ? 7 : 4;
+    var peak = hero ? 0.55 : 0.26;
+    var blur = hero ? 8 : 5;
     var defs = "";
     var shapes = "";
     var i;
+    defs +=
+      '<filter id="' + opts.id + '-blur" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">' +
+      '<feGaussianBlur stdDeviation="' + blur + '"/>' +
+      "</filter>";
     for (i = 0; i < count; i += 1) {
       var color = colors[Math.floor(rand() * colors.length)];
-      var cx = (12 + rand() * 76).toFixed(1);
-      var cy = (8 + rand() * 84).toFixed(1);
-      var fx = (rand() * 100).toFixed(1);
-      var fy = (rand() * 100).toFixed(1);
-      var radius = (32 + rand() * 46).toFixed(1);
-      var rot = ((rand() - 0.5) * 80).toFixed(1);
-      var sx = (0.8 + rand() * 1.05).toFixed(2);
-      var sy = (0.5 + rand() * 1.05).toFixed(2);
-      var tx = ((rand() - 0.5) * 28).toFixed(1);
-      var ty = ((rand() - 0.5) * 28).toFixed(1);
+      /* Hero blooms sit toward the right so the title side stays light. */
+      var cx = (hero ? 42 + rand() * 78 : rand() * 100).toFixed(1);
+      var cy = (rand() * 100).toFixed(1);
+      var fx = (20 + rand() * 60).toFixed(1);
+      var fy = (20 + rand() * 60).toFixed(1);
+      var radius = (90 + rand() * 70).toFixed(1);
+      var rot = ((rand() - 0.5) * 50).toFixed(1);
+      var sx = (1.1 + rand() * 0.9).toFixed(2);
+      var sy = (0.85 + rand() * 0.8).toFixed(2);
+      var tx = ((rand() - 0.5) * 16).toFixed(1);
+      var ty = ((rand() - 0.5) * 16).toFixed(1);
       var gid = opts.id + "-" + i;
-      var a0 = peak * (0.62 + rand() * 0.38);
+      var a0 = peak * (0.55 + rand() * 0.45);
+      if (hero && parseFloat(cx) < 62) a0 *= 0.28;
       defs +=
         '<radialGradient id="' + gid + '" cx="' + cx + '%" cy="' + cy +
         '%" r="' + radius + '%" fx="' + fx + '%" fy="' + fy + '%">' +
         '<stop offset="0%" stop-color="' + color + '" stop-opacity="' + a0.toFixed(2) + '"/>' +
-        '<stop offset="58%" stop-color="' + color + '" stop-opacity="' + (a0 * 0.42).toFixed(2) + '"/>' +
+        '<stop offset="32%" stop-color="' + color + '" stop-opacity="' + (a0 * 0.45).toFixed(2) + '"/>' +
+        '<stop offset="68%" stop-color="' + color + '" stop-opacity="' + (a0 * 0.12).toFixed(2) + '"/>' +
         '<stop offset="100%" stop-color="' + color + '" stop-opacity="0"/>' +
         "</radialGradient>";
       shapes +=
         '<g transform="translate(' + tx + " " + ty + ") rotate(" + rot +
         " 50 50) scale(" + sx + " " + sy + ')">' +
-        '<ellipse cx="50" cy="50" rx="46" ry="34" fill="url(#' + gid + ')"/>' +
+        '<ellipse cx="50" cy="50" rx="78" ry="62" fill="url(#' + gid + ')"/>' +
         "</g>";
+    }
+    if (hero) {
+      defs +=
+        '<radialGradient id="' + opts.id + '-light" cx="0%" cy="46%" r="78%" fx="0%" fy="42%">' +
+        '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>' +
+        '<stop offset="42%" stop-color="#ffffff" stop-opacity="0.55"/>' +
+        '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>' +
+        "</radialGradient>";
+      shapes +=
+        '<ellipse cx="8" cy="48" rx="62" ry="78" fill="url(#' + opts.id + '-light)"/>';
     }
     var drift = opts.drift ? " grad-drift" : "";
     return (
       '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" focusable="false">' +
       '<rect width="100" height="100" fill="#ffffff"/>' +
       "<defs>" + defs + "</defs>" +
-      '<g class="grad-layers' + drift + '">' + shapes + "</g></svg>"
+      '<g class="grad-layers' + drift + '" filter="url(#' + opts.id + '-blur)">' + shapes + "</g></svg>"
     );
   }
 

@@ -621,20 +621,6 @@ body.nav-open {
   position: relative;
 }
 
-.hero-copy::before {
-  content: "";
-  display: none;
-  position: absolute;
-  z-index: -1;
-  inset: calc(var(--space-2) * -1) 0;
-  background: radial-gradient(
-    90% 140% at 0% 40%,
-    rgba(255, 255, 255, 0.92),
-    rgba(255, 255, 255, 0.55) 52%,
-    rgba(255, 255, 255, 0) 78%
-  );
-}
-
 .hero-copy h1 {
   max-width: 12ch;
   margin-bottom: var(--space-2);
@@ -784,10 +770,6 @@ body.nav-open {
   .hero-copy {
     grid-column: span 5;
     grid-row: 1;
-  }
-
-  .hero-copy::before {
-    display: block;
   }
 
   .hero-copy h1 {

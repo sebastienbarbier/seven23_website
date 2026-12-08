@@ -175,7 +175,7 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
 
 {% set latestPost = collections.posts | reverse | first %}
 {% if latestPost %}
-<section class="band band-plain" aria-labelledby="home-blog-heading" style="padding-top: 0;">
+<section class="band band-plain band-follow" aria-labelledby="home-blog-heading">
   <div class="container home-blog">
     <p class="eyebrow" id="home-blog-heading" style="--accent-ink: var(--ink-report)">From the blog</p>
     <article>
@@ -190,7 +190,7 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
 </section>
 {% endif %}
 
-<section class="band band-plain" aria-labelledby="faq-heading" style="padding-top: 0;">
+<section class="band band-plain band-follow" aria-labelledby="faq-heading">
   <div class="container">
     <h2 id="faq-heading">Questions</h2>
     <div class="faq">

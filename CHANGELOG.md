@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
 
+## [2.0.2] - 2026-12-08
+
+### 🐛 Bug Fixes
+
+- One gap under the site header on every page except home: 40px on small screens, 64px from 960px up. It comes from the spacing scale and is set once on the main content.
+
 ## [2.0.1] - 2026-12-08
 
 ### 🛠 Improvements

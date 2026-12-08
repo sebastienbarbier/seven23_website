@@ -38,6 +38,7 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 - Screenshots of the real app, compressed to WebP for the layout, with PNG fallbacks.
 - One 8px spacing scale and one 12-column content grid (1120px max, shared gutters). Header, hero, sections, and footer use that shell.
+- Homepage hero: iPad and iPhone screenshots in CSS frames, on a layered radial gradient from the app palette, inside a white mat. Page background is white.
 - Mobile navigation, focus states, and contrast checked against the section colors.
 
 ## [1.0.0] - 2026-08-24

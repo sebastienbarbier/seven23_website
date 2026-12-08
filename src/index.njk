@@ -12,39 +12,44 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
 
 <section class="hero" aria-label="Introduction">
   <div class="passepartout">
-    <figure class="hero-figure">
-      <picture>
-        <source
-          media="(max-width: 900px)"
-          srcset="/images/screenshots/opt/hero-ipad-1600.webp"
-          type="image/webp">
-        <source
-          srcset="/images/screenshots/opt/hero-ipad-1600.webp 1600w, /images/screenshots/opt/hero-ipad-2400.webp 2400w"
-          sizes="100vw"
-          type="image/webp">
-        <img
-          src="{{ features.dashboard.src }}"
-          alt="{{ features.dashboard.alt }}"
-          width="{{ features.dashboard.width }}"
-          height="{{ features.dashboard.height }}"
-          fetchpriority="high"
-          decoding="async">
-      </picture>
-    </figure>
-    <div class="hero-caption">
-      <p class="eyebrow" style="--accent-ink: var(--ink)">Fully manual budget</p>
-      <h1>See where your money actually goes.</h1>
-      <p class="lede">Write each transaction yourself. Seven23 is end-to-end encrypted, open source, and still maintained by the person who started it in 2011.</p>
-      <div class="hero-actions">
-        <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
-        <a class="btn btn-outlined" href="/product/">See the product</a>
+    {% gradient "hero", 240422, "#1e88e5,#0097a7,#43a047,#ef6c00,#5c6bc0" %}
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <p class="eyebrow" style="--accent-ink: var(--ink-dashboard)">Fully manual budget</p>
+        <h1>See where your money actually goes.</h1>
+        <p class="lede">Write each transaction yourself. Seven23 is end-to-end encrypted, open source, and still maintained by the person who started it in 2011.</p>
+        <div class="hero-actions">
+          <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
+          <a class="btn btn-outlined" href="/product/">See the product</a>
+        </div>
+        <p class="fine">No account needed to try it.</p>
       </div>
-      <p class="fine">No account needed to try it.</p>
+      <div class="hero-devices">
+        <div class="device device-ipad">
+          <div class="device-screen">
+            <picture>
+              <source srcset="/images/devices/ipad-dashboard-900.avif 900w, /images/devices/ipad-dashboard-1600.avif 1600w" type="image/avif" sizes="(min-width: 960px) 42vw, 70vw">
+              <source srcset="/images/devices/ipad-dashboard-900.webp 900w, /images/devices/ipad-dashboard-1600.webp 1600w" type="image/webp" sizes="(min-width: 960px) 42vw, 70vw">
+              <img src="/images/devices/ipad-dashboard-1600.webp" width="1600" height="1199" alt="Seven23 dashboard on iPad: month and year totals, an income and expense chart, pending payments, and a three-month calendar. Figures are sample data." fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+        </div>
+        <div class="device device-phone">
+          <div class="device-screen">
+            <picture>
+              <source srcset="/images/devices/iphone-transactions-420.avif 420w, /images/devices/iphone-transactions-780.avif 780w" type="image/avif" sizes="(min-width: 960px) 16vw, 28vw">
+              <source srcset="/images/devices/iphone-transactions-420.webp 420w, /images/devices/iphone-transactions-780.webp 780w" type="image/webp" sizes="(min-width: 960px) 16vw, 28vw">
+              <img src="/images/devices/iphone-transactions-780.webp" width="780" height="1691" alt="Seven23 transactions for April on iPhone 15 Pro: balance, category counts, and a day-by-day list. Figures are sample data." fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="band band-intro" aria-labelledby="idea-heading">
+  {% gradient "soft", 11, "#1e88e5,#0097a7" %}
   <div class="container">
     <p class="eyebrow">The idea</p>
     <p class="promise" id="idea-heading">How much did I spend on drinks this month? Not a forecast. The amount you typed in.</p>
@@ -58,6 +63,7 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
 </section>
 
 <section class="band band-transactions" aria-labelledby="transactions-heading">
+  {% gradient "soft", 12, "#0097a7,#1e88e5" %}
   <div class="container-wide split">
     <div class="split-copy">
       <p class="eyebrow">Transactions</p>
@@ -73,6 +79,7 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
 </section>
 
 <section class="band band-categories" aria-labelledby="categories-heading">
+  {% gradient "soft", 13, "#43a047,#0097a7" %}
   <div class="container-wide split reverse">
     <div class="split-copy">
       <p class="eyebrow">Categories</p>
@@ -85,6 +92,7 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
 </section>
 
 <section class="band band-changes" aria-labelledby="changes-heading">
+  {% gradient "soft", 14, "#ef6c00,#43a047" %}
   <div class="container-wide split">
     <div class="split-copy">
       <p class="eyebrow">Changes</p>
@@ -97,6 +105,7 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
 </section>
 
 <section class="band band-report" aria-labelledby="report-heading">
+  {% gradient "soft", 15, "#5c6bc0,#ef6c00" %}
   <div class="container-wide split reverse">
     <div class="split-copy">
       <p class="eyebrow">Report</p>
@@ -142,6 +151,7 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
 </section>
 
 <section class="band band-privacy" aria-labelledby="privacy-heading">
+  {% gradient "soft", 16, "#607d8b,#1e88e5" %}
   <div class="container split">
     <div class="split-copy">
       <p class="eyebrow">Privacy</p>
@@ -205,6 +215,7 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
 </section>
 
 <section class="band band-close" aria-labelledby="cta-heading">
+  {% gradient "soft", 17, "#1e88e5,#5c6bc0" %}
   <div class="container cta-panel">
     <h2 id="cta-heading">Open it and type one transaction.</h2>
     <p class="lede">The app runs in the browser. Try it before you create an account. When you want sync and an encrypted backup, connect a server.</p>

@@ -1,4 +1,24 @@
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { renderSvg } = require("./src/js/gradient.cjs");
+
 export default function (eleventyConfig) {
+  eleventyConfig.addShortcode("gradient", (mode, seed, colors) => {
+    const list = String(colors || "")
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+    const id = `s${mode}${seed}`;
+    const svg = renderSvg({
+      id,
+      seed: Number(seed) || 1,
+      mode: mode || "soft",
+      colors: list,
+      drift: false,
+    });
+    return `<div class="grad grad-${mode}" data-grad="${mode}" data-seed="${Number(seed) || 1}" data-colors="${list.join(",")}" aria-hidden="true">${svg}</div>`;
+  });
   eleventyConfig.addPassthroughCopy({ public: "/" });
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js");

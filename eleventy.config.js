@@ -35,6 +35,8 @@ export default function (eleventyConfig) {
         (item) =>
           item.url &&
           item.url !== "/404.html" &&
+          !String(item.url).startsWith("/pricing") &&
+          item.data?.robots !== "noindex" &&
           item.outputPath &&
           item.outputPath.endsWith(".html")
       )
@@ -91,7 +93,8 @@ function breadcrumbs(pageUrl, title) {
   const crumbs = [{ name: "Home", url: "/" }];
   const sections = {
     "/product/": "Product",
-    "/pricing/": "Pricing",
+    "/privacy/": "Privacy",
+    "/self-host/": "Self-host",
     "/blog/": "Blog",
     "/resources/": "Resources",
     "/about-us/": "About",
@@ -126,6 +129,12 @@ function buildJsonLd(ctx) {
     name: "Seven23",
     url: `${base}/`,
     logo,
+    email: "mailto:contact@seven23.io",
+    founder: {
+      "@type": "Person",
+      name: site.author?.name,
+      url: site.author?.url,
+    },
     sameAs: site.sameAs,
   });
 
@@ -139,26 +148,47 @@ function buildJsonLd(ctx) {
     publisher: { "@id": `${base}/#organization` },
   });
 
-  if (ctx.pageUrl === "/" || ctx.pageUrl === "/product/") {
+  if (ctx.software) {
     graph.push({
       "@type": "SoftwareApplication",
+      "@id": `${base}/#app`,
       name: "Seven23",
       applicationCategory: "FinanceApplication",
+      applicationSubCategory: "Budgeting",
       operatingSystem: "Web",
       url: site.appUrl,
       description: site.description,
       image,
-      offers: {
-        "@type": "AggregateOffer",
-        lowPrice: "0",
-        highPrice: String(ctx.terms?.yearly_price ?? "45"),
-        priceCurrency: "EUR",
+      screenshot: image,
+      inLanguage: "en",
+      license: "https://opensource.org/license/mit",
+      codeRepository: site.appRepo,
+      featureList: [
+        "Manual transactions",
+        "Categories",
+        "Dashboard",
+        "Reports for a date range",
+        "Hand-entered exchange rates",
+        "Currency convertor",
+        "Search",
+        "Recurrent transactions",
+        "Multiple accounts",
+        "JSON import and export",
+        "Optional Nomad List view",
+        "End-to-end encryption",
+        "Light and dark themes",
+        "Self-hosting",
+      ],
+      author: {
+        "@type": "Person",
+        name: site.author?.name,
+        url: site.author?.url,
       },
       publisher: { "@id": `${base}/#organization` },
     });
   }
 
-  if (ctx.pageUrl === "/pricing/" && Array.isArray(ctx.faq) && ctx.faq.length) {
+  if (Array.isArray(ctx.faq) && ctx.faq.length) {
     graph.push({
       "@type": "FAQPage",
       mainEntity: ctx.faq.map((item) => ({

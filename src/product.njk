@@ -1,129 +1,132 @@
 ---
 layout: layouts/base.njk
 permalink: /product/
-title: Manual budget app with encrypted sync | Seven23
-description: Dashboard, reports, categories, and exchange rates - a fully manual budget app with end-to-end encryption.
+accent: dashboard
+software: true
+title: Manual budget, with the screens to prove it | Seven23
+description: Dashboard, transactions, categories, exchange rates, reports, search, and a convertor. Seven23 is a fully manual budget app with end-to-end encryption.
 ---
-{% from "macros/device.njk" import frame %}
+{% from "macros/shot.njk" import shot %}
+
+<header class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Product</p>
+    <h1>What you write down is what you see.</h1>
+    <p class="lede">No bank feed. You enter the transaction, the category, and the exchange rate. The dashboard and the report are just those notes, added up.</p>
+  </div>
+</header>
 
 <div class="container">
-  <h1 class="product-headline">What gets measured,<br>gets managed.</h1>
-  <p class="product-lede">A fully manual budget app: write each transaction down, categorize it, convert it, and sync it.</p>
-
-  <div id="devices" class="devices-showcase hidden">
-    {{ frame(
-      src="/images/screenshots/hero-dashboard-ipad.png",
-      alt="Seven23 dashboard on iPad with charts, heatmap, and monthly stats",
-      kind="ipad",
-      orientation="landscape",
-      width="2732",
-      height="2048",
-      extra="devices-ipad"
-    ) }}
-    {{ frame(
-      src="/images/screenshots/hero-dashboard-iphone.png",
-      alt="Seven23 dashboard on iPhone",
-      kind="iphone",
-      orientation="portrait",
-      width="1179",
-      height="2556",
-      extra="devices-iphone"
-    ) }}
-  </div>
-
-  <div class="pillars">
-    <p class="pillar">Write down each transaction to have an overview of your month.</p>
-    <p class="pillar">Categorize them to quickly see where money goes.</p>
-    <p class="pillar">Convert them all in a unique currency.</p>
-    <p class="pillar">Synchronize between all your devices.</p>
-  </div>
+  <ul class="color-index">
+    <li><a href="#dashboard" style="--swatch: var(--c-dashboard)"><span class="swatch" aria-hidden="true"></span>Dashboard</a></li>
+    <li><a href="#transactions" style="--swatch: var(--c-transactions)"><span class="swatch" aria-hidden="true"></span>Transactions</a></li>
+    <li><a href="#categories" style="--swatch: var(--c-categories)"><span class="swatch" aria-hidden="true"></span>Categories</a></li>
+    <li><a href="#changes" style="--swatch: var(--c-changes)"><span class="swatch" aria-hidden="true"></span>Changes</a></li>
+    <li><a href="#report" style="--swatch: var(--c-report)"><span class="swatch" aria-hidden="true"></span>Report</a></li>
+    <li><a href="#search" style="--swatch: var(--c-search)"><span class="swatch" aria-hidden="true"></span>Search</a></li>
+    <li><a href="#convertor" style="--swatch: var(--c-convertor)"><span class="swatch" aria-hidden="true"></span>Convertor</a></li>
+    <li><a href="#nomads" style="--swatch: var(--c-nomads)"><span class="swatch" aria-hidden="true"></span>Nomads</a></li>
+  </ul>
 </div>
 
-<section class="container stack stack-lg mb-12">
-  <article class="feature-pair js-reveal">
-    {{ frame(
-      src="/images/screenshots/feature-report-ipad.png",
-      alt="Yearly report with category pie chart, activity heatmaps, and income versus expenses",
-      kind="ipad",
-      orientation="portrait",
-      width="2048",
-      height="2732",
-      extra="feature-device",
-      loading="lazy"
-    ) }}
-    <div class="feature-copy">
-      <h2>Dashboard &amp; report</h2>
-      <p>Keep an eye on latest spending, then pick a date range and see how things went - by category, by day, by month.</p>
+<div class="container-wide stack">
+  <article class="feature-block split" id="dashboard" style="--accent: var(--c-dashboard); --accent-ink: var(--ink-dashboard)">
+    <div class="split-copy">
+      <p class="eyebrow">Dashboard</p>
+      <h2>The month, the year, the last week.</h2>
+      <p>The dashboard opens on totals for the current month and the year, then a 30-day and a 7-day trend. A chart switches between 7 days, 1 month, 3 months, 6 months, 1 year, year to date, and everything. Pending payments and a calendar of recent days sit underneath.</p>
+    </div>
+    {{ shot(features.dashboard, "", false, "(min-width: 900px) 56vw, 100vw") }}
+  </article>
+
+  <article class="feature-block split reverse" id="transactions" style="--accent: var(--c-transactions); --accent-ink: var(--ink-transactions)">
+    <div class="split-copy">
+      <p class="eyebrow">Transactions</p>
+      <h2>One line for every payment.</h2>
+      <p>Browse by year, month, and day. The month shows a balance, income, expenses, and a bar for each category. Adding a transaction takes a name, income or expense, amount, currency, date, and category. You can flag a pending payment, attach an exchange price, or mark it as recurrent.</p>
+    </div>
+    <div class="phone-pair">
+      {{ shot(features.transactions, "", false, "50vw") }}
+      {{ shot(features.transactionForm, "shot-phone", false, "280px") }}
     </div>
   </article>
 
-  <article class="feature-pair feature-pair-reverse js-reveal">
-    {{ frame(
-      src="/images/screenshots/feature-changes-ipad.png",
-      alt="Exchange-rate history for Swiss francs, with each change recorded by hand",
-      kind="ipad",
-      orientation="landscape",
-      width="2732",
-      height="2048",
-      extra="feature-device",
-      loading="lazy"
-    ) }}
-    <div class="feature-copy">
-      <h2>Why track exchange rates by hand?</h2>
-      <p>ATM and booth rates never quite match the headline number, and often hide fees. Write down each exchange so the app knows the rate you actually got.</p>
-      <p>Every transaction can then be shown in a currency of your choice - useful if you travel or live across more than one currency.</p>
+  <article class="feature-block split" id="categories" style="--accent: var(--c-categories); --accent-ink: var(--ink-categories)">
+    <div class="split-copy">
+      <p class="eyebrow">Categories</p>
+      <h2>Where it went, not only that it went.</h2>
+      <p>Categories roll a month into a few names you chose. Open one for its own chart and the transactions inside it. Amounts keep the currency you paid with, next to the converted figure. The app also suggests categories when you are starting out.</p>
     </div>
+    {{ shot(features.categories, "shot-phone", false, "(min-width: 900px) 320px, 78vw") }}
   </article>
 
-  <article class="js-reveal">
-    <h2 class="center">Categories &amp; transactions</h2>
-    <p class="center" style="color: var(--color-ink-muted); max-width: 36rem; margin-left: auto; margin-right: auto;">You might be spending more on one category than you think. Add a transaction in seconds, in any currency.</p>
-    <div class="phone-pair mt-4">
-      {{ frame(
-        src="/images/screenshots/feature-categories-iphone.png",
-        alt="Category detail on iPhone with multi-currency amounts",
-        kind="iphone",
-        orientation="portrait",
-        width="1179",
-        height="2556",
-        loading="lazy"
-      ) }}
-      {{ frame(
-        src="/images/screenshots/feature-transaction-iphone.png",
-        alt="Add transaction form on iPhone",
-        kind="iphone",
-        orientation="portrait",
-        width="1179",
-        height="2556",
-        loading="lazy"
-      ) }}
+  <article class="feature-block split reverse" id="changes" style="--accent: var(--c-changes); --accent-ink: var(--ink-changes)">
+    <div class="split-copy">
+      <p class="eyebrow">Changes</p>
+      <h2>Exchange rates, kept by hand.</h2>
+      <p>Each currency has a history of changes: an ATM withdrawal, a card payment, a transfer, or a rate you set. That history is what the app uses when it shows a transaction in another currency. The published mid-market rate is not the rate in your pocket.</p>
     </div>
+    {{ shot(features.changes, "", false, "(min-width: 900px) 52vw, 100vw") }}
   </article>
 
-  <div class="js-reveal">
-    <h2 class="center">Privacy by design</h2>
-    <p class="center" style="max-width: 40rem; margin-left: auto; margin-right: auto; color: var(--color-ink-muted);">We provide secure end-to-end encryption in an open-source codebase. Only you can read your data.</p>
+  <article class="feature-block split" id="report" style="--accent: var(--c-report); --accent-ink: var(--ink-report)">
+    <div class="split-copy">
+      <p class="eyebrow">Report</p>
+      <h2>Any two dates.</h2>
+      <p>Set a start and an end. The report states income, expenses, and the balance, plus a recent monthly average. Calendars show which days had activity. A line chart compares income and expenses, and a breakdown shows categories.</p>
+    </div>
+    {{ shot(features.report, "", false, "(min-width: 900px) 420px, 80vw") }}
+  </article>
+
+  <article class="feature-block" id="search" style="--accent: var(--c-search); --accent-ink: var(--ink-search)">
+    <p class="eyebrow">Search</p>
+    <h2>Find the line you remember.</h2>
+    <p class="lede">Search looks through the transactions you wrote. It is the pink section of the app, next to the convertor and the rest of the menu.</p>
+  </article>
+
+  <article class="feature-block split" id="convertor" style="--accent: var(--c-convertor); --accent-ink: var(--ink-convertor)">
+    <div class="split-copy">
+      <p class="eyebrow">Convertor</p>
+      <h2>One amount, every currency you track.</h2>
+      <p>Type a number, pick the currency, and see it in the others. The rates are the ones from your changes, not a live market feed you did not record.</p>
+    </div>
+    {{ shot(features.convertor, "shot-phone", false, "(min-width: 900px) 320px, 78vw") }}
+  </article>
+
+  <article class="feature-block" id="nomads" style="--accent: var(--c-nomads); --accent-ink: var(--ink-nomads)">
+    <p class="eyebrow">Nomads</p>
+    <h2>Trips, if you use Nomad List.</h2>
+    <p class="lede">Connect Nomad List and Seven23 adds trips, cities, and countries. Without that connection, the section is not in the way.</p>
+  </article>
+
+  <article class="feature-block" id="also" style="--accent: var(--c-settings); --accent-ink: var(--ink-settings)">
+    <p class="eyebrow">Settings</p>
+    <h2>Also included</h2>
+    <div class="card-grid">
+      <article class="color-card" style="--accent: var(--c-settings); --accent-ink: var(--ink-settings)">
+        <h3>Several accounts</h3>
+        <p>Keep more than one budget in settings.</p>
+      </article>
+      <article class="color-card" style="--accent: var(--c-dashboard); --accent-ink: var(--ink-dashboard)">
+        <h3>Import and export</h3>
+        <p>Move a JSON file in or out, including when you first open the app.</p>
+      </article>
+      <article class="color-card" style="--accent: var(--c-report); --accent-ink: var(--ink-report)">
+        <h3>Light and dark</h3>
+        <p>Switch theme. Section colors stay with their pages.</p>
+      </article>
+      <article class="color-card" style="--accent: var(--c-convertor); --accent-ink: var(--ink-convertor)">
+        <h3>Your own server</h3>
+        <p>The login screen can point at a different server. See <a href="/self-host/">self-hosting</a>.</p>
+      </article>
+    </div>
+  </article>
+</div>
+
+<section class="band band-close">
+  <div class="container cta-panel">
+    <h2>Try a month of typing.</h2>
+    <p class="lede">Open the app in the browser. An account comes later, when you want sync and an encrypted backup.</p>
+    <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
   </div>
-</section>
-
-<section class="container mb-12">
-  <h2 class="center">Also included</h2>
-  <ul class="other-features">
-    <li>Multi-account</li>
-    <li>Convertor</li>
-    <li>Dark mode</li>
-    <li>Import / export</li>
-    <li>Open source</li>
-    <li>API for developers</li>
-    <li>Self-hostable</li>
-    <li>Recurring transactions</li>
-    <li>Search</li>
-    <li>Works offline</li>
-  </ul>
-</section>
-
-<section class="cta-section container mb-6">
-  <h2>Find out if it works for you.</h2>
-  <p>Use it in the browser without creating an account.</p>
-  <a class="btn btn-contained" href="{{ site.appUrl }}">Launch app</a>
 </section>

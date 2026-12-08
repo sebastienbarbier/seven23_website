@@ -1,12 +1,14 @@
 ---
 layout: layouts/base.njk
+accent: report
 ---
 <article class="container post">
   <header class="post-header">
+    <p class="eyebrow"><a href="/blog/">Blog</a></p>
     <h1>{{ title }}</h1>
     <p class="post-meta">
       <time datetime="{{ page.date | htmlDate }}">{{ page.date | readableDate }}</time>
-      {% if author %}<span aria-hidden="true">·</span> {{ author }}{% endif %}
+      {% if author %}<span aria-hidden="true"> · </span>{{ author }}{% endif %}
     </p>
   </header>
   <div class="prose post-body">

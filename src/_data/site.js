@@ -1,11 +1,12 @@
 export default {
-  title: "Seven23 - Fully manual budget app",
+  title: "Seven23, a fully manual budget app",
   description:
-    "A fully manual budget app to track personal expenses. Open source, end-to-end encrypted, hosted in France. Try it without an account.",
+    "Seven23 is a privacy-first, open-source budget app. Write each transaction yourself. End-to-end encrypted, maintained since 2011, with a server you can host yourself.",
   url: "https://seven23.io",
   appUrl: "https://app.seven23.io",
   ogImage: "/images/screenshots/hero-dashboard-ipad.png",
-  ogImageAlt: "Seven23 dashboard on iPad: monthly totals, income and expense charts, and a spending heatmap",
+  ogImageAlt:
+    "Seven23 dashboard on iPad: monthly totals, an income and expense chart, pending payments, and a spending calendar",
   ogImageWidth: 2732,
   ogImageHeight: 2048,
   locale: "en_GB",
@@ -17,6 +18,11 @@ export default {
   },
   sameAs: [
     "https://github.com/sebastienbarbier/seven23",
+    "https://github.com/sebastienbarbier/seven23_server",
     "https://sebastienbarbier.com",
   ],
+  docsUrl: "https://seven23.readthedocs.io/en/latest/",
+  serverDocsUrl: "https://seven23-server.readthedocs.io/en/latest/",
+  serverRepo: "https://github.com/sebastienbarbier/seven23_server",
+  appRepo: "https://github.com/sebastienbarbier/seven23",
 };

@@ -1,0 +1,18 @@
+{% macro shot(item, className="", eager=false, sizes="(min-width: 900px) 640px, 100vw") %}
+<figure class="shot {{ className }}">
+  <div class="shot-mat">
+    <picture>
+      <source srcset="{{ item.webp }}" type="image/webp">
+      <img
+        src="{{ item.src }}"
+        alt="{{ item.alt }}"
+        width="{{ item.width }}"
+        height="{{ item.height }}"
+        sizes="{{ sizes }}"
+        {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+        decoding="async"
+      >
+    </picture>
+  </div>
+</figure>
+{% endmacro %}

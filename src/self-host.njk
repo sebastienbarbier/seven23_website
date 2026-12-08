@@ -1,0 +1,73 @@
+---
+layout: layouts/base.njk
+permalink: /self-host/
+accent: convertor
+software: true
+title: Self-host the app and the server | Seven23
+description: Run Seven23 yourself. The app and the server are open source. Point the browser app at your server, or use the instance hosted in France.
+---
+
+<header class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Self-host</p>
+    <h1>Your server, or the one in France.</h1>
+    <p class="lede">The browser app can talk to the official server, or to one you run. The interface is the same. Sync and encrypted backup need a server. Trying the app on one device does not.</p>
+  </div>
+</header>
+
+<div class="container">
+  <ol class="steps">
+    <li>
+      <strong>1. Use it locally first</strong>
+      <p>Open <a href="{{ site.appUrl }}">app.seven23.io</a> and start without an account. You can also import a JSON file from the first screen.</p>
+    </li>
+    <li>
+      <strong>2. Choose a server</strong>
+      <p>The login flow has a server step. Settings has one too. Paste the address of your API, or leave the official host.</p>
+    </li>
+    <li>
+      <strong>3. Run the server</strong>
+      <p>The API lives in <a href="{{ site.serverRepo }}">seven23_server</a>. Read the <a href="{{ site.serverDocsUrl }}">server documentation</a>. ReDoc and Swagger are published on the official API.</p>
+    </li>
+    <li>
+      <strong>4. Run the app</strong>
+      <p>The interface is <a href="{{ site.appRepo }}">seven23</a>. A public image is documented in that repository: <code>sebastienbarbier/seven23_app</code>. App docs: <a href="{{ site.docsUrl }}">seven23.readthedocs.io</a>.</p>
+    </li>
+  </ol>
+
+  <div class="stack" style="padding-top: 48px;">
+    <section>
+      <h2>The official instance</h2>
+      <p class="lede">If you do not want to operate a server, the hosted app is at <a href="{{ site.appUrl }}">app.seven23.io</a> and the API at <a href="https://api.seven23.io">api.seven23.io</a>. Hosting for the site and the service is in France, with OVH. There is also an unstable build at <a href="https://next.seven23.io">next.seven23.io</a>.</p>
+    </section>
+    <section>
+      <h2>Useful links</h2>
+      <div class="card-grid">
+        <article class="color-card">
+          <h3>Documentation</h3>
+          <p><a href="{{ site.docsUrl }}">App docs</a> and <a href="{{ site.serverDocsUrl }}">server docs</a>.</p>
+        </article>
+        <article class="color-card">
+          <h3>Source</h3>
+          <p><a href="{{ site.appRepo }}">App</a> and <a href="{{ site.serverRepo }}">server</a>, both MIT licensed.</p>
+        </article>
+        <article class="color-card">
+          <h3>Sample data</h3>
+          <p><a href="https://generator.seven23.io">generator.seven23.io</a> builds a fake import file for tests.</p>
+        </article>
+        <article class="color-card">
+          <h3>Issues</h3>
+          <p>App bugs go to the <a href="{{ site.appRepo }}/issues">app tracker</a>. Server bugs go to the <a href="{{ site.serverRepo }}/issues">server tracker</a>.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="band band-close">
+  <div class="container cta-panel">
+    <h2>Or just open the app.</h2>
+    <p class="lede">Self-hosting can wait. The interface is the same one you will point at your own server later.</p>
+    <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
+  </div>
+</section>

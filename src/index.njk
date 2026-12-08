@@ -1,51 +1,54 @@
 ---
 layout: layouts/base.njk
 permalink: /
-title: Seven23 - Fully manual budget app
-description: A fully manual budget app to track personal expenses. Open source, end-to-end encrypted, hosted in France. Try it without an account.
+bodyClass: page-home
+accent: dashboard
+software: true
+showFaq: true
+title: Seven23, a fully manual budget app
+description: Seven23 is a privacy-first, open-source budget app. Write each transaction yourself. End-to-end encrypted, maintained since 2011. Try it in the browser before you create an account.
 ---
-{% from "macros/device.njk" import frame %}
+{% from "macros/shot.njk" import shot %}
 
 <section class="hero" aria-label="Introduction">
-  <div class="hero-grid">
-    <div class="hero-copy">
+  <div class="passepartout">
+    <figure class="hero-figure">
+      <picture>
+        <source
+          media="(max-width: 900px)"
+          srcset="/images/screenshots/opt/hero-ipad-1600.webp"
+          type="image/webp">
+        <source
+          srcset="/images/screenshots/opt/hero-ipad-1600.webp 1600w, /images/screenshots/opt/hero-ipad-2400.webp 2400w"
+          sizes="100vw"
+          type="image/webp">
+        <img
+          src="{{ features.dashboard.src }}"
+          alt="{{ features.dashboard.alt }}"
+          width="{{ features.dashboard.width }}"
+          height="{{ features.dashboard.height }}"
+          fetchpriority="high"
+          decoding="async">
+      </picture>
+    </figure>
+    <div class="hero-caption">
+      <p class="eyebrow" style="--accent-ink: var(--ink)">Fully manual budget</p>
       <h1>See where your money actually goes.</h1>
-      <p class="hero-support">A fully manual budget app - open source, end-to-end encrypted, hosted in France.</p>
-      <div class="cta-group">
-        <a class="btn btn-contained" href="{{ site.appUrl }}">Launch app</a>
-        <p class="cta-note">Try it now - no account needed</p>
+      <p class="lede">Write each transaction yourself. Seven23 is end-to-end encrypted, open source, and still maintained by the person who started it in 2011.</p>
+      <div class="hero-actions">
+        <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
+        <a class="btn btn-outlined" href="/product/">See the product</a>
       </div>
-    </div>
-    <div class="hero-stage">
-      {{ frame(
-        src="/images/screenshots/hero-dashboard-ipad.png",
-        alt="Seven23 dashboard on iPad: monthly totals, income and expense charts, and a spending heatmap",
-        kind="ipad",
-        orientation="landscape",
-        width="2732",
-        height="2048",
-        extra="hero-ipad",
-        fetchpriority="high"
-      ) }}
-      {{ frame(
-        src="/images/screenshots/hero-dashboard-iphone.png",
-        alt="Seven23 dashboard on iPhone",
-        kind="iphone",
-        orientation="portrait",
-        width="1179",
-        height="2556",
-        extra="hero-iphone"
-      ) }}
+      <p class="fine">No account needed to try it.</p>
     </div>
   </div>
 </section>
 
-<section class="band band-paper" aria-label="The idea">
+<section class="band band-intro" aria-labelledby="idea-heading">
   <div class="container">
-    <p class="problem">
-      <strong>Seven23</strong> answers one simple question: <em>How much did I spend on <span class="censored">drinks</span> this month?</em> Not what you saved - where it went.
-    </p>
-    <ul class="trust-strip">
+    <p class="eyebrow">The idea</p>
+    <p class="promise" id="idea-heading">How much did I spend on drinks this month? Not a forecast. The amount you typed in.</p>
+    <ul class="trust-row">
       <li>Fully manual</li>
       <li>End-to-end encrypted</li>
       <li>Open source</li>
@@ -54,67 +57,157 @@ description: A fully manual budget app to track personal expenses. Open source, 
   </div>
 </section>
 
-<section class="band shot-section">
-  <div class="container shot-layout">
-    <div class="shot-copy">
-      <h2>Reports that show the pattern.</h2>
-      <p>Pick a date range and see income, expenses, and categories together. The product UI does the talking.</p>
-      <a class="btn btn-outlined" href="/product/">See the product</a>
+<section class="band band-transactions" aria-labelledby="transactions-heading">
+  <div class="container-wide split">
+    <div class="split-copy">
+      <p class="eyebrow">Transactions</p>
+      <h2 id="transactions-heading">A month you can read.</h2>
+      <p>Transactions are grouped by month and by day. Each one has a name, an amount, a currency, and a category. Pending payments stay visible until they clear. Mark one as recurrent when it comes back.</p>
+      <a class="section-link" href="/product/#transactions">Transactions in the product</a>
     </div>
-    {{ frame(
-      src="/images/screenshots/feature-report-ipad.png",
-      alt="Seven23 report on iPad with category breakdown, heatmaps, and totals",
-      kind="ipad",
-      orientation="portrait",
-      width="2048",
-      height="2732",
-      extra="shot-ipad",
-      loading="lazy"
-    ) }}
+    <div class="phone-pair">
+      {{ shot(features.transactions, "", false, "(min-width: 900px) 40vw, 50vw") }}
+      {{ shot(features.transactionForm, "shot-phone", false, "280px") }}
+    </div>
   </div>
 </section>
 
-<section class="band band-mist">
+<section class="band band-categories" aria-labelledby="categories-heading">
+  <div class="container-wide split reverse">
+    <div class="split-copy">
+      <p class="eyebrow">Categories</p>
+      <h2 id="categories-heading">Categories show the pattern.</h2>
+      <p>A list of payments is hard to read. A category is not. Open one and see its chart, then every transaction in it, including the original amount when you paid in another currency.</p>
+      <a class="section-link" href="/product/#categories">Categories in the product</a>
+    </div>
+    {{ shot(features.categories, "shot-phone", false, "(min-width: 900px) 320px, 70vw") }}
+  </div>
+</section>
+
+<section class="band band-changes" aria-labelledby="changes-heading">
+  <div class="container-wide split">
+    <div class="split-copy">
+      <p class="eyebrow">Changes</p>
+      <h2 id="changes-heading">The rate you actually got.</h2>
+      <p>ATM, card, and transfer rates rarely match the number in the news, and fees hide in the gap. Record each change. The convertor and your transactions can then use that rate, in the currency you want to read.</p>
+      <a class="section-link" href="/product/#changes">Exchange rates in the product</a>
+    </div>
+    {{ shot(features.changes, "", false, "(min-width: 900px) 50vw, 100vw") }}
+  </div>
+</section>
+
+<section class="band band-report" aria-labelledby="report-heading">
+  <div class="container-wide split reverse">
+    <div class="split-copy">
+      <p class="eyebrow">Report</p>
+      <h2 id="report-heading">Pick a range. See the shape.</h2>
+      <p>Choose the dates. The report adds up income, expenses, and the balance, then draws the days, the months, and the categories. The dashboard keeps the shorter view: this month, this year, the last 30 days, the last 7.</p>
+      <a class="section-link" href="/product/#report">Reports in the product</a>
+    </div>
+    {{ shot(features.report, "", false, "(min-width: 900px) 420px, 80vw") }}
+  </div>
+</section>
+
+<section class="band band-plain" aria-labelledby="also-heading">
   <div class="container">
-    <div class="quote-card">
-      <img class="avatar avatar-lg avatar-desktop" src="/images/avatar/sebastienbarbier_profile_256.jpg" width="256" height="256" alt="Sébastien Barbier" loading="lazy">
-      <div>
-        <p><span class="quote-icon" aria-hidden="true">“</span>I started this in 2011 to track expenses on a 723€ salary. It is still the tool I open every day.</p>
-        <p class="author-line">
-          <img class="avatar avatar-sm avatar-mobile" src="/images/avatar/sebastienbarbier_profile_256.jpg" width="256" height="256" alt="" loading="lazy">
-          <span><strong>Sébastien Barbier</strong>, founder</span>
-        </p>
-      </div>
+    <p class="eyebrow" style="--accent-ink: var(--ink-dashboard)">Also in the app</p>
+    <h2 id="also-heading">The rest of the toolkit.</h2>
+    <div class="card-grid cols-3">
+      <article class="color-card" style="--accent: var(--c-search); --accent-ink: var(--ink-search)">
+        <h3>Search</h3>
+        <p>Find a transaction from what you typed.</p>
+      </article>
+      <article class="color-card" style="--accent: var(--c-convertor); --accent-ink: var(--ink-convertor)">
+        <h3>Convertor</h3>
+        <p>Turn one amount into the currencies you track.</p>
+      </article>
+      <article class="color-card" style="--accent: var(--c-nomads); --accent-ink: var(--ink-nomads)">
+        <h3>Nomads</h3>
+        <p>Connect Nomad List to see trips, cities, and countries.</p>
+      </article>
+      <article class="color-card" style="--accent: var(--c-settings); --accent-ink: var(--ink-settings)">
+        <h3>Accounts</h3>
+        <p>More than one budget, plus JSON import and export.</p>
+      </article>
+      <article class="color-card" style="--accent: var(--c-dashboard); --accent-ink: var(--ink-dashboard)">
+        <h3>Themes</h3>
+        <p>Light or dark. Every section keeps its own color.</p>
+      </article>
+      <article class="color-card" style="--accent: var(--c-report); --accent-ink: var(--ink-report)">
+        <h3>Your server</h3>
+        <p>Use the hosted app, or point it at a server you run.</p>
+      </article>
     </div>
-    <div class="center mt-4">
-      <a class="btn btn-outlined" href="/about-us/">About us</a>
+  </div>
+</section>
+
+<section class="band band-privacy" aria-labelledby="privacy-heading">
+  <div class="container split">
+    <div class="split-copy">
+      <p class="eyebrow">Privacy</p>
+      <h2 id="privacy-heading">Encrypted before it leaves the device.</h2>
+      <p>Confidential data is wrapped on your device as a JSON Web Encryption token, then sent over HTTPS. The server stores the ciphertext. It cannot read your budget. The app still keeps a working copy on the device, so an unlocked phone is not a safe.</p>
+      <a class="section-link" href="/privacy/">How the encryption works</a>
     </div>
+    <div class="split-copy">
+      <p class="eyebrow">Open source</p>
+      <h2>Yours to read, and to host.</h2>
+      <p>The app and the server are MIT licensed. The official instance is hosted in France. You can run both yourself and point the app at your server.</p>
+      <a class="section-link" href="/self-host/">Self-host Seven23</a>
+    </div>
+  </div>
+</section>
+
+<section class="band band-plain" aria-labelledby="founder-heading">
+  <div class="container">
+    <p class="eyebrow" style="--accent-ink: var(--ink-changes)">Since 2011</p>
+    <h2 id="founder-heading" class="visually-hidden">From the founder</h2>
+    <div class="quote-block">
+      <img src="/images/avatar/sebastienbarbier_profile_256.jpg" width="256" height="256" alt="Sébastien Barbier">
+      <blockquote>
+        <p>I started this in 2011 to track expenses on a 723€ salary. It is still the tool I open every day.</p>
+        <footer><strong>Sébastien Barbier</strong>, founder</footer>
+      </blockquote>
+    </div>
+    <p><a class="section-link" href="/about-us/">About the project</a></p>
   </div>
 </section>
 
 {% set latestPost = collections.posts | reverse | first %}
 {% if latestPost %}
-<section class="band band-paper" aria-labelledby="home-blog-heading">
+<section class="band band-plain" aria-labelledby="home-blog-heading" style="padding-top: 0;">
   <div class="container home-blog">
-    <p class="home-blog-kicker" id="home-blog-heading">From the blog</p>
-    <article class="home-blog-card">
+    <p class="eyebrow" id="home-blog-heading" style="--accent-ink: var(--ink-report)">From the blog</p>
+    <article>
       <time datetime="{{ latestPost.date | htmlDate }}">{{ latestPost.date | readableDate }}</time>
       <h2><a href="{{ latestPost.url }}">{{ latestPost.data.title }}</a></h2>
       {% if latestPost.data.description %}
-      <p>{{ latestPost.data.description }}</p>
+      <p class="lede">{{ latestPost.data.description }}</p>
       {% endif %}
-      <a class="home-blog-more" href="{{ latestPost.url }}">Read the article</a>
+      <a class="section-link" href="{{ latestPost.url }}">Read the article</a>
     </article>
   </div>
 </section>
 {% endif %}
 
-<section class="band">
+<section class="band band-plain" aria-labelledby="faq-heading" style="padding-top: 0;">
   <div class="container">
-    <div class="cta-panel">
-      <h2>Try it without an account.</h2>
-      <p>Use Seven23 in the browser first. If it fits, you can sign up later to sync and back up encrypted data.</p>
-      <a class="btn btn-contained mt-2" href="{{ site.appUrl }}">Launch app</a>
+    <h2 id="faq-heading">Questions</h2>
+    <div class="faq">
+      {% for item in faq %}
+      <details>
+        <summary>{{ item.q }}</summary>
+        <div class="answer">{{ item.a | safe }}</div>
+      </details>
+      {% endfor %}
     </div>
+  </div>
+</section>
+
+<section class="band band-close" aria-labelledby="cta-heading">
+  <div class="container cta-panel">
+    <h2 id="cta-heading">Open it and type one transaction.</h2>
+    <p class="lede">The app runs in the browser. Try it before you create an account. When you want sync and an encrypted backup, connect a server.</p>
+    <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
   </div>
 </section>

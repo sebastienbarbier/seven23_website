@@ -21,6 +21,24 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
 
+## [2.0.0] - 2026-12-08
+
+### ✨ Feature
+
+- Visual rebuild of the marketing site: full-viewport hero in a passe-partout frame, section colors taken from the app theme, and self-hosted Source Serif and Open Sans (the same files as sebastienbarbier.com).
+- Privacy and self-host pages. The old pricing URL redirects to self-hosting.
+- Homepage FAQ, per-page titles and descriptions, Open Graph and Twitter cards, canonical URLs, sitemap, robots.txt, and JSON-LD for the organization and the application.
+
+### 🚨 Changed
+
+- Marketing pages no longer list subscription amounts.
+- Removed the SoftwareApplication price offer from structured data.
+
+### 🛠 Improvements
+
+- Screenshots of the real app, compressed to WebP for the layout, with PNG fallbacks.
+- Mobile navigation, focus states, and contrast checked against the section colors.
+
 ## [1.0.0] - 2026-08-24
 
 ### ✨ Feature

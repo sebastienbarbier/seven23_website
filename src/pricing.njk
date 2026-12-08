@@ -1,90 +1,20 @@
 ---
-layout: layouts/base.njk
-permalink: /pricing/
-title: Pricing, free trial, or self-host | Seven23
-description: Simple subscription with a free trial. Encrypted backups, hosting in France, or run your own instance.
+permalink: /pricing/index.html
+layout: false
+eleventyExcludeFromCollections: true
+robots: noindex
 ---
-
-<div class="container pricing">
-  <header class="page-header">
-    <h1>Pricing</h1>
-  </header>
-
-  <div class="pricing-layout">
-    <div>
-      <div class="paper" style="padding: 8px 20px 0;">
-        <div class="price-row">
-          <p class="price">
-            {{ terms.monthly_price }}<span>€</span>
-            <small>per month</small>
-          </p>
-          <p class="price">
-            {{ terms.yearly_price }}<span>€</span>
-            <small>per year</small>
-          </p>
-        </div>
-
-        <div class="price-list">
-          <p>
-            <span class="check" aria-hidden="true">✓</span>
-            <span>{{ terms.trial_period }} days trial, <span style="font-size: 0.85em;">no credit card needed</span></span>
-          </p>
-          <p>
-            <span class="check" aria-hidden="true">✓</span>
-            <span>Sync across devices</span>
-          </p>
-          <p>
-            <span class="check" aria-hidden="true">✓</span>
-            <span>Encrypted data backup</span>
-          </p>
-          <p class="price-host">
-            <span class="check" aria-hidden="true">✓</span>
-            <span class="price-host-copy">
-              Hosted in France
-              <a class="price-host-logo" href="https://www.ovhcloud.com">
-                <img src="/images/svg/ovh_mono_logo.svg" alt="OVH">
-              </a>
-            </span>
-          </p>
-        </div>
-      </div>
-      <p class="note">Subscription is handled in the app</p>
-    </div>
-
-    <div>
-      <ul class="trust-points">
-        <li>
-          <strong>Try before you subscribe</strong>
-          <p>Use the app without an account. When you want sync and backup, start a trial - no card required.</p>
-        </li>
-        <li>
-          <strong>Encrypted backups</strong>
-          <p>Confidential data is encrypted on your device before it reaches our servers. We cannot read it.</p>
-        </li>
-        <li>
-          <strong>Hosted in the EU</strong>
-          <p>Infrastructure is in France, with OVH.</p>
-        </li>
-        <li>
-          <strong>Or host it yourself</strong>
-          <p>Run your own instance at no cost, with every feature, no limits. See the <a href="https://seven23.readthedocs.io/en/latest/">documentation</a> to get started.</p>
-        </li>
-      </ul>
-    </div>
-  </div>
-
-  <section>
-    <h2>We give 10% back</h2>
-    <p>For each new subscription, <strong>10% is donated</strong> to projects we care about - around <strong>ecology</strong> and the <strong>tech community</strong>. We will publish a public report of the organisations we support.</p>
-  </section>
-
-  <section class="py-6">
-    <h2 class="center" style="margin-bottom: 32px;">Frequently asked questions</h2>
-    {% for item in faq %}
-    <details class="accordion">
-      <summary>{{ item.q | safe }}</summary>
-      <div class="accordion-body">{{ item.a | safe }}</div>
-    </details>
-    {% endfor %}
-  </section>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>This page has moved | Seven23</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://seven23.io/self-host/">
+  <meta http-equiv="refresh" content="0; url=/self-host/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+  <p>This page has moved. <a href="/self-host/">Self-host Seven23</a>.</p>
+</body>
+</html>

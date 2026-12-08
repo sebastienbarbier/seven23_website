@@ -1,0 +1,18 @@
+{% macro shot(item, className="", eager=false, sizes="(min-width: 900px) 640px, 100vw") %}
+<figure class="shot device {% if item.kind == 'phone' %}device-phone{% else %}device-tablet{% endif %} {{ className }}">
+  <div class="device-screen">
+    <picture>
+      <source srcset="{{ item.webp }}" type="image/webp">
+      <img
+        src="{{ item.src }}"
+        alt="{{ item.alt }}"
+        width="{{ item.width }}"
+        height="{{ item.height }}"
+        sizes="{{ sizes }}"
+        {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+        decoding="async"
+      >
+    </picture>
+  </div>
+</figure>
+{% endmacro %}

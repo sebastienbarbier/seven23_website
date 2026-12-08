@@ -1,4 +1,24 @@
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { renderSvg } = require("./src/js/gradient.cjs");
+
 export default function (eleventyConfig) {
+  eleventyConfig.addShortcode("gradient", (mode, seed, colors) => {
+    const list = String(colors || "")
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+    const id = `s${mode}${seed}`;
+    const svg = renderSvg({
+      id,
+      seed: Number(seed) || 1,
+      mode: mode || "soft",
+      colors: list,
+      drift: false,
+    });
+    return `<div class="grad grad-${mode}" data-grad="${mode}" data-seed="${Number(seed) || 1}" data-colors="${list.join(",")}" aria-hidden="true">${svg}</div>`;
+  });
   eleventyConfig.addPassthroughCopy({ public: "/" });
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js");
@@ -35,6 +55,8 @@ export default function (eleventyConfig) {
         (item) =>
           item.url &&
           item.url !== "/404.html" &&
+          !String(item.url).startsWith("/pricing") &&
+          item.data?.robots !== "noindex" &&
           item.outputPath &&
           item.outputPath.endsWith(".html")
       )
@@ -91,7 +113,8 @@ function breadcrumbs(pageUrl, title) {
   const crumbs = [{ name: "Home", url: "/" }];
   const sections = {
     "/product/": "Product",
-    "/pricing/": "Pricing",
+    "/privacy/": "Privacy",
+    "/self-host/": "Self-host",
     "/blog/": "Blog",
     "/resources/": "Resources",
     "/about-us/": "About",
@@ -126,6 +149,12 @@ function buildJsonLd(ctx) {
     name: "Seven23",
     url: `${base}/`,
     logo,
+    email: "mailto:contact@seven23.io",
+    founder: {
+      "@type": "Person",
+      name: site.author?.name,
+      url: site.author?.url,
+    },
     sameAs: site.sameAs,
   });
 
@@ -139,26 +168,47 @@ function buildJsonLd(ctx) {
     publisher: { "@id": `${base}/#organization` },
   });
 
-  if (ctx.pageUrl === "/" || ctx.pageUrl === "/product/") {
+  if (ctx.software) {
     graph.push({
       "@type": "SoftwareApplication",
+      "@id": `${base}/#app`,
       name: "Seven23",
       applicationCategory: "FinanceApplication",
+      applicationSubCategory: "Budgeting",
       operatingSystem: "Web",
       url: site.appUrl,
       description: site.description,
       image,
-      offers: {
-        "@type": "AggregateOffer",
-        lowPrice: "0",
-        highPrice: String(ctx.terms?.yearly_price ?? "45"),
-        priceCurrency: "EUR",
+      screenshot: image,
+      inLanguage: "en",
+      license: "https://opensource.org/license/mit",
+      codeRepository: site.appRepo,
+      featureList: [
+        "Manual transactions",
+        "Categories",
+        "Dashboard",
+        "Reports for a date range",
+        "Hand-entered exchange rates",
+        "Currency convertor",
+        "Search",
+        "Recurrent transactions",
+        "Multiple accounts",
+        "JSON import and export",
+        "Optional Nomad List view",
+        "End-to-end encryption",
+        "Light and dark themes",
+        "Self-hosting",
+      ],
+      author: {
+        "@type": "Person",
+        name: site.author?.name,
+        url: site.author?.url,
       },
       publisher: { "@id": `${base}/#organization` },
     });
   }
 
-  if (ctx.pageUrl === "/pricing/" && Array.isArray(ctx.faq) && ctx.faq.length) {
+  if (Array.isArray(ctx.faq) && ctx.faq.length) {
     graph.push({
       "@type": "FAQPage",
       mainEntity: ctx.faq.map((item) => ({

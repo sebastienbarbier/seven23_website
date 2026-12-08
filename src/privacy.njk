@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+permalink: /privacy/
+accent: settings
+software: true
+title: End-to-end encryption for a manual budget | Seven23
+description: Seven23 encrypts confidential budget data on your device before upload, using JSON Web Encryption. The server stores ciphertext. The code is open source.
+---
+
+<header class="page-hero">
+  {% gradient "soft", 22, "#607d8b,#1e88e5" %}
+  <div class="container">
+    <p class="eyebrow">Privacy</p>
+    <h1>The server stores ciphertext.</h1>
+    <p class="lede">A budget is a private record. Seven23 encrypts confidential data on the device, then sends that result to the server. The project is open source, so the path is there to read.</p>
+  </div>
+</header>
+
+<div class="container prose">
+  <h2>What is encrypted</h2>
+  <p>Before confidential data leaves the device, the app seals it as a JSON Web Encryption compact token. The content encryption is <strong>A128CBC-HS256</strong>. The key that wraps it uses <strong>A256KW</strong>. Both steps run in the browser, in <code>src/app/encryption.js</code> of the app repository.</p>
+  <p>The wrapping key is produced on the device: the app hashes the key you provide with SHA-256 and imports that digest as an AES key. The server is given the token, not the key, and not the plaintext budget.</p>
+  <p>Requests travel over HTTPS as well. Encryption of the payload and encryption of the connection are two different layers, and Seven23 uses both.</p>
+
+  <h2>What this does not hide</h2>
+  <p>The app keeps a copy it can read <strong>on the device</strong>. That is how a budget app can show you your own numbers without asking the server to decrypt them. Anyone who can use your unlocked device can open that copy.</p>
+  <p>Encryption covers the confidential payload. It is not a claim that every account detail, log line, or the fact that you use the service is invisible. Read the <a href="/terms/">terms</a> for the hosted service.</p>
+
+  <h2>No bank connection</h2>
+  <p>Seven23 does not sign in to your bank and does not import a feed of transactions. You type them. There is less to leak, because the data only exists once you write it down.</p>
+
+  <h2>Open to inspection</h2>
+  <p>The app is MIT licensed: <a href="{{ site.appRepo }}">sebastienbarbier/seven23</a>. The server is a separate repository: <a href="{{ site.serverRepo }}">sebastienbarbier/seven23_server</a>. You can run both yourself and keep the ciphertext on a machine you control. The steps are on the <a href="/self-host/">self-hosting page</a>.</p>
+  <p>The official instance is hosted in France, at OVH. That is a place, not a promise about the contents: the contents are encrypted before they arrive.</p>
+
+  <p><a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a></p>
+</div>

@@ -21,6 +21,28 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
 
+## [2.0.0] - 2026-12-08
+
+### ✨ Feature
+
+- Visual rebuild of the marketing site: full-viewport hero in a passe-partout frame, section colors taken from the app theme, and self-hosted Source Serif and Open Sans (the same files as sebastienbarbier.com).
+- Privacy and self-host pages. The old pricing URL redirects to self-hosting.
+- Homepage FAQ, per-page titles and descriptions, Open Graph and Twitter cards, canonical URLs, sitemap, robots.txt, and JSON-LD for the organization and the application.
+
+### 🚨 Changed
+
+- Marketing pages no longer list subscription amounts.
+- Removed the SoftwareApplication price offer from structured data.
+
+### 🛠 Improvements
+
+- Screenshots of the real app, compressed to WebP for the layout, with PNG fallbacks.
+- One 8px spacing scale and one 12-column content grid (1120px max, shared gutters). Header, hero, sections, and footer use that shell.
+- Homepage hero: iPad and iPhone screenshots in thin device frames, on a layered radial gradient from the app palette, inside a white mat. Page background is white. On small screens the mat is 16px and the type sits 24px inside the gradient.
+- Device frames follow the shell on sebastienbarbier.com: a 5px warm bezel, a 1px edge, a soft shadow, and 3px side buttons. The same frame is used on the home page and on product screenshots.
+- Search and Nomad List screens from the simulator set, on the product page.
+- Mobile navigation, focus states, and contrast checked against the section colors.
+
 ## [1.0.0] - 2026-08-24
 
 ### ✨ Feature

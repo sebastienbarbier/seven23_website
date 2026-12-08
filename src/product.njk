@@ -79,10 +79,13 @@ description: Dashboard, transactions, categories, exchange rates, reports, searc
     {{ shot(features.report, "", false, "(min-width: 900px) 420px, 80vw") }}
   </article>
 
-  <article class="feature-block" id="search" style="--accent: var(--c-search); --accent-ink: var(--ink-search)">
-    <p class="eyebrow">Search</p>
-    <h2>Find the line you remember.</h2>
-    <p class="lede">Search looks through the transactions you wrote. It is the pink section of the app, next to the convertor and the rest of the menu.</p>
+  <article class="feature-block split reverse" id="search" style="--accent: var(--c-search); --accent-ink: var(--ink-search)">
+    <div class="split-copy">
+      <p class="eyebrow">Search</p>
+      <h2>Find the line you remember.</h2>
+      <p>Search looks through the names you typed. A few letters bring back the date, the amount, and the category, including the original currency when the payment was not in the one you are reading.</p>
+    </div>
+    {{ shot(features.search, "shot-phone", false, "(min-width: 900px) 280px, 70vw") }}
   </article>
 
   <article class="feature-block split" id="convertor" style="--accent: var(--c-convertor); --accent-ink: var(--ink-convertor)">
@@ -94,10 +97,13 @@ description: Dashboard, transactions, categories, exchange rates, reports, searc
     {{ shot(features.convertor, "shot-phone", false, "(min-width: 900px) 320px, 78vw") }}
   </article>
 
-  <article class="feature-block" id="nomads" style="--accent: var(--c-nomads); --accent-ink: var(--ink-nomads)">
-    <p class="eyebrow">Nomads</p>
-    <h2>Trips, if you use Nomad List.</h2>
-    <p class="lede">Connect Nomad List and Seven23 adds trips, cities, and countries. Without that connection, the section is not in the way.</p>
+  <article class="feature-block split" id="nomads" style="--accent: var(--c-nomads); --accent-ink: var(--ink-nomads)">
+    <div class="split-copy">
+      <p class="eyebrow">Nomads</p>
+      <h2>Trips, if you use Nomad List.</h2>
+      <p>The social screen can connect Nomad List so trips sit next to the expenses you wrote. Without that connection, the section stays out of the way.</p>
+    </div>
+    {{ shot(features.nomads, "shot-phone", false, "(min-width: 900px) 280px, 70vw") }}
   </article>
 
   <article class="feature-block" id="also" style="--accent: var(--c-settings); --accent-ink: var(--ink-settings)">

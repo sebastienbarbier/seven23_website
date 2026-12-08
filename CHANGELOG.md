@@ -38,7 +38,9 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 - Screenshots of the real app, compressed to WebP for the layout, with PNG fallbacks.
 - One 8px spacing scale and one 12-column content grid (1120px max, shared gutters). Header, hero, sections, and footer use that shell.
-- Homepage hero: iPad and iPhone screenshots in CSS frames, on a layered radial gradient from the app palette, inside a white mat. Page background is white.
+- Homepage hero: iPad and iPhone screenshots in thin device frames, on a layered radial gradient from the app palette, inside a white mat. Page background is white. On small screens the mat is 16px and the type sits 24px inside the gradient.
+- Device frames follow the shell on sebastienbarbier.com: a 5px warm bezel, a 1px edge, a soft shadow, and 3px side buttons. The same frame is used on the home page and on product screenshots.
+- Search and Nomad List screens from the simulator set, on the product page.
 - Mobile navigation, focus states, and contrast checked against the section colors.
 
 ## [1.0.0] - 2026-08-24

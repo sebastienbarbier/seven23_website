@@ -2,19 +2,22 @@
 layout: layouts/base.njk
 accent: report
 ---
-<article class="container post">
-  <header class="post-header">
+<article class="post">
+  <header class="post-header page-hero">
+    {% gradient "soft", 31, "#5c6bc0,#1e88e5" %}
+    <div class="container">
     <p class="eyebrow"><a href="/blog/">Blog</a></p>
     <h1>{{ title }}</h1>
     <p class="post-meta">
       <time datetime="{{ page.date | htmlDate }}">{{ page.date | readableDate }}</time>
-      {% if author %}<span aria-hidden="true"> · </span>{{ author }}{% endif %}
+      {% if author %}<span class="post-by">{{ author }}</span>{% endif %}
     </p>
+    </div>
   </header>
-  <div class="prose post-body">
+  <div class="container prose post-body">
     {{ content | safe }}
   </div>
-  <nav class="post-nav" aria-label="Blog">
+  <nav class="container post-nav" aria-label="Blog">
     <a href="/blog/">All posts</a>
   </nav>
 </article>

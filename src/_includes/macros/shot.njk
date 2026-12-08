@@ -1,6 +1,6 @@
 {% macro shot(item, className="", eager=false, sizes="(min-width: 900px) 640px, 100vw") %}
-<figure class="shot {{ className }}">
-  <div class="shot-mat">
+<figure class="shot device {% if item.kind == 'phone' %}device-phone{% else %}device-tablet{% endif %} {{ className }}">
+  <div class="device-screen">
     <picture>
       <source srcset="{{ item.webp }}" type="image/webp">
       <img

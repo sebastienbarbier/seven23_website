@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
 
+## [2.0.1] - 2026-12-08
+
+### 🛠 Improvements
+
+- Home sections below the hero, and the headers on inner pages, sit on plain white. The hero gradient stays. Section colors remain on eyebrow labels and thin rules.
+
 ## [2.0.0] - 2026-12-08
 
 ### ✨ Feature

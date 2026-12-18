@@ -118,6 +118,7 @@ function breadcrumbs(pageUrl, title) {
     "/blog/": "Blog",
     "/resources/": "Resources",
     "/about-us/": "About",
+    "/guidelines/": "Guidelines",
     "/terms/": "Terms",
     "/legals/": "Legals",
   };

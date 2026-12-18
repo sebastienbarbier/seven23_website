@@ -1,6 +1,6 @@
 {
   "name": "seven23-website",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "type": "module",
   "packageManager": "pnpm@10.28.1",
   "scripts": {
@@ -10,7 +10,7 @@
     "build": "bash scripts/fetch-init.sh && eleventy",
     "clean": "rm -rf _site .cache"
   },
-  "devDependencies": {
+  "dependencies": {
     "@11ty/eleventy": "^3.1.2"
   }
 }

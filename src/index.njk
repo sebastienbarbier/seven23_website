@@ -11,39 +11,32 @@ description: Seven23 is a free, privacy-first, open-source budget app. Write eac
 {% from "macros/shot.njk" import shot %}
 
 <section class="hero" aria-label="Introduction">
-  <div class="passepartout">
-    {% gradient "hero", 240422, "#1e88e5,#0097a7,#43a047,#ef6c00,#5c6bc0" %}
-    <div class="hero-layout">
-      <div class="hero-copy">
-        <p class="eyebrow" style="--accent-ink: var(--ink-dashboard)">Fully manual budget</p>
-        <h1>See where your money actually goes.</h1>
-        <p class="lede">Write each transaction yourself. Seven23 is end-to-end encrypted, free, and open source, maintained by the person who started it in 2011.</p>
-        <div class="hero-actions">
-          <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
-          <a class="btn btn-outlined" href="/product/">See the product</a>
-        </div>
-        <p class="fine">No account needed to try it.</p>
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <p class="eyebrow">Fully manual budget</p>
+      <h1>See where your money actually goes.</h1>
+      <p class="lede">Write each transaction yourself. Seven23 is end-to-end encrypted, free, and open source, maintained by the person who started it in 2011.</p>
+      <div class="hero-actions">
+        <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
+        <a class="btn btn-outlined" href="/product/">See the product</a>
       </div>
-      <div class="hero-devices">
-        <div class="device device-tablet">
-          <div class="device-screen">
-            <picture>
-              <source srcset="/images/devices/ipad-dashboard-900.avif 900w, /images/devices/ipad-dashboard-1600.avif 1600w" type="image/avif" sizes="(min-width: 960px) 42vw, 70vw">
-              <source srcset="/images/devices/ipad-dashboard-900.webp 900w, /images/devices/ipad-dashboard-1600.webp 1600w" type="image/webp" sizes="(min-width: 960px) 42vw, 70vw">
-              <img src="/images/devices/ipad-dashboard-1600.webp" width="1600" height="1199" alt="Seven23 dashboard on iPad: month and year totals, an income and expense chart, pending payments, and a three-month calendar. Figures are sample data." fetchpriority="high" decoding="async">
-            </picture>
-          </div>
-        </div>
-        <div class="device device-phone">
-          <div class="device-screen">
-            <picture>
-              <source srcset="/images/devices/iphone-transactions-420.avif 420w, /images/devices/iphone-transactions-780.avif 780w" type="image/avif" sizes="(min-width: 960px) 16vw, 28vw">
-              <source srcset="/images/devices/iphone-transactions-420.webp 420w, /images/devices/iphone-transactions-780.webp 780w" type="image/webp" sizes="(min-width: 960px) 16vw, 28vw">
-              <img src="/images/devices/iphone-transactions-780.webp" width="780" height="1691" alt="Seven23 transactions for April on iPhone 15 Pro: balance, category counts, and a day-by-day list. Figures are sample data." fetchpriority="high" decoding="async">
-            </picture>
-          </div>
-        </div>
-      </div>
+      <p class="fine">No account needed to try it.</p>
+    </div>
+    <div class="hero-shots">
+      <figure class="shot">
+        <picture>
+          <source srcset="/images/devices/ipad-dashboard-900.avif 900w, /images/devices/ipad-dashboard-1600.avif 1600w" type="image/avif" sizes="(min-width: 896px) 36vw, 62vw">
+          <source srcset="/images/devices/ipad-dashboard-900.webp 900w, /images/devices/ipad-dashboard-1600.webp 1600w" type="image/webp" sizes="(min-width: 896px) 36vw, 62vw">
+          <img src="/images/devices/ipad-dashboard-1600.webp" width="1600" height="1199" alt="Seven23 dashboard on iPad: month and year totals, an income and expense chart, pending payments, and a three-month calendar. Figures are sample data." fetchpriority="high" decoding="async">
+        </picture>
+      </figure>
+      <figure class="shot">
+        <picture>
+          <source srcset="/images/devices/iphone-transactions-420.avif 420w, /images/devices/iphone-transactions-780.avif 780w" type="image/avif" sizes="(min-width: 896px) 14vw, 28vw">
+          <source srcset="/images/devices/iphone-transactions-420.webp 420w, /images/devices/iphone-transactions-780.webp 780w" type="image/webp" sizes="(min-width: 896px) 14vw, 28vw">
+          <img src="/images/devices/iphone-transactions-780.webp" width="780" height="1691" alt="Seven23 transactions for April on iPhone 15 Pro: balance, category counts, and a day-by-day list. Figures are sample data." fetchpriority="high" decoding="async">
+        </picture>
+      </figure>
     </div>
   </div>
 </section>

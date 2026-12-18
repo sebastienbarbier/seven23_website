@@ -21,6 +21,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
 
+## [2.2.0] - 2026-12-18
+
+### ✨ Feature
+
+- Design guidelines at `/guidelines/`, linked from the footer, taken from the Seven23 app: section colours, money colours, 14px paper, 26px rhythm, and the system sans stack.
+- Light and dark themes, following the system preference, with a toggle that remembers the choice.
+
+### 🚨 Changed
+
+- The marketing pages now use the app's flat paper sheet on a section-coloured rail. Serif titles, warm neutrals, gradient heroes, device frames, and drop shadows are gone.
+
 ## [2.1.0] - 2026-12-18
 
 ### ✨ Feature

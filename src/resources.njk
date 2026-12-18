@@ -1,0 +1,82 @@
+---
+layout: layouts/base.njk
+permalink: /resources/
+accent: search
+title: Docs, source, and API | Seven23
+description: Documentation, source code, API references, and brand files for the Seven23 budget app and server.
+---
+
+<header class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Resources</p>
+    <h1>The pieces around the app.</h1>
+    <p class="lede">Run it, read it, or take the logo. Hosting your own copy is covered on <a href="/self-host/">Self-host</a>.</p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="resource-grid">
+    <section class="resource-card">
+      <p class="eyebrow">Product</p>
+      <h2>App</h2>
+      <p>The browser app is the way to use Seven23.</p>
+      <ul class="resource-links">
+        <li><a href="{{ site.appUrl }}">Open app <small>app.seven23.io</small></a></li>
+        <li><a href="https://next.seven23.io">Next <small>Unstable build</small></a></li>
+        <li><a href="{{ site.docsUrl }}">Documentation</a></li>
+        <li><a href="{{ site.appRepo }}">Source code</a></li>
+        <li><a href="{{ site.appRepo }}/issues">Bug tracker</a></li>
+      </ul>
+    </section>
+
+    <section class="resource-card">
+      <p class="eyebrow">Sync</p>
+      <h2>Server</h2>
+      <p>The API stores and syncs encrypted data. Sign-in is Shellui Identity, hosted or on a machine you run.</p>
+      <ul class="resource-links">
+        <li><a href="https://api.seven23.io">api.seven23.io</a></li>
+        <li><a href="{{ site.shelluiIdentityDocs }}">Shellui Identity <small>Sign-in</small></a></li>
+        <li><a href="{{ site.shelluiIdentityRepo }}">Identity source</a></li>
+        <li><a href="{{ site.serverDocsUrl }}">Documentation</a></li>
+        <li><a href="https://api.seven23.io/redoc/">ReDoc</a></li>
+        <li><a href="https://api.seven23.io/swagger/">Swagger</a></li>
+        <li><a href="{{ site.serverRepo }}">Source code</a></li>
+        <li><a href="{{ site.serverRepo }}/issues">Bug tracker</a></li>
+      </ul>
+    </section>
+
+    <section class="resource-card">
+      <p class="eyebrow">Around it</p>
+      <h2>Community</h2>
+      <p>Notes, a test-data generator, and this website.</p>
+      <ul class="resource-links">
+        <li><a href="/blog/">Blog <small>News and notes</small></a></li>
+        <li><a href="{{ site.feedPath }}">RSS</a></li>
+        <li><a href="https://generator.seven23.io">Sample data <small>Fake import set</small></a></li>
+        <li><a href="https://github.com/sebastienbarbier/seven23_website">This website <small>Source on GitHub</small></a></li>
+      </ul>
+    </section>
+  </div>
+
+  <section aria-labelledby="brand-heading">
+    <h2 id="brand-heading">Logo and icons</h2>
+    <p class="lede">Select a file to download it.</p>
+    <div class="brand-assets">
+      <a href="/images/svg/seven23.svg" download>
+        <img src="/images/svg/seven23.svg" alt="Seven23 wordmark">
+      </a>
+      <a class="brand-asset-dark" href="/images/svg/seven23_white.svg" download>
+        <img src="/images/svg/seven23_white.svg" alt="Seven23 white wordmark">
+      </a>
+      <a href="/images/svg/seven23_logo.svg" download>
+        <img src="/images/svg/seven23_logo.svg" alt="Seven23 mark">
+      </a>
+      <a href="/images/svg/seven23_round.svg" download>
+        <img src="/images/svg/seven23_round.svg" alt="Seven23 round icon">
+      </a>
+      <a href="/images/svg/seven23_square.svg" download>
+        <img src="/images/svg/seven23_square.svg" alt="Seven23 square icon">
+      </a>
+    </div>
+  </section>
+</div>

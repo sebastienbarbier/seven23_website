@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+permalink: /blog/
+accent: report
+title: Notes from building Seven23 | Blog
+description: Release notes and build notes for Seven23, the open-source manual budget app. RSS available.
+---
+
+<header class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Blog</p>
+    <h1>Notes from the project.</h1>
+    <p class="lede">Releases, self-hosting, and how the app is put together. <a href="{{ site.feedPath }}">RSS feed</a>.</p>
+  </div>
+</header>
+
+<div class="container">
+  <ol class="post-list">
+    {% for post in collections.posts | reverse %}
+    <li>
+      <article class="post-teaser">
+        <time datetime="{{ post.date | htmlDate }}">{{ post.date | readableDate }}</time>
+        <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
+        {% if post.data.description %}
+        <p>{{ post.data.description }}</p>
+        {% endif %}
+      </article>
+    </li>
+    {% endfor %}
+  </ol>
+</div>

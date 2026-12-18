@@ -1,0 +1,37 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="brand" aria-label="Seven23 home">
+      <img src="/images/svg/seven23_logo_white.svg" alt="" class="brand-mark" width="26" height="26">
+      <img src="/images/svg/seven23_white.svg" alt="Seven23" class="brand-wordmark" width="122" height="28">
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary">
+      {% for item in nav %}
+      <a href="{{ item.href }}" {% if page.url == item.href or (item.match and item.match in page.url) %}aria-current="page"{% endif %}>{{ item.label }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+        <span class="theme-toggle-label">Light</span>
+      </button>
+      <a class="btn btn-contained header-cta" href="{{ site.appUrl }}">Open app</a>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-nav" class="nav-layer" hidden>
+  <div class="nav-backdrop" data-nav-close></div>
+  <div class="nav-sheet" role="dialog" aria-modal="true" aria-label="Site menu">
+    <nav class="nav-sheet-nav" aria-label="Mobile">
+      {% for item in nav %}
+      <a href="{{ item.href }}" {% if page.url == item.href or (item.match and item.match in page.url) %}aria-current="page"{% endif %}>{{ item.label }}</a>
+      {% endfor %}
+      <a href="/guidelines/">Guidelines</a>
+    </nav>
+    <a class="btn btn-contained nav-sheet-cta" href="{{ site.appUrl }}">Open app</a>
+  </div>
+</div>

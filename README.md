@@ -1,29 +1,31 @@
-# Seven23_website
+# Seven23 website
 
 [![Build action badge](https://github.com/sebastienbarbier/seven23_website/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/sebastienbarbier/seven23_website/actions)
 
+Static marketing site for [Seven23](https://seven23.io), built with [Eleventy](https://www.11ty.dev/).
+
 ## Installation
 
-```
-npm i
+```bash
+pnpm install
 ```
 
 ## Run locally
 
-```
-npm run dev
-```
-
-## Build static version
-
-```
-npm run build
+```bash
+pnpm dev
 ```
 
-## Deploy to production
+## Build
 
-```
-npm run deploy
+```bash
+pnpm build
 ```
 
-Required to run `npm run predeploy` at least once to install python dependencies, then to define `OS_TENANT_ID`, `OS_TENANT_NAME`, `OS_USERNAME`, and `OS_PASSWORD` as global variables.
+Output is written to `_site/`.
+
+## Deploy
+
+Pushes to `main` or `develop` run the build. Only `main` deploys to GitHub Pages.
+
+The site is served at [seven23.io](https://seven23.io) via `public/CNAME`. Set the same custom domain once in the repo **Settings → Pages** if GitHub has not picked it up yet.

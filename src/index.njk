@@ -6,7 +6,7 @@ accent: dashboard
 software: true
 showFaq: true
 title: Seven23, a fully manual budget app
-description: Seven23 is a privacy-first, open-source budget app. Write each transaction yourself. End-to-end encrypted, maintained since 2011. Try it in the browser before you create an account.
+description: Seven23 is a free, privacy-first, open-source budget app. Write each transaction yourself. End-to-end encrypted, maintained since 2011. Try it in the browser before you sign in.
 ---
 {% from "macros/shot.njk" import shot %}
 
@@ -17,7 +17,7 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
       <div class="hero-copy">
         <p class="eyebrow" style="--accent-ink: var(--ink-dashboard)">Fully manual budget</p>
         <h1>See where your money actually goes.</h1>
-        <p class="lede">Write each transaction yourself. Seven23 is end-to-end encrypted, open source, and still maintained by the person who started it in 2011.</p>
+        <p class="lede">Write each transaction yourself. Seven23 is end-to-end encrypted, free, and open source, maintained by the person who started it in 2011.</p>
         <div class="hero-actions">
           <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
           <a class="btn btn-outlined" href="/product/">See the product</a>
@@ -139,7 +139,7 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
       </article>
       <article class="color-card" style="--accent: var(--c-report); --accent-ink: var(--ink-report)">
         <h3>Your server</h3>
-        <p>Use the hosted app, or point it at a server you run.</p>
+        <p>Use the hosted app, or point it at seven23_server and Shellui Identity.</p>
       </article>
     </div>
   </div>
@@ -150,13 +150,13 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
     <div class="split-copy">
       <p class="eyebrow">Privacy</p>
       <h2 id="privacy-heading">Encrypted before it leaves the device.</h2>
-      <p>Confidential data is wrapped on your device as a JSON Web Encryption token, then sent over HTTPS. The server stores the ciphertext. It cannot read your budget. The app still keeps a working copy on the device, so an unlocked phone is not a safe.</p>
+      <p>Confidential data is wrapped on your device as a JSON Web Encryption token, then sent over HTTPS. The server stores the ciphertext and never sees the plaintext key. You unlock once on each device with a Passkey or a Vault Passphrase. A Recovery Key is the backup. The app still keeps a working copy on the device, so an unlocked phone is not a safe.</p>
       <a class="section-link" href="/privacy/">How the encryption works</a>
     </div>
     <div class="split-copy">
       <p class="eyebrow">Open source</p>
       <h2>Yours to read, and to host.</h2>
-      <p>The app and the server are MIT licensed. The official instance is hosted in France. You can run both yourself and point the app at your server.</p>
+      <p>The app and the server are MIT licensed, and free to use. Sign-in is Shellui: an email magic link, or GitHub. The official instance is hosted in France. To run it yourself, start seven23_server with Postgres and a Shellui Identity instance.</p>
       <a class="section-link" href="/self-host/">Self-host Seven23</a>
     </div>
   </div>
@@ -211,7 +211,7 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
 <section class="band band-close" aria-labelledby="cta-heading">
   <div class="container cta-panel">
     <h2 id="cta-heading">Open it and type one transaction.</h2>
-    <p class="lede">The app runs in the browser. Try it before you create an account. When you want sync and an encrypted backup, connect a server.</p>
+    <p class="lede">The app runs in the browser. Try it before you sign in. When you want sync and an encrypted backup, sign in with a magic link or GitHub, then unlock the vault on that device.</p>
     <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
   </div>
 </section>

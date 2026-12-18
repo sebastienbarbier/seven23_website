@@ -8,18 +8,34 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 <!---
 ## [Unreleased] - yyyy-mm-dd
 
-### ✨ Feature – for new features
-### 🛠 Improvements – for general improvements
-### 🚨 Changed – for changes in existing functionality
-### ⚠️ Deprecated – for soon-to-be removed features
-### 📚 Documentation – for documentation update
-### 🗑 Removed – for removed features
-### 🐛 Bug Fixes – for any bug fixes
-### 🔒 Security – in case of vulnerabilities
-### 🏗 Chore – for tidying code
+### ✨ Feature: for new features
+### 🛠 Improvements: for general improvements
+### 🚨 Changed: for changes in existing functionality
+### ⚠️ Deprecated: for soon-to-be removed features
+### 📚 Documentation: for documentation update
+### 🗑 Removed: for removed features
+### 🐛 Bug Fixes: for any bug fixes
+### 🔒 Security: in case of vulnerabilities
+### 🏗 Chore: for tidying code
 
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
+
+## [2.1.0] - 2026-12-18
+
+### ✨ Feature
+
+- Copy for Seven23 v2: Shellui sign-in, zero-knowledge unlock with a Passkey or a Vault Passphrase, a Recovery Key, and a one-step unlock for existing installs.
+- Self-host guide with a Docker Compose example for seven23_server, Postgres, and Shellui Identity.
+- Blog post announcing the v2 release and the move to Shellui.
+
+### 📚 Documentation
+
+- The terms loader keeps the terms text returned by the API.
+
+### 🛠 Improvements
+
+- Code samples in articles and on the self-host page scroll inside the page width.
 
 ## [2.0.2] - 2026-12-08
 

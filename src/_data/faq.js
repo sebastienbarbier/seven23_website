@@ -5,11 +5,11 @@ export default [
   },
   {
     q: "Is my data encrypted?",
-    a: "Confidential data is encrypted <strong>on your device</strong> before it is sent to a server, as a JSON Web Encryption compact token (AES key wrap, AES-CBC with HMAC). The server stores that ciphertext. It is also protected <strong>in transit</strong> with HTTPS. The app keeps a usable copy <strong>on the device</strong> so it can run. Someone with access to your unlocked device can read it.",
+    a: "Confidential data is encrypted <strong>on your device</strong> before it is sent to a server, as a JSON Web Encryption compact token (AES key wrap, AES-CBC with HMAC). The master key is wrapped before it is stored. The server keeps ciphertext and never sees the plaintext key. You unlock once on each device with a Passkey (WebAuthn PRF) or a Vault Passphrase. A Recovery Key is the backup. The connection is also protected with HTTPS. The app keeps a usable copy <strong>on the device</strong> so it can run. Someone with access to your unlocked device can read it.",
   },
   {
     q: "Do I need an account?",
-    a: "No. You can use Seven23 in the browser before you create an account. An account is how you sync and back up encrypted data on a server.",
+    a: "You can use Seven23 in the browser before you sign in. Sign-in is Shellui: an email magic link, or GitHub. Apple, Microsoft, and Google are planned. An account is how you sync and back up encrypted data on a server. Unlocking the vault on a device is separate from that sign-in.",
   },
   {
     q: "Can I use more than one currency?",
@@ -21,7 +21,7 @@ export default [
   },
   {
     q: "Can I run my own server?",
-    a: "Yes. The app and the server are open source (MIT). Point the app at your own server, or use the instance hosted in France. Setup notes are in the <a href=\"/self-host/\">self-hosting guide</a> and the <a href=\"https://seven23.readthedocs.io/en/latest/\">documentation</a>.",
+    a: "Yes. The app and the server are open source (MIT), and free to use. Self-hosting v2 means <a href=\"https://github.com/sebastienbarbier/seven23_server\">seven23_server</a>, Postgres, and a <a href=\"https://github.com/shellui/identity-service\">Shellui Identity</a> instance, or pointing the server at <a href=\"https://id.shellui.com\">Shellui's hosted identity</a>. The steps and a Docker Compose file are in the <a href=\"/self-host/\">self-hosting guide</a>.",
   },
   {
     q: "Can I keep more than one budget?",

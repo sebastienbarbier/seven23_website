@@ -4,14 +4,14 @@ permalink: /self-host/
 accent: convertor
 software: true
 title: Self-host the app and the server | Seven23
-description: Run Seven23 yourself. The app and the server are open source. Point the browser app at your server, or use the instance hosted in France.
+description: Run Seven23 v2 yourself. seven23_server, Postgres, and a Shellui Identity instance. Or point the server at Shellui's hosted identity.
 ---
 
 <header class="page-hero">
   <div class="container">
     <p class="eyebrow">Self-host</p>
     <h1>Your server, or the one in France.</h1>
-    <p class="lede">The browser app can talk to the official server, or to one you run. The interface is the same. Sync and encrypted backup need a server. Trying the app on one device does not.</p>
+    <p class="lede">The browser app can talk to the official server, or to one you run. Sync and encrypted backup need seven23_server and Shellui Identity. Trying the app on one device does not.</p>
   </div>
 </header>
 
@@ -19,23 +19,89 @@ description: Run Seven23 yourself. The app and the server are open source. Point
   <ol class="steps">
     <li>
       <strong>1. Use it locally first</strong>
-      <p>Open <a href="{{ site.appUrl }}">app.seven23.io</a> and start without an account. You can also import a JSON file from the first screen.</p>
+      <p>Open <a href="{{ site.appUrl }}">app.seven23.io</a> and start before you sign in. You can also import a JSON file from the first screen.</p>
     </li>
     <li>
-      <strong>2. Choose a server</strong>
-      <p>The login flow has a server step. Settings has one too. Paste the address of your API, or leave the official host.</p>
+      <strong>2. Sign in with Shellui</strong>
+      <p>An email magic link, or GitHub. The hosted app uses <a href="{{ site.shelluiIdentityUrl }}">id.shellui.com</a>. A copy you build points <a href="{{ site.shelluiSdkPackage }}"><code>@shellui/sdk</code></a> at your Identity URL, with <code>backend.type</code> set to <code>shellui</code>.</p>
     </li>
     <li>
-      <strong>3. Run the server</strong>
-      <p>The API lives in <a href="{{ site.serverRepo }}">seven23_server</a>. Read the <a href="{{ site.serverDocsUrl }}">server documentation</a>. ReDoc and Swagger are published on the official API.</p>
+      <strong>3. Run the API and Postgres</strong>
+      <p>The API lives in <a href="{{ site.serverRepo }}">seven23_server</a> (v2.0.0). It stores ciphertext and checks the Shellui access token. It never sees the plaintext encryption key. Read the <a href="{{ site.serverDocsUrl }}">server documentation</a>.</p>
     </li>
     <li>
-      <strong>4. Run the app</strong>
-      <p>The interface is <a href="{{ site.appRepo }}">seven23</a>. A public image is documented in that repository: <code>sebastienbarbier/seven23_app</code>. App docs: <a href="{{ site.docsUrl }}">seven23.readthedocs.io</a>.</p>
+      <strong>4. Run Identity, or use the hosted one</strong>
+      <p>Self-hosting v2 is <code>seven23_server</code> beside a <a href="{{ site.shelluiIdentityRepo }}">Shellui Identity</a> instance. You can also point the server at <a href="{{ site.shelluiIdentityUrl }}">Shellui's hosted identity</a> and skip running Identity yourself. The handbook is on <a href="{{ site.shelluiIdentityDocs }}">docs.shellui.com/identity</a>.</p>
     </li>
   </ol>
 
   <div class="stack">
+    <section>
+      <h2>Docker Compose</h2>
+      <p class="lede">One file runs Postgres, Shellui Identity, and seven23_server. Replace both secrets before you start. <code>IDENTITY_ISSUER</code> is the address the browser uses, and it has to match the <code>iss</code> claim on the token. <code>IDENTITY_SERVICE_URL</code> is the address of Identity on the Docker network. The server fetches public keys from <code>/.well-known/jwks.json</code> and checks the access token. It does not hold Identity's signing key.</p>
+      <pre><code>services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: seven23
+      POSTGRES_PASSWORD: change-me
+      POSTGRES_DB: seven23
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:8-alpine
+    restart: unless-stopped
+
+  identity:
+    image: shellui/identity-service:0.19.1
+    depends_on:
+      - redis
+    ports:
+      - "8001:8000"
+    environment:
+      SECRET_KEY: change-me-to-a-long-random-string
+      DEBUG: "true"
+      ALLOWED_HOSTS: localhost,127.0.0.1,identity
+      REDIS_URL: redis://redis:6379/0
+      JWT_ISSUER: http://localhost:8001
+      JWT_AUDIENCE: seven23
+      MAGIC_LINK_ENABLED: "true"
+      CORS_ALLOW_ALL_ORIGINS: "true"
+      SQLITE_PATH: /app/data/db.sqlite3
+    volumes:
+      - identity-data:/app/data
+    restart: unless-stopped
+
+  seven23:
+    image: sebastienbarbier/seven23:v2.0.0
+    depends_on:
+      - postgres
+      - identity
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://seven23:change-me@postgres:5432/seven23
+      SECRET_KEY: change-me-to-another-long-random-string
+      IDENTITY_SERVICE_URL: http://identity:8000
+      IDENTITY_ISSUER: http://localhost:8001
+      IDENTITY_AUDIENCE: seven23
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  identity-data:</code></pre>
+      <p>Save that as <code>docker-compose.yml</code> and run <code>docker compose up</code>. The API is on <a href="http://localhost:8000">localhost:8000</a>. Identity is on <a href="http://localhost:8001">localhost:8001</a>. On an empty Identity database, the root page asks for the first admin user.</p>
+      <p>With <code>DEBUG</code> set to true, magic-link messages are printed in the Identity container log. Redis is the cache Identity uses. Before you expose this on a public host, turn <code>DEBUG</code> off, set <code>JWT_PRIVATE_KEY</code>, and send mail through a real transport. List the browser origins you trust instead of allowing every origin. The <a href="{{ site.shelluiIdentityDocs }}">Identity handbook</a> covers that.</p>
+      <p>GitHub sign-in is added in the Identity admin, with the client id and secret from your OAuth app. The callback for this compose file is <code>http://localhost:8001/api/v1/oauth/callback</code>. Apple, Microsoft, and Google are the providers planned next for Seven23.</p>
+      <p>Point the web app at the same Identity URL:</p>
+      <pre><code>backend: {
+  type: "shellui",
+  url: "http://localhost:8001",
+}</code></pre>
+      <p>To use Shellui's hosted identity instead, drop the <code>identity</code> and <code>redis</code> services and set <code>IDENTITY_SERVICE_URL</code> and <code>IDENTITY_ISSUER</code> to <a href="{{ site.shelluiIdentityUrl }}">https://id.shellui.com</a>. Use the audience that instance expects.</p>
+    </section>
     <section>
       <h2>The official instance</h2>
       <p class="lede">If you do not want to operate a server, the hosted app is at <a href="{{ site.appUrl }}">app.seven23.io</a> and the API at <a href="https://api.seven23.io">api.seven23.io</a>. Hosting for the site and the service is in France, with OVH. There is also an unstable build at <a href="https://next.seven23.io">next.seven23.io</a>.</p>
@@ -67,7 +133,7 @@ description: Run Seven23 yourself. The app and the server are open source. Point
 <section class="band band-close">
   <div class="container cta-panel">
     <h2>Or just open the app.</h2>
-    <p class="lede">Self-hosting can wait. The interface is the same one you will point at your own server later.</p>
+    <p class="lede">Self-hosting can wait. The hosted app already signs in with Shellui and talks to the server in France.</p>
     <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
   </div>
 </section>

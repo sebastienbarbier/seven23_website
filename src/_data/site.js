@@ -1,7 +1,11 @@
 export default {
   title: "Seven23, a fully manual budget app",
   description:
-    "Seven23 is a privacy-first, open-source budget app. Write each transaction yourself. End-to-end encrypted, maintained since 2011, with a server you can host yourself.",
+    "Seven23 is a free, privacy-first, open-source budget app. Write each transaction yourself. End-to-end encrypted, maintained since 2011, with a server you can host yourself.",
+  shelluiIdentityUrl: "https://id.shellui.com",
+  shelluiIdentityDocs: "https://docs.shellui.com/identity/",
+  shelluiIdentityRepo: "https://github.com/shellui/identity-service",
+  shelluiSdkPackage: "https://www.npmjs.com/package/@shellui/sdk",
   url: "https://seven23.io",
   appUrl: "https://app.seven23.io",
   ogImage: "/images/screenshots/hero-dashboard-ipad.png",

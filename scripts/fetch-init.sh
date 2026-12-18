@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Fetch pricing, trial period, and terms of service from the Seven23 API.
+# Fetch the terms of service from the Seven23 API.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -20,6 +20,6 @@ else
     echo "Warning: could not fetch $URL (exit $status); using cached ${OUT#"$ROOT/"}" >&2
     exit 0
   fi
-  echo "Warning: could not fetch $URL (exit $status); pricing and terms will use fallbacks" >&2
+  echo "Warning: could not fetch $URL (exit $status); terms will use the fallback" >&2
   exit 0
 fi

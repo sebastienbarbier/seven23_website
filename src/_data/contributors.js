@@ -1,8 +1,15 @@
 const IGNORE_USERS = ["sebastienbarbier", "dependabot[bot]"];
 
+// Without a token, GitHub limits requests by address, and shared CI runners are
+// often over that limit.
+const headers = process.env.GITHUB_TOKEN
+  ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
+  : {};
+
 async function fetchContributors(repo) {
   const response = await fetch(
-    `https://api.github.com/repos/sebastienbarbier/${repo}/contributors`
+    `https://api.github.com/repos/sebastienbarbier/${repo}/contributors`,
+    { headers }
   );
   if (!response.ok) {
     throw new Error(`GitHub API ${repo}: ${response.status}`);

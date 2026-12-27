@@ -5,6 +5,8 @@ author: 'Sébastien Barbier'
 description: "Discover the ease of installing and running Seven23's front-end and back-end with our new Docker image, simplifying self-hosting and empowering developers 🚀"
 ---
 
+> **Update, December 2026:** this post describes an old version. Since server 2.0, Seven23 also needs Shellui Identity for sign-in. Follow the [self-hosting guide](/self-host/) instead.
+
 **Seven23 now provides a public Docker image** for quickly installing and running both the **front-end** and **backend** on your machine 🥳. 
 
 This is part of our [v1.2.1](https://github.com/sebastienbarbier/seven23/releases/tag/v1.2.1) minor release, which was implemented in response to a [user request](https://github.com/sebastienbarbier/seven23/issues/115). It will make it a lot easier for new users to install and maintain their self-hosted instance.

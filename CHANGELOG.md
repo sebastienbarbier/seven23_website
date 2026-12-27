@@ -21,6 +21,20 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
 
+## [2.4.0] - 2026-12-27
+
+### 🛠 Improvements
+
+- One spacing system for every page: the same gap under the title, between sections, and above the footer.
+- Text keeps a readable width, and the blog is a list with dates on the left.
+- Plainer text on every page. The privacy page starts with what the server can see, and the technical details are at the end.
+- The 3.0 announcement is signed by the Seven23 team.
+
+### 🐛 Bug Fixes
+
+- The button of the closing section sits on the right on desktop. It was in the middle of the page.
+- The white logo has its dark background on the resources page.
+
 ## [2.3.0] - 2026-12-27
 
 ### ✨ Feature

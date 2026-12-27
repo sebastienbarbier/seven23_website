@@ -233,11 +233,10 @@ function buildJsonLd(ctx) {
       image,
       datePublished: ctx.date ? toDateSafe(ctx.date) : undefined,
       dateModified: ctx.date ? toDateSafe(ctx.date) : undefined,
-      author: {
-        "@type": "Person",
-        name: ctx.author || site.author?.name,
-        url: site.author?.url,
-      },
+      author:
+        ctx.author && ctx.author !== site.author?.name
+          ? { "@type": "Organization", name: ctx.author, url: `${base}/` }
+          : { "@type": "Person", name: site.author?.name, url: site.author?.url },
       publisher: { "@id": `${base}/#organization` },
       mainEntityOfPage: pageUrl,
     });

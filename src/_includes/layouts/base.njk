@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ docTitle }}</title>
   <meta name="description" content="{{ docDescription }}">
-  <meta name="author" content="{{ site.author.name }}">
+  <meta name="author" content="{{ author or site.author.name }}">
   {%- if robots %}
   <meta name="robots" content="{{ robots }}">
   {%- endif %}

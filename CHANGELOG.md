@@ -25,51 +25,23 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 ### ✨ Feature
 
-- Announcement for Seven23 3.0, with the steps for people who already have an account. It replaces the draft about v2.
+- Announcement for Seven23 3.0, with the steps for people who already have an account.
 - The privacy page explains how the vault key is protected, what the server can still see, and which services are involved.
 - New questions on the home page: a lost recovery key, accounts from before 3.0, price, and mobile.
 
 ### 🛠 Improvements
 
 - New screenshots of the app 3.0, with sample data from 2026. The Nomads one is unchanged.
-- More space between titles and text, and phone screenshots keep a phone size.
-- Links, labels, and outlined buttons are readable in the dark theme.
+- Code samples, lists, and notes have their own styles on the self-hosting page and in articles.
 
 ### 🐛 Bug Fixes
 
-- The self-hosting guide uses the Compose file of `seven23_server`. The previous draft had settings the server does not know.
+- The self-hosting guide covers server 2.x and Shellui Identity, with the Compose file of `seven23_server`.
 - Contributors show on the About page again. The request to GitHub now uses the build token, because shared runners are often over the anonymous limit.
 - Removed the ReDoc and Swagger links, which the API now keeps for staff.
 - Issue links in the v1.2 article.
 - The legal notice names GitHub Pages as the host of this website.
 - The 2023 Docker articles point to the current guide.
-
-## [2.2.0] - 2026-12-18
-
-### ✨ Feature
-
-- Design guidelines at `/guidelines/`, linked from the footer, taken from the Seven23 app: section colours, money colours, 14px paper, 26px rhythm, and the system sans stack.
-- Light and dark themes, following the system preference, with a toggle that remembers the choice.
-
-### 🚨 Changed
-
-- The marketing pages now use the app's flat paper sheet on a section-coloured rail. Serif titles, warm neutrals, gradient heroes, device frames, and drop shadows are gone.
-
-## [2.1.0] - 2026-12-18
-
-### ✨ Feature
-
-- Copy for Seven23 v2: Shellui sign-in, zero-knowledge unlock with a Passkey or a Vault Passphrase, a Recovery Key, and a one-step unlock for existing installs.
-- Self-host guide with a Docker Compose example for seven23_server, Postgres, and Shellui Identity.
-- Blog post announcing the v2 release and the move to Shellui.
-
-### 📚 Documentation
-
-- The terms loader keeps the terms text returned by the API.
-
-### 🛠 Improvements
-
-- Code samples in articles and on the self-host page scroll inside the page width.
 
 ## [2.0.2] - 2026-12-08
 

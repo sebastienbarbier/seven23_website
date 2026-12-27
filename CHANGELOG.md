@@ -8,18 +8,40 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 <!---
 ## [Unreleased] - yyyy-mm-dd
 
-### ✨ Feature – for new features
-### 🛠 Improvements – for general improvements
-### 🚨 Changed – for changes in existing functionality
-### ⚠️ Deprecated – for soon-to-be removed features
-### 📚 Documentation – for documentation update
-### 🗑 Removed – for removed features
-### 🐛 Bug Fixes – for any bug fixes
-### 🔒 Security – in case of vulnerabilities
-### 🏗 Chore – for tidying code
+### ✨ Feature: for new features
+### 🛠 Improvements: for general improvements
+### 🚨 Changed: for changes in existing functionality
+### ⚠️ Deprecated: for soon-to-be removed features
+### 📚 Documentation: for documentation update
+### 🗑 Removed: for removed features
+### 🐛 Bug Fixes: for any bug fixes
+### 🔒 Security: in case of vulnerabilities
+### 🏗 Chore: for tidying code
 
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
+
+## [2.3.0] - 2026-12-27
+
+### ✨ Feature
+
+- Announcement for Seven23 3.0, with the steps for people who already have an account.
+- The privacy page explains how the vault key is protected, what the server can still see, and which services are involved.
+- New questions on the home page: a lost recovery key, accounts from before 3.0, price, and mobile.
+
+### 🛠 Improvements
+
+- New screenshots of the app 3.0, with sample data from 2026. The Nomads one is unchanged.
+- Code samples, lists, and notes have their own styles on the self-hosting page and in articles.
+
+### 🐛 Bug Fixes
+
+- The self-hosting guide covers server 2.x and Shellui Identity, with the Compose file of `seven23_server`.
+- Contributors show on the About page again. The request to GitHub now uses the build token, because shared runners are often over the anonymous limit.
+- Removed the ReDoc and Swagger links, which the API now keeps for staff.
+- Issue links in the v1.2 article.
+- The legal notice names GitHub Pages as the host of this website.
+- The 2023 Docker articles point to the current guide.
 
 ## [2.0.2] - 2026-12-08
 

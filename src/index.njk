@@ -6,7 +6,7 @@ accent: dashboard
 software: true
 showFaq: true
 title: Seven23, a fully manual budget app
-description: Seven23 is a privacy-first, open-source budget app. Write each transaction yourself. End-to-end encrypted, maintained since 2011. Try it in the browser before you create an account.
+description: Seven23 is a free, privacy-first, open-source budget app. Write each transaction yourself. End-to-end encrypted, maintained since 2011. Try it in the browser before you sign in.
 ---
 {% from "macros/shot.njk" import shot %}
 
@@ -17,12 +17,12 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
       <div class="hero-copy">
         <p class="eyebrow" style="--accent-ink: var(--ink-dashboard)">Fully manual budget</p>
         <h1>See where your money actually goes.</h1>
-        <p class="lede">Write each transaction yourself. Seven23 is end-to-end encrypted, open source, and still maintained by the person who started it in 2011.</p>
+        <p class="lede">Write each transaction yourself. Seven23 is end-to-end encrypted, free, and open source, maintained by the person who started it in 2011.</p>
         <div class="hero-actions">
           <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
           <a class="btn btn-outlined" href="/product/">See the product</a>
         </div>
-        <p class="fine">No account needed to try it.</p>
+        <p class="fine">No account needed to try it. Works on your phone, tablet, and computer.</p>
       </div>
       <div class="hero-devices">
         <div class="device device-tablet">
@@ -39,7 +39,7 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
             <picture>
               <source srcset="/images/devices/iphone-transactions-420.avif 420w, /images/devices/iphone-transactions-780.avif 780w" type="image/avif" sizes="(min-width: 960px) 16vw, 28vw">
               <source srcset="/images/devices/iphone-transactions-420.webp 420w, /images/devices/iphone-transactions-780.webp 780w" type="image/webp" sizes="(min-width: 960px) 16vw, 28vw">
-              <img src="/images/devices/iphone-transactions-780.webp" width="780" height="1691" alt="Seven23 transactions for April on iPhone 15 Pro: balance, category counts, and a day-by-day list. Figures are sample data." fetchpriority="high" decoding="async">
+              <img src="/images/devices/iphone-transactions-780.webp" width="780" height="1691" alt="Seven23 transactions for December 2026 on a phone: balance, category count, and a day-by-day list. Figures are sample data." fetchpriority="high" decoding="async">
             </picture>
           </div>
         </div>
@@ -52,6 +52,7 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
   <div class="container">
     <p class="eyebrow">The idea</p>
     <p class="promise" id="idea-heading">How much did I spend on drinks this month? Not a forecast. The amount you typed in.</p>
+    <p class="lede idea-why">Typing a transaction takes a few seconds. It is also the moment you notice what you spend, which an automatic bank feed skips.</p>
     <ul class="trust-row">
       <li>Fully manual</li>
       <li>End-to-end encrypted</li>
@@ -150,13 +151,13 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
     <div class="split-copy">
       <p class="eyebrow">Privacy</p>
       <h2 id="privacy-heading">Encrypted before it leaves the device.</h2>
-      <p>Confidential data is wrapped on your device as a JSON Web Encryption token, then sent over HTTPS. The server stores the ciphertext. It cannot read your budget. The app still keeps a working copy on the device, so an unlocked phone is not a safe.</p>
+      <p>Amounts, names, and notes are encrypted on your device before they are sent. The server cannot read them. You unlock each device once, with a recovery key, a passphrase, a passkey, or a QR code from another device. The app still keeps a working copy on the device, so an unlocked phone is not a safe.</p>
       <a class="section-link" href="/privacy/">How the encryption works</a>
     </div>
     <div class="split-copy">
       <p class="eyebrow">Open source</p>
       <h2>Yours to read, and to host.</h2>
-      <p>The app and the server are MIT licensed. The official instance is hosted in France. You can run both yourself and point the app at your server.</p>
+      <p>The app and the server are MIT licensed, and free to use. The official instance is hosted in France. You can also run the whole thing yourself with Docker.</p>
       <a class="section-link" href="/self-host/">Self-host Seven23</a>
     </div>
   </div>
@@ -211,7 +212,7 @@ description: Seven23 is a privacy-first, open-source budget app. Write each tran
 <section class="band band-close" aria-labelledby="cta-heading">
   <div class="container cta-panel">
     <h2 id="cta-heading">Open it and type one transaction.</h2>
-    <p class="lede">The app runs in the browser. Try it before you create an account. When you want sync and an encrypted backup, connect a server.</p>
+    <p class="lede">The app runs in the browser. Try it before you sign in. When you want sync and an encrypted backup, sign in with an email link or GitHub.</p>
     <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
   </div>
 </section>

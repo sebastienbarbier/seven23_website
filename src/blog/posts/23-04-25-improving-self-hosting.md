@@ -5,6 +5,8 @@ author: 'Sébastien Barbier'
 description: "We're excited to announce the version 1.2.0 release of our server side, which includes significant improvements to the self-hosting experience."
 ---
 
+> **Update, December 2026:** this post describes an old version. Since server 2.0, Seven23 also needs Shellui Identity for sign-in. Follow the [self-hosting guide](/self-host/) instead.
+
 We're excited to announce the version 1.2.0 release of our server side, which includes significant improvements to the self-hosting experience. With this release, users can take full control over their data and customize their setup to their specific needs, while also enjoying enhanced security, privacy, and cost savings.
 
 One of the key improvements in this release is the streamlined setup process, which makes it easier than ever to get started with self-hosting. Users can now quickly and easily configure their server and install the application, with step-by-step guidance throughout the process. This eliminates many of the technical hurdles that previously made self-hosting a daunting prospect for many users.

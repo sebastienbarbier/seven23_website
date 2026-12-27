@@ -4,14 +4,14 @@ permalink: /self-host/
 accent: convertor
 software: true
 title: Self-host the app and the server | Seven23
-description: Run Seven23 yourself. The app and the server are open source. Point the browser app at your server, or use the instance hosted in France.
+description: "Run Seven23 yourself with Docker: the app, the server, Postgres, and Shellui Identity for sign-in."
 ---
 
 <header class="page-hero">
   <div class="container">
     <p class="eyebrow">Self-host</p>
     <h1>Your server, or the one in France.</h1>
-    <p class="lede">The browser app can talk to the official server, or to one you run. The interface is the same. Sync and encrypted backup need a server. Trying the app on one device does not.</p>
+    <p class="lede">The browser app can talk to the official server, or to one you run. Sync and encrypted backup need seven23_server and Shellui Identity. Trying the app on one device does not.</p>
   </div>
 </header>
 
@@ -19,26 +19,47 @@ description: Run Seven23 yourself. The app and the server are open source. Point
   <ol class="steps">
     <li>
       <strong>1. Use it locally first</strong>
-      <p>Open <a href="{{ site.appUrl }}">app.seven23.io</a> and start without an account. You can also import a JSON file from the first screen.</p>
+      <p>Open <a href="{{ site.appUrl }}">app.seven23.io</a> and start before you sign in. You can also import a JSON file from the first screen.</p>
     </li>
     <li>
-      <strong>2. Choose a server</strong>
-      <p>The login flow has a server step. Settings has one too. Paste the address of your API, or leave the official host.</p>
+      <strong>2. Run the server and Identity</strong>
+      <p><a href="{{ site.serverRepo }}">seven23_server</a> stores the encrypted data. <a href="{{ site.shelluiIdentityRepo }}">Shellui Identity</a> signs people in. The server's repository has a Docker Compose file that starts both, with Postgres and Redis.</p>
     </li>
     <li>
-      <strong>3. Run the server</strong>
-      <p>The API lives in <a href="{{ site.serverRepo }}">seven23_server</a>. Read the <a href="{{ site.serverDocsUrl }}">server documentation</a>. ReDoc and Swagger are published on the official API.</p>
+      <strong>3. Run the app</strong>
+      <p>Use the public image <code>sebastienbarbier/seven23_app</code>, from the <a href="{{ site.appRepo }}">seven23</a> repository. It listens on port 80.</p>
     </li>
     <li>
-      <strong>4. Run the app</strong>
-      <p>The interface is <a href="{{ site.appRepo }}">seven23</a>. A public image is documented in that repository: <code>sebastienbarbier/seven23_app</code>. App docs: <a href="{{ site.docsUrl }}">seven23.readthedocs.io</a>.</p>
+      <strong>4. Connect them</strong>
+      <p>In the app, choose your server on the sign-in screen and enter the address of your API. The server tells the app which Identity to use.</p>
     </li>
   </ol>
 
   <div class="stack">
     <section>
+      <h2>Start with Docker Compose</h2>
+      <p>Copy the example settings, fill in the passwords and keys, then start the stack:</p>
+      <pre><code>git clone https://github.com/sebastienbarbier/seven23_server.git
+cd seven23_server
+cp .env.example .env
+# edit .env, see the list below
+docker compose up --build -d</code></pre>
+      <p>By default the API answers on port 8000 and Identity on port 8010, on your machine only. Before you open them to others:</p>
+      <ul>
+        <li>Put both behind HTTPS, and set <code>SHELLUI_ISSUER</code> to the public address of Identity. The browser needs to reach it.</li>
+        <li>Add your API and Identity host names to <code>SEVEN23_ALLOWED_HOSTS</code> and <code>IDENTITY_ALLOWED_HOSTS</code>.</li>
+        <li>Add the address of your app to <code>SEVEN23_CORS_ALLOWED_ORIGINS</code> and <code>IDENTITY_CORS_ALLOWED_ORIGINS</code>.</li>
+        <li>Set <code>IDENTITY_EMAIL_HOST</code> and its login. Without it, no sign-in link is sent.</li>
+      </ul>
+      <p>The <a href="{{ site.serverDocsUrl }}deployment.html">deployment guide</a> explains every setting, and how to create the keys. To try it on one machine without HTTPS, follow its dev mode.</p>
+    </section>
+    <section>
+      <h2>Upgrading from server 1.x</h2>
+      <p>Back up the database first. Version 2 refuses every host and origin until you set <code>ALLOWED_HOSTS</code> and <code>CORS_ALLOWED_ORIGINS</code>, and the 1.x passwords no longer work. Use 2.0.1 or later: 2.0.0 does not start when Sentry is configured. The steps are in <a href="{{ site.serverDocsUrl }}deployment.html">Upgrading from 1.x</a>.</p>
+    </section>
+    <section>
       <h2>The official instance</h2>
-      <p class="lede">If you do not want to operate a server, the hosted app is at <a href="{{ site.appUrl }}">app.seven23.io</a> and the API at <a href="https://api.seven23.io">api.seven23.io</a>. Hosting for the site and the service is in France, with OVH. There is also an unstable build at <a href="https://next.seven23.io">next.seven23.io</a>.</p>
+      <p class="lede">If you do not want to operate a server, the hosted app is at <a href="{{ site.appUrl }}">app.seven23.io</a> and the API at <a href="https://api.seven23.io">api.seven23.io</a>. Both are hosted in France, with OVH. There is also an unstable build at <a href="https://next.seven23.io">next.seven23.io</a>.</p>
     </section>
     <section>
       <h2>Useful links</h2>
@@ -67,7 +88,7 @@ description: Run Seven23 yourself. The app and the server are open source. Point
 <section class="band band-close">
   <div class="container cta-panel">
     <h2>Or just open the app.</h2>
-    <p class="lede">Self-hosting can wait. The interface is the same one you will point at your own server later.</p>
+    <p class="lede">Self-hosting can wait. The hosted app already signs in with Shellui and talks to the server in France.</p>
     <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
   </div>
 </section>

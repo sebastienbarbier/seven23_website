@@ -79,7 +79,7 @@ export default {
     "search-800.webp",
     1179,
     2556,
-    "Seven23 search on iPhone for the letters Ets, listing matching transactions such as bedsheets, a bike repair, and a dentist visit. Figures are sample data.",
+    "Seven23 search on iPhone for the word ticket, listing the matching train and bus tickets. Figures are sample data.",
     "phone"
   ),
   nomads: shot(

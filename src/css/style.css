@@ -1623,3 +1623,41 @@ body.nav-open {
 .home-blog h2 a:hover {
   color: var(--accent-ink, var(--page-ink));
 }
+
+/* Code samples, lists, and notes on the self-hosting page and in articles. */
+.stack pre,
+.prose pre {
+  max-width: 100%;
+  margin: var(--space-2) 0;
+  padding: var(--space-2);
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.stack > *,
+.prose { min-width: 0; }
+
+.stack code,
+.steps code { overflow-wrap: anywhere; }
+
+.stack pre code,
+.prose pre code { overflow-wrap: normal; }
+
+.stack ul { padding-left: var(--space-3); }
+
+.stack li + li,
+.prose li + li { margin-top: var(--space-1); }
+
+.prose blockquote {
+  margin: var(--space-3) 0;
+  padding: 0 var(--space-2);
+  border-left: 4px solid var(--page);
+}
+
+.promise + .lede { margin-bottom: var(--space-3); }
+
+/* Muted grey is too faint on the gradient. */
+.hero-copy .fine { color: var(--ink); }

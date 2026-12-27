@@ -2,15 +2,15 @@
 layout: layouts/base.njk
 permalink: /blog/
 accent: report
-title: Notes from building Seven23 | Blog
-description: Release notes and build notes for Seven23, the open-source manual budget app. RSS available.
+title: Blog | Seven23
+description: News and releases of Seven23, the free and open source budget app.
 ---
 
 <header class="page-hero">
   <div class="container">
     <p class="eyebrow">Blog</p>
-    <h1>Notes from the project.</h1>
-    <p class="lede">Releases, self-hosting, and how the app is put together. <a href="{{ site.feedPath }}">RSS feed</a>.</p>
+    <h1>News and releases</h1>
+    <p class="lede">What is new in the app and the server. You can also follow the <a href="{{ site.feedPath }}">RSS feed</a>.</p>
   </div>
 </header>
 
@@ -20,10 +20,12 @@ description: Release notes and build notes for Seven23, the open-source manual b
     <li>
       <article class="post-teaser">
         <time datetime="{{ post.date | htmlDate }}">{{ post.date | readableDate }}</time>
+        <div>
         <h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>
         {% if post.data.description %}
         <p>{{ post.data.description }}</p>
         {% endif %}
+        </div>
       </article>
     </li>
     {% endfor %}

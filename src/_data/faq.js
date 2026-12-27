@@ -1,58 +1,58 @@
 export default [
   {
     q: "Can I connect a bank account?",
-    a: "<strong>No.</strong> Seven23 does not pull transactions from a bank. You write each one down. That is the point of a fully manual budget.",
+    a: "No. You type in each transaction yourself.",
   },
   {
     q: "Is my data encrypted?",
-    a: "Yes. Amounts, names, and notes are encrypted <strong>on your device</strong> before they are sent to a server. The key is random, and the server only has a locked copy it cannot open. You open it with a recovery key, a vault passphrase, or a passkey. The app keeps a readable copy <strong>on the device</strong>, so someone who can use your unlocked device can read it. More on the <a href=\"/privacy/\">privacy page</a>.",
+    a: "Yes. Amounts, names, and notes are encrypted on your device, and the server cannot read them. Your device keeps a readable copy so the app can work offline. The <a href=\"/privacy/\">privacy page</a> has the details.",
   },
   {
     q: "Do I need an account?",
-    a: "No. You can use Seven23 on one device without an account. Sign in when you want an encrypted backup, or the same budget on several devices. You sign in with an email link or GitHub, so there is no password.",
+    a: "No, you can use Seven23 on one device without an account. Create one if you want a backup or several devices. You sign in with an email link or with GitHub, so there is no password to remember.",
   },
   {
     q: "What if I lose my recovery key?",
-    a: "If you still have your vault passphrase or a passkey, unlock the app with it and create a new recovery key in the settings. Without any of them, the data on the server cannot be read, and nobody can reset the key for you.",
+    a: "Open the app with your passphrase or your passkey, and create a new recovery key in the settings. If you lost those too, nobody can read the data on the server anymore, and we cannot reset the key for you.",
   },
   {
     q: "I had an account before 3.0. What do I do?",
-    a: "Sign in with the <strong>same email address</strong> as your Seven23 account, then enter your old password once. The steps are in the <a href=\"/blog/26-12-27-seven23-3-0/\">3.0 announcement</a>.",
+    a: "Sign in with the same email address as before, then enter your old password once. The <a href=\"/blog/26-12-27-seven23-3-0/\">3.0 announcement</a> has the steps.",
   },
   {
     q: "Is it free?",
-    a: "Yes, and open source under the MIT licence.",
+    a: "Yes. The code is also open source, under the MIT licence.",
   },
   {
     q: "Is there a mobile app?",
-    a: "Not in the app stores. Open the app in your phone's browser and add it to your home screen. It then opens like any other app, and works offline.",
+    a: "Not in the app stores. Open Seven23 in your phone's browser and add it to your home screen. It then opens like any other app and works offline.",
   },
   {
     q: "Can I use more than one currency?",
-    a: "Yes. A transaction has its own currency. On the Changes screen you record exchange rates, and the convertor turns an amount into the currencies you track. Transactions can be shown in a currency you choose.",
+    a: "Yes. Each transaction can have its own currency. Enter the exchange rates you paid, and the app shows your totals in the currency you choose.",
   },
   {
     q: "Can a transaction repeat?",
-    a: "Yes. When you add a transaction you can mark it as recurrent, flag it as a pending payment, and attach the exchange price you actually got.",
+    a: "Yes. When you add a transaction, mark it as recurrent and choose how often it repeats.",
   },
   {
     q: "Can I run my own server?",
-    a: "Yes. The app and the server are open source (MIT). You also need Shellui Identity for sign-in. A Docker Compose file starts the server side. The steps are in the <a href=\"/self-host/\">self-hosting guide</a>.",
+    a: "Yes, with Docker. You need to run the server and Shellui Identity, which manages accounts. Start with the <a href=\"/self-host/\">self-hosting guide</a>.",
   },
   {
     q: "Can I keep more than one budget?",
-    a: "Yes. Settings includes multiple accounts, plus import and export of a JSON file.",
+    a: "Yes. Each budget is an account in the settings, and you can switch between them.",
   },
   {
     q: "Is there a dark theme?",
-    a: "Yes. The app has a light theme and a dark theme, and each section of the app uses its own color.",
+    a: "Yes, you can choose it in the settings.",
   },
   {
     q: "What is Nomads?",
-    a: "If you use Nomad List, Seven23 can show your trips, cities, and countries. The section stays out of the way until that connection is set up.",
+    a: "Nomads is a section that shows your trips, cities, and countries from Nomad List. It stays hidden until you connect your account.",
   },
   {
     q: "Can I help?",
-    a: "Yes. Issues and pull requests are welcome on <a href=\"https://github.com/sebastienbarbier/seven23\">GitHub</a>, from a typo in the docs to a bug fix.",
+    a: "Yes, please. You can report a bug, fix a typo, or send code on <a href=\"https://github.com/sebastienbarbier/seven23\">GitHub</a>.",
   },
 ];

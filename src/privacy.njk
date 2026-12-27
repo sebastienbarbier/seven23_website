@@ -3,56 +3,49 @@ layout: layouts/base.njk
 permalink: /privacy/
 accent: settings
 software: true
-title: End-to-end encryption for a manual budget | Seven23
-description: Seven23 encrypts your transactions on your device with a random key. The server stores ciphertext and a locked copy of the key. See what it can and cannot read.
+title: Privacy and encryption | Seven23
+description: Seven23 encrypts your transactions on your device. Here is how it works, what our server can still see, and which companies are involved.
 ---
 
 <header class="page-hero">
   <div class="container">
     <p class="eyebrow">Privacy</p>
-    <h1>The server stores ciphertext.</h1>
-    <p class="lede">A budget is a private record. Seven23 encrypts confidential data on the device, then sends that result to the server. The server never sees the plaintext key. The project is open source, so the path is there to read.</p>
+    <h1>What we can and cannot see</h1>
+    <p class="lede">Seven23 encrypts your transactions on your device before sending them to the server. We cannot read your amounts, names, or notes. This page explains how it works and where the limits are.</p>
   </div>
 </header>
 
 <div class="container prose">
-  <h2>What is encrypted</h2>
-  <p>Before confidential data leaves the device, the app seals it as a JSON Web Encryption compact token. The content encryption is <strong>A128CBC-HS256</strong>. The key that wraps it uses <strong>A256KW</strong>. Both steps run in the browser, in <code>src/app/encryption.js</code> of the app repository.</p>
-  <p>The master key is a random 256-bit value created in your browser. It does not come from a password. The server only receives locked copies of it, and has nothing to open them with. Requests also travel over HTTPS.</p>
+  <h2>What the server can see</h2>
+  <p>The server knows your email address, how many entries you have, when you edited them, and which entries share a category or a currency. It does not know what the category is called or how much you spent.</p>
+  <p>The app also keeps a readable copy on your device, which is why it works offline. Anyone who can use your unlocked phone or computer can open it.</p>
 
-  <h2>How you open the key</h2>
-  <p>Signing in proves who you are. It does not open your budget. For that, each device needs the key once, and you can get it with:</p>
+  <h2>Your key</h2>
+  <p>The app creates a random key in your browser and encrypts everything with it. The server only stores a locked copy of that key. Each new device needs the key once, and you have several ways to open it:</p>
   <ul>
-    <li><strong>A recovery key.</strong> The app creates it and shows it once. Save it somewhere safe.</li>
-    <li><strong>A vault passphrase.</strong> You choose it. The key is locked with PBKDF2-SHA-256 (600,000 rounds) and AES-GCM.</li>
-    <li><strong>A passkey.</strong> It works in browsers that support the WebAuthn PRF extension.</li>
-    <li><strong>A QR code.</strong> A device that is already unlocked shows it with a pairing code. It lasts 3 minutes.</li>
+    <li>the recovery key, which the app shows you once when you set up your account</li>
+    <li>a passphrase you choose</li>
+    <li>a passkey, if your browser supports it for encryption</li>
+    <li>a QR code shown by a device that is already unlocked</li>
   </ul>
-  <p>The key then stays on that device, in a form the browser does not let anyone export. Signing out removes it.</p>
-  <p>Nobody can reset the key, including the person who runs the server. If you lose every way to open it, the data on the server cannot be read.</p>
+  <p>The key then stays on that device until you log out.</p>
+  <p><strong>We cannot reset your key.</strong> If you lose every way to open it, nobody can read the data on the server anymore. Keep your recovery key somewhere safe.</p>
 
   <h2>If you used Seven23 before 3.0</h2>
-  <p>The old key was derived from your password. When you first sign in to 3.0, the app opens your data with the old password or the key you saved, then encrypts it again with a new random key. This happens on your device.</p>
+  <p>Older versions made the key from your password, which was weaker. The first time you sign in to 3.0, the app opens your data with your old password or the key you had saved, and encrypts it again with a new random key. This happens on your device.</p>
 
-  <h2>What this does not hide</h2>
-  <p>The app keeps a copy it can read <strong>on the device</strong>. That is how a budget app can show you your own numbers without asking the server to decrypt them. Anyone who can use your unlocked device can open that copy.</p>
-  <p>Amounts, names, and notes are encrypted. The server still sees your email address, which currencies and categories your entries refer to by number, and when they were edited.</p>
-
-  <h2>Who handles what</h2>
-  <p>On the hosted service, these companies and services are involved:</p>
+  <h2>Who else is involved</h2>
+  <p>This applies to the version we host:</p>
   <ul>
-    <li><strong>OVH</strong>, in France, hosts the app, the API, and the database.</li>
-    <li><strong>Shellui</strong> handles sign-in: your email address and your sessions. If you choose GitHub, GitHub is involved too.</li>
-    <li><strong>Gravatar</strong> provides the profile picture. Your browser sends it a hash of your email address.</li>
-    <li><strong>Sentry</strong> receives error reports, so bugs can be fixed.</li>
-    <li><strong>GitHub Pages</strong> hosts this website. It holds no budget data.</li>
+    <li>OVH hosts the app, the server, and the database in France.</li>
+    <li>Shellui manages sign-in, so it has your email address. If you sign in with GitHub, GitHub is involved too.</li>
+    <li>Gravatar provides profile pictures. Your browser sends it a hash of your email address.</li>
+    <li>Sentry receives error reports when something breaks.</li>
+    <li>GitHub hosts this website, which has no access to your budget.</li>
   </ul>
-  <p>The <a href="/terms/">terms and privacy policy</a> apply to the hosted service.</p>
+  <p>The <a href="/terms/">terms of service</a> include the full privacy policy.</p>
 
-  <h2>No bank connection</h2>
-  <p>Seven23 does not sign in to your bank and does not import a feed of transactions. You type them. There is less to leak, because the data only exists once you write it down.</p>
-
-  <h2>Open to inspection</h2>
-  <p>The app is MIT licensed: <a href="{{ site.appRepo }}">sebastienbarbier/seven23</a>. The server is a separate repository: <a href="{{ site.serverRepo }}">sebastienbarbier/seven23_server</a>. You can run both, with your own <a href="{{ site.shelluiIdentityRepo }}">Shellui Identity</a> for sign-in, and keep the ciphertext on a machine you control. The steps are on the <a href="/self-host/">self-hosting page</a>.</p>
-  <p><a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a></p>
+  <h2>Technical details</h2>
+  <p>Each entry is a JSON Web Encryption token, using A128CBC-HS256 for the content and A256KW for the key. The key itself is a random 256-bit value. The passphrase and the recovery key protect it with PBKDF2-SHA-256 and AES-GCM, with 600,000 rounds for the passphrase and 210,000 for the recovery key.</p>
+  <p>You can check all of this in the code of the <a href="{{ site.appRepo }}">app</a> and the <a href="{{ site.serverRepo }}">server</a>. If you would rather not depend on us, you can <a href="/self-host/">host Seven23 yourself</a>.</p>
 </div>

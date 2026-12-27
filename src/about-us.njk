@@ -2,25 +2,26 @@
 layout: layouts/base.njk
 permalink: /about-us/
 accent: changes
-title: Open source budget app, since 2011 | Seven23
-description: Seven23 is a free, open-source budget app maintained by volunteers. Sébastien Barbier started it in 2011 and still uses it.
+title: About | Seven23
+description: Sébastien Barbier started Seven23 in 2011 to track his own expenses. It is free, open source, and still maintained.
 ---
 
 <header class="page-hero">
   <div class="container">
     <p class="eyebrow">About</p>
-    <h1>One person, still using it.</h1>
-    <p class="lede">Seven23 is free and open source, under the MIT licence. It has been since 2011. Volunteers maintain it, and Sébastien still uses it every day.</p>
+    <h1>A budget app started in 2011</h1>
+    <p class="lede">Seven23 began as a personal tool to keep track of a small salary. Today anyone can use it for free, read its code, or help improve it.</p>
   </div>
 </header>
 
 <div class="container">
-  <article class="paper contributor-card below">
+  <div class="stack stack-text">
+  <article class="paper contributor-card">
     <img class="avatar avatar-xl" src="/images/avatar/sebastienbarbier_profile_256.jpg" width="256" height="256" alt="Sébastien Barbier">
     <div>
       <h2>Sébastien Barbier</h2>
       <p class="fine">Founder</p>
-      <p>Software engineer from France, living in Zurich. He started Seven23 in 2011 to track expenses on a 723€ salary, and he still opens it every day.</p>
+      <p>Software engineer from France, living in Zurich. He started Seven23 in 2011 to track his expenses on a 723€ salary, and still uses it every day.</p>
       <div class="social-links">
         <a href="https://www.linkedin.com/in/sebbarbier/" aria-label="LinkedIn">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zM8.34 18.34H5.67v-8.59h2.67zm-1.34-9.76a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1zM18.34 18.34h-2.67v-4.18c0-1-.02-2.28-1.39-2.28-1.39 0-1.6 1.08-1.6 2.2v4.26h-2.67v-8.59h2.56v1.17h.04a2.81 2.81 0 0 1 2.53-1.39c2.7 0 3.2 1.78 3.2 4.09z"/></svg>
@@ -35,8 +36,9 @@ description: Seven23 is a free, open-source budget app maintained by volunteers.
     </div>
   </article>
 
+  <section>
   <h2>Contributors</h2>
-  <p>Thanks to everyone who has improved the app or the server.</p>
+  <p>These people also worked on the app or the server. Thank you!</p>
   <div class="contributor-row">
     {% for contributor in contributors %}
     <a class="contributor-tile" href="{{ contributor.html_url }}">
@@ -48,6 +50,11 @@ description: Seven23 is a free, open-source budget app maintained by volunteers.
     {% endfor %}
   </div>
 
+  </section>
+
+  <section>
   <h2>Contact</h2>
-  <p>Questions: <a href="mailto:contact@seven23.io">contact@seven23.io</a>.</p>
+  <p>Write to <a href="mailto:contact@seven23.io">contact@seven23.io</a>, or open an issue on <a href="{{ site.appRepo }}/issues">GitHub</a> if you found a bug.</p>
+  </section>
+  </div>
 </div>

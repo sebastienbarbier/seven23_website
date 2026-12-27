@@ -31,6 +31,7 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 ### 🛠 Improvements
 
+- New screenshots of the app 3.0, with sample data from 2026. The Nomads one is unchanged.
 - More space between titles and text, and phone screenshots keep a phone size.
 - Links, labels, and outlined buttons are readable in the dark theme.
 

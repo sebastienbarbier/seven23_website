@@ -427,6 +427,31 @@ h3 {
 .page-hero h1,
 .hero h1 { max-width: 16ch; }
 
+h1 + .lede,
+h1 + p { margin-top: 14px; }
+
+h2 + p,
+h2 + .lede,
+.promise + .lede { margin-top: 10px; }
+
+.eyebrow + h2 + p { margin-top: 10px; }
+
+.card-grid + .lede,
+h2 + .card-grid { margin-top: 14px; }
+
+.hero-actions + .fine { margin-top: 12px; }
+
+.stack ul { margin: 12px 0; padding-left: 1.2em; }
+.stack li + li { margin-top: 0.4em; }
+.stack p + p { margin-top: 0.7em; }
+
+.prose blockquote {
+  margin: 16px 0;
+  padding: 2px 16px 12px;
+  border-left: 4px solid var(--page);
+  background: var(--paper);
+}
+
 .post-header h1 { max-width: 22em; }
 
 .hero-layout,
@@ -542,6 +567,8 @@ h3 {
 .resource-grid,
 .steps,
 .post-list { grid-template-columns: 1fr; }
+
+.shot-phone { max-width: 300px; margin-inline: auto; }
 
 .phone-pair { grid-template-columns: 1fr 0.72fr; align-items: end; }
 
@@ -1099,3 +1126,18 @@ html[data-theme="dark"] .footer-credit img { filter: invert(1); }
   html { scroll-behavior: auto; }
   .nav-sheet { transform: none; }
 }
+
+/* The dark section colours are made for bars and filled buttons. Text needs a
+   lighter shade to stay readable. */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) main :is(a:not(.btn-contained), .eyebrow, .btn-outlined) {
+    color: color-mix(in srgb, var(--accent, var(--page)) 50%, #fff);
+  }
+  html:not([data-theme="light"]) .site-header .btn-contained { color: #fff; }
+}
+
+html[data-theme="dark"] main :is(a:not(.btn-contained), .eyebrow, .btn-outlined) {
+  color: color-mix(in srgb, var(--accent, var(--page)) 50%, #fff);
+}
+
+html[data-theme="dark"] .site-header .btn-contained { color: #fff; }

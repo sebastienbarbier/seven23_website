@@ -5,11 +5,27 @@ export default [
   },
   {
     q: "Is my data encrypted?",
-    a: "Confidential data is encrypted <strong>on your device</strong> before it is sent to a server, as a JSON Web Encryption compact token (AES key wrap, AES-CBC with HMAC). The master key is wrapped before it is stored. The server keeps ciphertext and never sees the plaintext key. You unlock once on each device with a Passkey (WebAuthn PRF) or a Vault Passphrase. A Recovery Key is the backup. The connection is also protected with HTTPS. The app keeps a usable copy <strong>on the device</strong> so it can run. Someone with access to your unlocked device can read it.",
+    a: "Yes. Amounts, names, and notes are encrypted <strong>on your device</strong> before they are sent to a server. The key is random, and the server only has a locked copy it cannot open. You open it with a recovery key, a vault passphrase, or a passkey. The app keeps a readable copy <strong>on the device</strong>, so someone who can use your unlocked device can read it. More on the <a href=\"/privacy/\">privacy page</a>.",
   },
   {
     q: "Do I need an account?",
-    a: "You can use Seven23 in the browser before you sign in. Sign-in is Shellui: an email magic link, or GitHub. Apple, Microsoft, and Google are planned. An account is how you sync and back up encrypted data on a server. Unlocking the vault on a device is separate from that sign-in.",
+    a: "No. You can use Seven23 on one device without an account. Sign in when you want an encrypted backup, or the same budget on several devices. You sign in with an email link or GitHub, so there is no password.",
+  },
+  {
+    q: "What if I lose my recovery key?",
+    a: "If you still have your vault passphrase or a passkey, unlock the app with it and create a new recovery key in the settings. Without any of them, the data on the server cannot be read, and nobody can reset the key for you.",
+  },
+  {
+    q: "I had an account before 3.0. What do I do?",
+    a: "Sign in with the <strong>same email address</strong> as your Seven23 account, then enter your old password once. The steps are in the <a href=\"/blog/26-12-27-seven23-3-0/\">3.0 announcement</a>.",
+  },
+  {
+    q: "Is it free?",
+    a: "Yes, and open source under the MIT licence.",
+  },
+  {
+    q: "Is there a mobile app?",
+    a: "Not in the app stores. Open the app in your phone's browser and add it to your home screen. It then opens like any other app, and works offline.",
   },
   {
     q: "Can I use more than one currency?",
@@ -21,7 +37,7 @@ export default [
   },
   {
     q: "Can I run my own server?",
-    a: "Yes. The app and the server are open source (MIT), and free to use. Self-hosting v2 means <a href=\"https://github.com/sebastienbarbier/seven23_server\">seven23_server</a>, Postgres, and a <a href=\"https://github.com/shellui/identity-service\">Shellui Identity</a> instance, or pointing the server at <a href=\"https://id.shellui.com\">Shellui's hosted identity</a>. The steps and a Docker Compose file are in the <a href=\"/self-host/\">self-hosting guide</a>.",
+    a: "Yes. The app and the server are open source (MIT). You also need Shellui Identity for sign-in. A Docker Compose file starts the server side. The steps are in the <a href=\"/self-host/\">self-hosting guide</a>.",
   },
   {
     q: "Can I keep more than one budget?",

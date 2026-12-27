@@ -4,7 +4,7 @@ permalink: /privacy/
 accent: settings
 software: true
 title: End-to-end encryption for a manual budget | Seven23
-description: Seven23 encrypts confidential budget data on your device. The server stores ciphertext and never sees the plaintext key. You unlock with a Passkey or a Vault Passphrase.
+description: Seven23 encrypts your transactions on your device with a random key. The server stores ciphertext and a locked copy of the key. See what it can and cannot read.
 ---
 
 <header class="page-hero">
@@ -18,24 +18,41 @@ description: Seven23 encrypts confidential budget data on your device. The serve
 <div class="container prose">
   <h2>What is encrypted</h2>
   <p>Before confidential data leaves the device, the app seals it as a JSON Web Encryption compact token. The content encryption is <strong>A128CBC-HS256</strong>. The key that wraps it uses <strong>A256KW</strong>. Both steps run in the browser, in <code>src/app/encryption.js</code> of the app repository.</p>
-  <p>The master key is created on the device and wrapped before it is stored. The server is given the wrapped key and the encrypted budget. It is not given the plaintext key, and it cannot unwrap it. Requests travel over HTTPS as well. Encryption of the payload and encryption of the connection are two different layers, and Seven23 uses both.</p>
+  <p>The master key is a random 256-bit value created in your browser. It does not come from a password. The server only receives locked copies of it, and has nothing to open them with. Requests also travel over HTTPS.</p>
 
-  <h2>How a device unlocks</h2>
-  <p>Sign-in and the vault are separate. Shellui answers who you are: an email magic link, or GitHub. Apple, Microsoft, and Google are planned. The vault answers whether this device can read the budget.</p>
-  <p>You unlock once on each device. A Passkey uses WebAuthn PRF: the authenticator derives a secret that unwraps the master key. A Vault Passphrase does the same job with words you can remember. After that, the unlocked key stays on the device.</p>
-  <p>A Recovery Key is the backup. It is shown once. Keep it somewhere that is not the server. It unwraps the same master key if the device is gone and the passphrase is forgotten.</p>
-  <p>If you already used Seven23, you unlock once with your previous password, or with the recovery key you already saved. The ciphertext stays as it is. The budget is not re-encrypted.</p>
+  <h2>How you open the key</h2>
+  <p>Signing in proves who you are. It does not open your budget. For that, each device needs the key once, and you can get it with:</p>
+  <ul>
+    <li><strong>A recovery key.</strong> The app creates it and shows it once. Save it somewhere safe.</li>
+    <li><strong>A vault passphrase.</strong> You choose it. The key is locked with PBKDF2-SHA-256 (600,000 rounds) and AES-GCM.</li>
+    <li><strong>A passkey.</strong> It works in browsers that support the WebAuthn PRF extension.</li>
+    <li><strong>A QR code.</strong> A device that is already unlocked shows it with a pairing code. It lasts 3 minutes.</li>
+  </ul>
+  <p>The key then stays on that device, in a form the browser does not let anyone export. Signing out removes it.</p>
+  <p>Nobody can reset the key, including the person who runs the server. If you lose every way to open it, the data on the server cannot be read.</p>
+
+  <h2>If you used Seven23 before 3.0</h2>
+  <p>The old key was derived from your password. When you first sign in to 3.0, the app opens your data with the old password or the key you saved, then encrypts it again with a new random key. This happens on your device.</p>
 
   <h2>What this does not hide</h2>
   <p>The app keeps a copy it can read <strong>on the device</strong>. That is how a budget app can show you your own numbers without asking the server to decrypt them. Anyone who can use your unlocked device can open that copy.</p>
-  <p>Encryption covers the confidential payload. It is not a claim that every account detail, log line, or the fact that you use the service is invisible. Read the <a href="/terms/">terms</a> for the hosted service.</p>
+  <p>Amounts, names, and notes are encrypted. The server still sees your email address, which currencies and categories your entries refer to by number, and when they were edited.</p>
+
+  <h2>Who handles what</h2>
+  <p>On the hosted service, these companies and services are involved:</p>
+  <ul>
+    <li><strong>OVH</strong>, in France, hosts the app, the API, and the database.</li>
+    <li><strong>Shellui</strong> handles sign-in: your email address and your sessions. If you choose GitHub, GitHub is involved too.</li>
+    <li><strong>Gravatar</strong> provides the profile picture. Your browser sends it a hash of your email address.</li>
+    <li><strong>Sentry</strong> receives error reports, so bugs can be fixed.</li>
+    <li><strong>GitHub Pages</strong> hosts this website. It holds no budget data.</li>
+  </ul>
+  <p>The <a href="/terms/">terms and privacy policy</a> apply to the hosted service.</p>
 
   <h2>No bank connection</h2>
   <p>Seven23 does not sign in to your bank and does not import a feed of transactions. You type them. There is less to leak, because the data only exists once you write it down.</p>
 
   <h2>Open to inspection</h2>
-  <p>The app is MIT licensed: <a href="{{ site.appRepo }}">sebastienbarbier/seven23</a>. The server is a separate repository: <a href="{{ site.serverRepo }}">sebastienbarbier/seven23_server</a>. Sign-in can be your own <a href="{{ site.shelluiIdentityRepo }}">Shellui Identity</a> instance, or <a href="{{ site.shelluiIdentityUrl }}">Shellui's hosted service</a>. You can keep the ciphertext on a machine you control. The steps are on the <a href="/self-host/">self-hosting page</a>.</p>
-  <p>The official instance is hosted in France, at OVH. That is a place, not a promise about the contents: the contents are encrypted before they arrive.</p>
-
+  <p>The app is MIT licensed: <a href="{{ site.appRepo }}">sebastienbarbier/seven23</a>. The server is a separate repository: <a href="{{ site.serverRepo }}">sebastienbarbier/seven23_server</a>. You can run both, with your own <a href="{{ site.shelluiIdentityRepo }}">Shellui Identity</a> for sign-in, and keep the ciphertext on a machine you control. The steps are on the <a href="/self-host/">self-hosting page</a>.</p>
   <p><a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a></p>
 </div>

@@ -5,7 +5,6 @@ export default {
   shelluiIdentityUrl: "https://id.shellui.com",
   shelluiIdentityDocs: "https://docs.shellui.com/identity/",
   shelluiIdentityRepo: "https://github.com/shellui/identity-service",
-  shelluiSdkPackage: "https://www.npmjs.com/package/@shellui/sdk",
   url: "https://seven23.io",
   appUrl: "https://app.seven23.io",
   ogImage: "/images/screenshots/hero-dashboard-ipad.png",

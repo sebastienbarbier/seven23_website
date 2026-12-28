@@ -31,14 +31,56 @@
     };
   }
 
+  /* Colors that stay clear when they overlap: the main one, a neighbor, an accent. */
+  var SETS = [
+    ["#1e88e5", "#5c6bc0", "#0097a7"],
+    ["#0097a7", "#1e88e5", "#43a047"],
+    ["#5c6bc0", "#1e88e5", "#ef6c00"],
+    ["#43a047", "#0097a7", "#1e88e5"],
+  ];
+
+  /* Five blooms, so the color reaches every corner. The drawing stretches with its
+     box, because it is wide on a computer and tall on a phone. The home page opens
+     and closes with the same set of colors. */
+  function renderBlooms(opts) {
+    var rand = mulberry32(opts.seed >>> 0);
+    var set = SETS[(opts.set === undefined ? opts.seed : opts.set) % SETS.length];
+    var strong = opts.mode === "hero" ? 1.12 : 1;
+    var move = function (value) { return (value + (rand() - 0.5) * 16).toFixed(1); };
+    var blooms = [
+      { x: move(90), y: move(6), r: 74, color: set[0], peak: 0.62 },
+      { x: move(4), y: move(24), r: 62, color: set[1], peak: 0.48 },
+      { x: move(100), y: move(74), r: 58, color: set[2], peak: 0.54 },
+      { x: move(46), y: move(104), r: 62, color: set[0], peak: 0.52 },
+      { x: move(0), y: move(98), r: 52, color: set[2], peak: 0.5 },
+    ];
+    var defs = "";
+    var shapes = "";
+    blooms.forEach(function (bloom, i) {
+      var gid = opts.id + "-" + i;
+      defs +=
+        '<radialGradient id="' + gid + '" gradientUnits="userSpaceOnUse" cx="' + bloom.x + '" cy="' + bloom.y + '" r="' + bloom.r + '">' +
+        [[0, 1], [30, 0.66], [60, 0.24], [82, 0.06], [100, 0]].map(function (stop) {
+          return '<stop offset="' + stop[0] + '%" stop-color="' + bloom.color + '" stop-opacity="' + (bloom.peak * strong * stop[1]).toFixed(3) + '"/>';
+        }).join("") +
+        "</radialGradient>";
+      shapes += '<rect x="-20" y="-20" width="140" height="140" fill="url(#' + gid + ')"/>';
+    });
+    return (
+      '<svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%" focusable="false">' +
+      '<rect width="100" height="100" fill="#ffffff"/><defs>' + defs + "</defs>" +
+      '<g class="grad-layers' + (opts.drift ? " grad-drift" : "") + '">' + shapes + "</g></svg>"
+    );
+  }
+
   function renderSvg(options) {
     var opts = options || {};
+    if (opts.mode === "hero" || opts.mode === "footer") return renderBlooms(opts);
     var rand = mulberry32(opts.seed >>> 0);
     var colors = opts.colors && opts.colors.length ? opts.colors : PALETTE;
-    var hero = opts.mode === "hero";
-    var count = hero ? 7 : 4;
-    var peak = hero ? 0.55 : 0.26;
-    var blur = hero ? 8 : 5;
+    var count = 4;
+    var peak = 0.26;
+    var blur = 5;
     var defs = "";
     var shapes = "";
     var i;
@@ -48,8 +90,7 @@
       "</filter>";
     for (i = 0; i < count; i += 1) {
       var color = colors[Math.floor(rand() * colors.length)];
-      /* Hero blooms sit toward the right so the title side stays light. */
-      var cx = (hero ? 42 + rand() * 78 : rand() * 100).toFixed(1);
+      var cx = (rand() * 100).toFixed(1);
       var cy = (rand() * 100).toFixed(1);
       var fx = (20 + rand() * 60).toFixed(1);
       var fy = (20 + rand() * 60).toFixed(1);
@@ -61,7 +102,6 @@
       var ty = ((rand() - 0.5) * 16).toFixed(1);
       var gid = opts.id + "-" + i;
       var a0 = peak * (0.55 + rand() * 0.45);
-      if (hero && parseFloat(cx) < 62) a0 *= 0.28;
       defs +=
         '<radialGradient id="' + gid + '" cx="' + cx + '%" cy="' + cy +
         '%" r="' + radius + '%" fx="' + fx + '%" fy="' + fy + '%">' +
@@ -76,16 +116,6 @@
         '<ellipse cx="50" cy="50" rx="78" ry="62" fill="url(#' + gid + ')"/>' +
         "</g>";
     }
-    if (hero) {
-      defs +=
-        '<radialGradient id="' + opts.id + '-light" cx="0%" cy="46%" r="78%" fx="0%" fy="42%">' +
-        '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>' +
-        '<stop offset="42%" stop-color="#ffffff" stop-opacity="0.55"/>' +
-        '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>' +
-        "</radialGradient>";
-      shapes +=
-        '<ellipse cx="8" cy="48" rx="62" ry="78" fill="url(#' + opts.id + '-light)"/>';
-    }
     var drift = opts.drift ? " grad-drift" : "";
     return (
       '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" focusable="false">' +
@@ -99,6 +129,7 @@
     if (typeof document === "undefined") return;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var nodes = document.querySelectorAll("[data-grad]");
+    var set = randomize ? Math.floor(Math.random() * SETS.length) : undefined;
     var n;
     for (n = 0; n < nodes.length; n += 1) {
       var el = nodes[n];
@@ -112,6 +143,7 @@
         id: "g" + n + seed.toString(36),
         seed: seed,
         mode: mode,
+        set: set,
         colors: colors,
         drift: mode === "hero" && !reduce,
       });

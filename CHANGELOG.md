@@ -30,13 +30,23 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 - Titles use the same bolder style and sizes as sebastienbarbier.com on every page.
 - The site says the app is free, including sync, and invites people to start using it instead of trying it. Search engines get the same information.
 - Text next to a screenshot has more space around it, on the home and product pages.
-- The home page ends with one simple layout: what the server really receives, a word from the founder, open source, news, and questions. The boxes with colored borders are gone, there and on the product page.
+- The home page ends with one simple layout: what the server really receives, a word from the founder, open source, and questions. The boxes with colored borders are gone, there and on the product page.
+- The footer closes every page with an invitation to start, on the same gradient as the top of the home page.
+- The gradient covers its whole frame in clear colors, with a soft light only behind the text.
+- The menu shows the number of stars on GitHub.
+- On a phone, the menu has a cross to close it.
+- On small and short windows, the pictures at the top of the home page no longer cover the text.
 - Text and screenshots appear softly while scrolling. Articles and legal pages stay still, and nothing moves for people who ask their device to reduce motion.
 
 ### 📚 Documentation
 
-- The terms page has real titles, numbered 1 to 13 for the terms and 1 to 14 for the privacy policy. Every title used to show 1.
+- The terms and the privacy policy have one page each, with real titles and the right numbers. Every title used to show 1.
 - The legal notice says that Shellui manages accounts and sign-in.
+- The steps for people who had an account before 3.0 have their own page, `/upgrade/`.
+
+### 🗑 Removed
+
+- The blog, its posts, and its RSS feed. Their addresses lead to the home page, or to the upgrade page for the 3.0 announcement.
 
 ## [2.4.0] - 2026-12-27
 

@@ -30,21 +30,9 @@ export default function (eleventyConfig) {
     return new Date(value);
   };
 
-  eleventyConfig.addFilter("readableDate", (value) =>
-    toDate(value).toLocaleDateString("en-GB", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    })
-  );
-
   eleventyConfig.addFilter("htmlDate", (value) =>
     toDate(value).toISOString().slice(0, 10)
   );
-
-  eleventyConfig.addFilter("isoDate", (value) => toDate(value).toISOString());
-
-  eleventyConfig.addFilter("xmlEscape", (value) => xmlEscape(value));
 
   eleventyConfig.addFilter("jsonLd", (ctx) => buildJsonLd(ctx));
 
@@ -55,7 +43,6 @@ export default function (eleventyConfig) {
         (item) =>
           item.url &&
           item.url !== "/404.html" &&
-          !String(item.url).startsWith("/pricing") &&
           item.data?.robots !== "noindex" &&
           item.outputPath &&
           item.outputPath.endsWith(".html")
@@ -83,13 +70,6 @@ function toAbsolute(path, base) {
   return new URL(path.replace(/^\//, ""), root).href;
 }
 
-function xmlEscape(value) {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-}
-
 function stripHtml(html) {
   return String(html ?? "")
     .replace(/<[^>]+>/g, "")
@@ -103,30 +83,21 @@ function stripHtml(html) {
     .trim();
 }
 
-function stripBrandSuffix(title) {
-  return String(title ?? "").replace(/\s*\|\s*Seven23\s*$/i, "");
-}
-
-function breadcrumbs(pageUrl, title) {
+function breadcrumbs(pageUrl) {
   if (!pageUrl || pageUrl === "/" || pageUrl === "/404.html") return [];
 
   const crumbs = [{ name: "Home", url: "/" }];
   const sections = {
     "/product/": "Product",
     "/privacy/": "Privacy",
+    "/upgrade/": "Upgrade to 3.0",
     "/self-host/": "Self-host",
-    "/blog/": "Blog",
     "/resources/": "Resources",
     "/about-us/": "About",
     "/terms/": "Terms",
+    "/privacy-policy/": "Privacy policy",
     "/legals/": "Legals",
   };
-
-  if (pageUrl.startsWith("/blog/") && pageUrl !== "/blog/") {
-    crumbs.push({ name: "Blog", url: "/blog/" });
-    crumbs.push({ name: stripBrandSuffix(title), url: pageUrl });
-    return crumbs;
-  }
 
   if (sections[pageUrl]) {
     crumbs.push({ name: sections[pageUrl], url: pageUrl });
@@ -228,24 +199,7 @@ function buildJsonLd(ctx) {
     });
   }
 
-  if (ctx.ogType === "article") {
-    graph.push({
-      "@type": "BlogPosting",
-      headline: stripBrandSuffix(ctx.title),
-      description: ctx.description,
-      image,
-      datePublished: ctx.date ? toDateSafe(ctx.date) : undefined,
-      dateModified: ctx.date ? toDateSafe(ctx.date) : undefined,
-      author:
-        ctx.author && ctx.author !== site.author?.name
-          ? { "@type": "Organization", name: ctx.author, url: `${base}/` }
-          : { "@type": "Person", name: site.author?.name, url: site.author?.url },
-      publisher: { "@id": `${base}/#organization` },
-      mainEntityOfPage: pageUrl,
-    });
-  }
-
-  const crumbs = breadcrumbs(ctx.pageUrl, ctx.title);
+  const crumbs = breadcrumbs(ctx.pageUrl);
   if (crumbs.length) {
     graph.push({
       "@type": "BreadcrumbList",
@@ -262,10 +216,4 @@ function buildJsonLd(ctx) {
     "@context": "https://schema.org",
     "@graph": graph,
   }).replace(/</g, "\\u003c");
-}
-
-function toDateSafe(value) {
-  const date = value instanceof Date ? value : new Date(value);
-  if (Number.isNaN(date.getTime())) return undefined;
-  return date.toISOString();
 }

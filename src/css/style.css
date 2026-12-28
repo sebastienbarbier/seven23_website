@@ -91,7 +91,7 @@
   --title-2: 2.2rem;
   --title-3: 1.6rem;
   --title-4: 1.4rem;
-  --title-hero: 2.2rem;
+  --title-hero: clamp(2.1rem, 10.4vw, 2.8rem);
 
   /* 8px spacing scale. Padding, margin, gap, and section rhythm use only these. */
   --space-1: 8px;
@@ -143,13 +143,6 @@
     --title-1: 4.2rem;
     --title-2: 2.8rem;
     --title-3: 2.2rem;
-    --title-hero: 3.5rem;
-  }
-}
-
-@media (min-width: 1200px) {
-  :root {
-    --title-hero: 4.2rem;
   }
 }
 
@@ -157,6 +150,8 @@
   :root {
     --page-pad: var(--space-4);
     --hero-mat: var(--space-4);
+    /* The largest size that keeps the title on two lines in its column. */
+    --title-hero: clamp(2.9rem, 4.9vw, 3.9rem);
     --header-inset: var(--space-2);
     --header-h: var(--space-10);
     --gutter: var(--space-3);
@@ -308,9 +303,8 @@ a:hover {
 .footer-grid,
 .steps,
 .phone-pair,
-.contributor-card,
-.x{
- display: grid;
+.contributor-card {
+  display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gutter);
   row-gap: var(--gutter);
@@ -723,8 +717,7 @@ body.nav-open {
 }
 
 .hero-copy h1 {
-  text-wrap: wrap;
-  max-width: 11ch;
+  text-wrap: balance;
   margin-bottom: var(--space-2);
   font-size: var(--title-hero);
 }
@@ -750,8 +743,6 @@ body.nav-open {
 .hero-devices {
   position: relative;
   height: 100%;
-  /* Tall enough for the phone, which is 34% wide, so it never covers the text. */
-  min-height: max(240px, calc((100vw - var(--space-8)) * 0.76));
 }
 
 /* Device shell from sebastienbarbier.com (develop): 5px bezel, #c6bdb3,
@@ -1315,6 +1306,9 @@ body.nav-open {
 }
 
 .faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
   cursor: pointer;
   font-weight: 680;
   padding: var(--space-2) 0;
@@ -1327,7 +1321,7 @@ body.nav-open {
 
 .faq summary::after {
   content: "+";
-  float: right;
+  flex: none;
   color: var(--page-ink);
   font-weight: 500;
 }
@@ -1887,3 +1881,159 @@ body.nav-open {
 
 /* Muted grey is too faint on the gradient. */
 .hero-copy .fine { color: var(--ink); }
+
+/* Phones and small tablets */
+@media (max-width: 959px) {
+  .main {
+    overflow-x: clip;
+  }
+
+  .eyebrow {
+    font-size: 0.8125rem;
+  }
+
+  /* One large phone, cut by the edge of the gradient. It follows the text in the
+     page, so it can never cover it. */
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-layout {
+    align-items: start;
+    row-gap: var(--space-4);
+    padding: var(--space-4) var(--space-2) 0;
+  }
+
+  .hero-devices {
+    height: 340px;
+  }
+
+  .hero-devices .device-tablet {
+    display: none;
+  }
+
+  .hero-devices .device-phone {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: min(84%, 300px);
+    margin-inline: auto;
+  }
+
+  /* Targets of 44px or more for a finger, without moving the text around them. */
+  .btn {
+    min-height: 44px;
+  }
+
+  .header-inner .brand {
+    padding-block: 9px;
+  }
+
+  .section-link {
+    display: inline-block;
+    padding-block: 10px;
+    margin-block: -10px;
+  }
+
+  .footer-col {
+    gap: 0;
+  }
+
+  .site-footer .footer-col a {
+    padding-block: 11px;
+  }
+
+  .site-footer .footer-grid {
+    row-gap: var(--space-1);
+    padding-block: var(--space-3);
+  }
+
+}
+
+@media (max-width: 699px) {
+  .hero-actions .btn {
+    flex: 1 1 auto;
+    min-height: var(--space-6);
+  }
+
+  .trust-row {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+  }
+
+  /* Tablet screens are too small to read at this width: show them larger, running
+     off the side of the screen. */
+  .split > .shot.device-tablet:not(.shot-portrait) {
+    width: 165%;
+  }
+
+  .phone-pair > .shot.device-tablet {
+    display: none;
+  }
+
+  .shot.device-phone {
+    width: min(calc(100% - 6px), 270px);
+  }
+
+  /* Lines instead of boxes, so the text keeps the full width. */
+  .steps > li,
+  .resource-card,
+  .contributor-card {
+    padding: var(--space-3) 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+  }
+
+  .contributor-row > * {
+    grid-column: 1 / -1;
+  }
+
+  .contributor-tile {
+    flex-direction: row;
+    gap: var(--space-2);
+    font-size: 1rem;
+  }
+
+  .contributor-tile img {
+    width: var(--space-6);
+    height: var(--space-6);
+  }
+
+  /* One line to swipe, instead of four rows before the first screen. */
+  .color-index {
+    flex-wrap: nowrap;
+    margin: 0 calc(var(--page-pad) * -1) var(--space-6);
+    padding: 2px var(--page-pad);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .color-index a {
+    min-height: 44px;
+    white-space: nowrap;
+  }
+}
+
+/* Small tablets, and phones held sideways: text and phone side by side. */
+@media (min-width: 700px) and (max-width: 959px) {
+  .hero-copy {
+    grid-column: 1 / span 7;
+    padding-bottom: var(--space-5);
+  }
+
+  .hero-devices {
+    grid-column: 8 / -1;
+    height: 100%;
+    min-height: 420px;
+  }
+
+  .hero-devices .device-phone {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(100%, 300px);
+  }
+}

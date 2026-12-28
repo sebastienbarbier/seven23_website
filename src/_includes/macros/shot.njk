@@ -2,6 +2,7 @@
 <figure class="shot device {% if item.kind == 'phone' %}device-phone{% else %}device-tablet{% endif %} {{ className }}">
   <div class="device-screen">
     <picture>
+      {% if item.dark %}<source srcset="{{ item.dark }}" type="image/webp" media="(prefers-color-scheme: dark)" data-dark>{% endif %}
       <source srcset="{{ item.webp }}" type="image/webp">
       <img
         src="{{ item.src }}"

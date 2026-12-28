@@ -66,7 +66,7 @@
     });
     return (
       '<svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%" focusable="false">' +
-      '<rect width="100" height="100" fill="#ffffff"/><defs>' + defs + "</defs>" +
+      '<rect class="grad-base" width="100" height="100"/><defs>' + defs + "</defs>" +
       '<g class="grad-layers' + (opts.drift ? " grad-drift" : "") + '">' + shapes + "</g></svg>"
     );
   }
@@ -117,7 +117,7 @@
     var drift = opts.drift ? " grad-drift" : "";
     return (
       '<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" focusable="false">' +
-      '<rect width="100" height="100" fill="#ffffff"/>' +
+      '<rect class="grad-base" width="100" height="100"/>' +
       "<defs>" + defs + "</defs>" +
       '<g class="grad-layers' + drift + '" filter="url(#' + opts.id + '-blur)">' + shapes + "</g></svg>"
     );

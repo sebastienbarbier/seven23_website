@@ -1,5 +1,9 @@
+// Every screen has a dark version, except Nomads, which needs a connected account.
+const NO_DARK = ["nomads-800.webp", "dashboard-1100.webp"];
+
 function shot(file, webp, width, height, alt, kind) {
   return {
+    dark: NO_DARK.includes(webp) ? null : `/images/screenshots/dark/${webp}`,
     src: `/images/screenshots/${file}`,
     webp: `/images/screenshots/opt/${webp}`,
     width,

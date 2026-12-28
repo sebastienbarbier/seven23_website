@@ -17,7 +17,9 @@
   {%- if robots %}
   <meta name="robots" content="{{ robots }}">
   {%- endif %}
+  {%- if robots != "noindex" %}
   <link rel="canonical" href="{{ canonicalUrl }}">
+  {%- endif %}
   <meta property="og:type" content="{{ ogType or 'website' }}">
   <meta property="og:site_name" content="Seven23">
   <meta property="og:locale" content="{{ site.locale }}">
@@ -44,10 +46,11 @@
       document.querySelector('meta[name="color-scheme"]').content = theme;
     })();
   </script>
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/SourceSerif4-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/OpenSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/SourceSerif4-Latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/OpenSans-Latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
   {%- set jsonFaq = faq if showFaq else [] -%}
   <script type="application/ld+json">{{ {

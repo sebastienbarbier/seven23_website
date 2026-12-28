@@ -22,6 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The sitemap reads the date of each page from the history.
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v4
 

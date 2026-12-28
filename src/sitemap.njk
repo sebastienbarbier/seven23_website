@@ -8,7 +8,11 @@ layout: false
 {%- for item in collections.sitemapPages %}
   <url>
     <loc>{{ site.url }}{{ item.url }}</loc>
-    <lastmod>{{ item.date | htmlDate }}</lastmod>
+    {%- set legalDate = terms.updated if item.url == "/terms/" or item.url == "/privacy-policy/" else "" %}
+    {%- set day = item.inputPath | lastChange(legalDate) %}
+    {%- if day %}
+    <lastmod>{{ day }}</lastmod>
+    {%- endif %}
   </url>
 {%- endfor %}
 </urlset>

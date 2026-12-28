@@ -24,6 +24,13 @@ pnpm build
 
 Output is written to `_site/`.
 
+## Share images and fonts
+
+- `node scripts/og-images.js` draws the images shown when a page is shared. Run it after changing a title or a screenshot.
+- `python scripts/latin-fonts.py` makes the small fonts. Run it after adding a character, a weight, or an optical size.
+
+Both explain what they need at the top of the file.
+
 ## Deploy
 
 Pushes to `main` or `develop` run the build. Only `main` deploys to GitHub Pages.

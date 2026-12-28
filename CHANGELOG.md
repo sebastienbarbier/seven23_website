@@ -23,6 +23,18 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 ## [Unreleased]
 
+### 🛠 Improvements
+
+- Pages load much faster on phones. The fonts only hold the characters and styles that the site uses, and the picture at the top of the home page starts loading sooner.
+- Clearer titles and descriptions for search engines on every page.
+- Links shared on social networks and in messages show an image made for each main page, with its title.
+
+### 🐛 Bug Fixes
+
+- The sitemap gives the real date of the last change of each page, instead of the date of the last build.
+- Search engines can follow the old addresses to the new ones. The two articles about self-hosting lead to the self-hosting page.
+- Browsers that do not read SVG icons have a `favicon.ico`.
+
 ### 🏗 Chore
 
 - The site is published again every week instead of every day to refresh the number of stars on GitHub.

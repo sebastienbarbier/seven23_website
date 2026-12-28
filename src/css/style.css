@@ -2,6 +2,7 @@
    Open Sans Variable for text. Files are the same woff2 builds, self-hosted.
    Licences: /fonts/OpenSans-LICENSE.txt and /fonts/SourceSerif4-OFL.txt */
 
+/* The full fonts are only downloaded for characters outside of the Latin files. */
 @font-face {
   font-family: "Open Sans Variable";
   src: url("/fonts/OpenSans-Variable.woff2") format("woff2");
@@ -36,6 +37,47 @@
   font-stretch: 75% 125%;
   font-style: italic;
   font-display: swap;
+}
+
+/* Latin characters, declared last so that they are used first. */
+@font-face {
+  font-family: "Open Sans Variable";
+  src: url("/fonts/OpenSans-Latin.woff2") format("woff2");
+  font-weight: 125 950;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+20AC, U+2122, U+2190-2193, U+2212;
+}
+
+@font-face {
+  font-family: "Open Sans Variable";
+  src: url("/fonts/OpenSans-Italic-Latin.woff2") format("woff2");
+  font-weight: 125 950;
+  font-stretch: 75% 125%;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+20AC, U+2122, U+2190-2193, U+2212;
+}
+
+@font-face {
+  font-family: "Source Serif Variable";
+  src: url("/fonts/SourceSerif4-Latin.woff2") format("woff2");
+  font-weight: 125 950;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+20AC, U+2122, U+2190-2193, U+2212;
+}
+
+@font-face {
+  font-family: "Source Serif Variable";
+  src: url("/fonts/SourceSerif4-Italic-Latin.woff2") format("woff2");
+  font-weight: 125 950;
+  font-stretch: 75% 125%;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+20AC, U+2122, U+2190-2193, U+2212;
 }
 
 :root {

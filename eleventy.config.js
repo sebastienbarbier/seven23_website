@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { writeAvatars } from "./lib/avatars.js";
 import { addPlaceholders } from "./lib/placeholders.js";
@@ -29,14 +30,20 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
 
-  const toDate = (value) => {
-    if (value instanceof Date) return value;
-    return new Date(value);
-  };
-
-  eleventyConfig.addFilter("htmlDate", (value) =>
-    toDate(value).toISOString().slice(0, 10)
-  );
+  // The day a page last changed, for search engines. The build date would tell them
+  // that every page changes every week. Needs the full Git history (see build.yml).
+  // The legal texts come from the server and have their own date.
+  eleventyConfig.addFilter("lastChange", (inputPath, legalDate) => {
+    let day = "";
+    try {
+      day = execFileSync("git", ["log", "-1", "--format=%cs", "--", inputPath], { encoding: "utf8" }).trim();
+    } catch {
+      // Without Git, the date is left out.
+    }
+    const legal = legalDate ? new Date(`${legalDate} UTC`) : null;
+    const legalDay = legal && !Number.isNaN(legal.getTime()) ? legal.toISOString().slice(0, 10) : "";
+    return day && legalDay > day ? legalDay : day;
+  });
 
   eleventyConfig.addFilter("jsonLd", (ctx) => buildJsonLd(ctx));
 
@@ -100,7 +107,7 @@ function breadcrumbs(pageUrl) {
     "/about-us/": "About",
     "/terms/": "Terms",
     "/privacy-policy/": "Privacy policy",
-    "/legals/": "Legals",
+    "/legals/": "Legal notice",
   };
 
   if (sections[pageUrl]) {
@@ -154,12 +161,12 @@ function buildJsonLd(ctx) {
       url: site.appUrl,
       description: site.description,
       image,
-      screenshot: image,
+      screenshot: toAbsolute(site.screenshot, base),
       inLanguage: "en",
       license: "https://opensource.org/license/mit",
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
-      codeRepository: site.appRepo,
+      sameAs: site.appRepo,
       featureList: [
         "Manual transactions",
         "Categories",

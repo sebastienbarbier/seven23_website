@@ -40,12 +40,10 @@
   ];
 
   /* Five blooms, so the color reaches every corner. The drawing stretches with its
-     box, because it is wide on a computer and tall on a phone. The home page opens
-     and closes with the same set of colors. */
+     box, because it is wide on a computer and tall on a phone. */
   function renderBlooms(opts) {
     var rand = mulberry32(opts.seed >>> 0);
-    var set = SETS[(opts.set === undefined ? opts.seed : opts.set) % SETS.length];
-    var strong = opts.mode === "hero" ? 1.12 : 1;
+    var set = SETS[opts.seed % SETS.length];
     var move = function (value) { return (value + (rand() - 0.5) * 16).toFixed(1); };
     var blooms = [
       { x: move(90), y: move(6), r: 74, color: set[0], peak: 0.62 },
@@ -61,7 +59,7 @@
       defs +=
         '<radialGradient id="' + gid + '" gradientUnits="userSpaceOnUse" cx="' + bloom.x + '" cy="' + bloom.y + '" r="' + bloom.r + '">' +
         [[0, 1], [30, 0.66], [60, 0.24], [82, 0.06], [100, 0]].map(function (stop) {
-          return '<stop offset="' + stop[0] + '%" stop-color="' + bloom.color + '" stop-opacity="' + (bloom.peak * strong * stop[1]).toFixed(3) + '"/>';
+          return '<stop offset="' + stop[0] + '%" stop-color="' + bloom.color + '" stop-opacity="' + (bloom.peak * 1.12 * stop[1]).toFixed(3) + '"/>';
         }).join("") +
         "</radialGradient>";
       shapes += '<rect x="-20" y="-20" width="140" height="140" fill="url(#' + gid + ')"/>';
@@ -75,7 +73,7 @@
 
   function renderSvg(options) {
     var opts = options || {};
-    if (opts.mode === "hero" || opts.mode === "footer") return renderBlooms(opts);
+    if (opts.mode === "hero") return renderBlooms(opts);
     var rand = mulberry32(opts.seed >>> 0);
     var colors = opts.colors && opts.colors.length ? opts.colors : PALETTE;
     var count = 4;
@@ -129,7 +127,6 @@
     if (typeof document === "undefined") return;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var nodes = document.querySelectorAll("[data-grad]");
-    var set = randomize ? Math.floor(Math.random() * SETS.length) : undefined;
     var n;
     for (n = 0; n < nodes.length; n += 1) {
       var el = nodes[n];
@@ -143,7 +140,6 @@
         id: "g" + n + seed.toString(36),
         seed: seed,
         mode: mode,
-        set: set,
         colors: colors,
         drift: mode === "hero" && !reduce,
       });

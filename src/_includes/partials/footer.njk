@@ -1,49 +1,27 @@
 <footer class="site-footer">
-  <div class="passepartout">
-    {% gradient "footer", 230711 %}
-    <div class="container footer-inner">
-      <div class="footer-closing">
-        <h2>{{ closingTitle or "Start with what you spent today" }}</h2>
-        <p class="lede">{{ closingText or "Seven23 is free, including sync between your devices. You can start without an account." }}</p>
-        <div class="footer-actions">
-          <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
-          <a class="btn btn-outlined" href="{{ site.appRepo }}">{% include "partials/star.njk" %} Star on GitHub</a>
-        </div>
-      </div>
-      <div class="footer-grid">
-        <a href="/" class="brand footer-brand" aria-label="Seven23 home">
-          <img src="/images/svg/seven23_logo.svg" alt="" width="26" height="26">
-          <img src="/images/svg/seven23.svg" alt="Seven23" class="brand-wordmark" width="122" height="28">
-        </a>
-        <nav class="footer-col" aria-label="Explore">
-          <p class="footer-label">Explore</p>
-          <a href="/product/">Product</a>
-          <a href="/privacy/">Privacy</a>
-          <a href="/self-host/">Self-host</a>
-          <a href="/about-us/">About</a>
-        </nav>
-        <nav class="footer-col" aria-label="Project">
-          <p class="footer-label">Project</p>
-          <a href="{{ site.appRepo }}">App source</a>
-          <a href="{{ site.serverRepo }}">Server source</a>
-          <a href="{{ site.docsUrl }}">Documentation</a>
-          <a href="/resources/">Resources</a>
-        </nav>
-        <nav class="footer-col" aria-label="Legal and contact">
-          <p class="footer-label">Legal</p>
-          <a href="/terms/">Terms</a>
-          <a href="/privacy-policy/">Privacy policy</a>
-          <a href="/legals/">Legal notice</a>
-          <a href="mailto:contact@seven23.io">contact@seven23.io</a>
-        </nav>
-      </div>
-      <div class="footer-bar">
-        <p>{{ "" | year }} Seven23</p>
-        <p class="footer-credit">
-          <span>By</span>
-          <a href="https://sebastienbarbier.com"><img src="/images/svg/sebastienbarbier_logo.svg" alt="Sébastien Barbier"></a>
-        </p>
-      </div>
-    </div>
+  <div class="footer-grid">
+    <img class="footer-book" src="/images/svg/seven23_logo_white.svg" alt="" width="320" height="320" loading="lazy">
+    <nav class="footer-col" aria-label="Explore">
+      <a href="/product/">Product</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/self-host/">Self-host</a>
+      <a href="/about-us/">About</a>
+    </nav>
+    <nav class="footer-col" aria-label="Project">
+      <a href="{{ site.docsUrl }}">Documentation</a>
+      <a href="{{ site.appRepo }}">App source</a>
+      <a href="{{ site.serverRepo }}">Server source</a>
+      <a href="/resources/">Resources</a>
+    </nav>
+    <nav class="footer-col" aria-label="Legal and contact">
+      <a href="/terms/">Terms</a>
+      <a href="/privacy-policy/">Privacy policy</a>
+      <a href="/legals/">Legal notice</a>
+      <a href="mailto:contact@seven23.io">Contact</a>
+    </nav>
+  </div>
+  <div class="footer-bar">
+    <p><strong>{{ "" | year }}</strong> - Seven23</p>
+    <p class="footer-credit"><span>by</span> <a href="https://sebastienbarbier.com"><img src="/images/svg/sebastienbarbier_logo.svg" alt="sebastienbarbier"></a></p>
   </div>
 </footer>

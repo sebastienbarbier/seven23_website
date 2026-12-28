@@ -4,6 +4,9 @@ on:
   push:
     branches: [main, develop]
   pull_request:
+  # Publish main again every day, to refresh the GitHub stars and contributors.
+  schedule:
+    - cron: "17 4 * * *"
 
 permissions:
   contents: read

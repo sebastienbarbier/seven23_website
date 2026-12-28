@@ -1835,6 +1835,23 @@ body.nav-open {
   text-decoration: none;
 }
 
+/* Set by main.js on blocks below the screen, until they scroll into view. */
+.is-waiting {
+  opacity: 0;
+}
+
+@media print {
+  .is-waiting {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

@@ -31,6 +31,7 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 - The site says the app is free, including sync, and invites people to start using it instead of trying it. Search engines get the same information.
 - Text next to a screenshot has more space around it, on the home and product pages.
 - The home page ends with one simple layout: what the server really receives, a word from the founder, open source, news, and questions. The boxes with colored borders are gone, there and on the product page.
+- Text and screenshots appear softly while scrolling. Articles and legal pages stay still, and nothing moves for people who ask their device to reduce motion.
 
 ### 📚 Documentation
 

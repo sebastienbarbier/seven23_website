@@ -27,6 +27,8 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 - The home gradient starts right under the menu bar, with an even white edge around it.
 - The menu bar is plain white and keeps the same height on every page, with no shadow while scrolling.
+- Titles use the same bolder style and sizes as sebastienbarbier.com on every page.
+- Text next to a screenshot has more space around it, on the home and product pages.
 
 ## [2.4.0] - 2026-12-27
 

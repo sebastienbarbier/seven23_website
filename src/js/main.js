@@ -1,7 +1,6 @@
 (() => {
   const toggle = document.querySelector(".nav-toggle");
   const layer = document.querySelector(".nav-layer");
-  const header = document.querySelector(".site-header");
   let hideTimer = 0;
   let openToken = 0;
 
@@ -48,10 +47,4 @@
   window.matchMedia("(min-width: 980px)").addEventListener("change", (event) => {
     if (event.matches) setOpen(false);
   });
-
-  function onScroll() {
-    header?.classList.toggle("is-stuck", window.scrollY > 12);
-  }
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
 })();

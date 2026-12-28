@@ -101,6 +101,8 @@
   --page-pad: var(--space-3);
   --gutter: var(--space-2);
   --header-h: var(--space-8);
+  /* White edge around the home gradient. */
+  --hero-mat: var(--space-1);
   /* Vertical rhythm, one value per job: half the gap between home sections, the gap
      between blocks, the gap under a page title, and the gap above the footer. */
   --section-y: var(--space-5);
@@ -120,6 +122,8 @@
 @media (min-width: 960px) {
   :root {
     --page-pad: var(--space-4);
+    --hero-mat: var(--space-2);
+    --header-h: calc(var(--space-8) + var(--space-1));
     --gutter: var(--space-3);
     --section-y: var(--space-8);
     --block-y: var(--space-12);
@@ -393,20 +397,8 @@ a:hover {
   height: var(--header-h);
   display: flex;
   align-items: center;
+  /* Plain white at rest and while scrolling: no shadow, line, or size change. */
   background: var(--white);
-  box-shadow: var(--elev-4);
-  border-bottom: 0;
-}
-
-.page-home .site-header {
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
-  box-shadow: none;
-}
-
-.page-home .site-header.is-stuck,
-.site-header.is-stuck {
-  background: var(--white);
-  box-shadow: var(--elev-4);
 }
 
 .header-inner {
@@ -596,14 +588,14 @@ body.nav-open {
   }
 }
 
-/* White mat around the gradient. Mobile: 16px page inset, 24px inside the block. */
+/* Thin white mat around the gradient. It starts right under the menu bar, whose own
+   padding is the top mat. */
 .hero {
   min-height: 100dvh;
   margin-top: calc(var(--header-h) * -1);
-  padding-top: calc(var(--header-h) + var(--space-2));
-  padding-bottom: var(--space-2);
-  padding-left: max(var(--space-2), env(safe-area-inset-left));
-  padding-right: max(var(--space-2), env(safe-area-inset-right));
+  padding: var(--header-h) var(--hero-mat) var(--hero-mat);
+  padding-left: max(var(--hero-mat), env(safe-area-inset-left));
+  padding-right: max(var(--hero-mat), env(safe-area-inset-right));
   background: #ffffff;
   display: flex;
   box-sizing: border-box;
@@ -631,7 +623,7 @@ body.nav-open {
   column-gap: var(--gutter);
   row-gap: var(--space-3);
   align-items: center;
-  padding: var(--space-3);
+  padding: var(--space-3) calc(var(--page-pad) - var(--hero-mat));
 }
 
 .hero-copy,
@@ -856,17 +848,13 @@ body.nav-open {
   .hero {
     height: 100dvh;
     max-height: 100dvh;
-    padding-top: calc(var(--header-h) + var(--space-3));
-    padding-bottom: var(--space-3);
-    padding-left: max(var(--space-3), env(safe-area-inset-left));
-    padding-right: max(var(--space-3), env(safe-area-inset-right));
   }
 
   .hero-layout {
     grid-template-rows: 1fr;
     align-items: center;
     width: min(calc(100vw - (var(--page-pad) * 2)), var(--grid-max));
-    margin-left: calc(max(var(--page-pad), (100vw - var(--grid-max)) / 2) - var(--space-3));
+    margin-left: calc(max(var(--page-pad), (100vw - var(--grid-max)) / 2) - var(--hero-mat));
     padding: var(--space-2) 0;
   }
 

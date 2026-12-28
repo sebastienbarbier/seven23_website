@@ -21,6 +21,13 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
 
+## [Unreleased]
+
+### 🛠 Improvements
+
+- The home gradient starts right under the menu bar, with an even white edge around it.
+- The menu bar is plain white and keeps the same height on every page, with no shadow while scrolling.
+
 ## [2.4.0] - 2026-12-27
 
 ### 🛠 Improvements

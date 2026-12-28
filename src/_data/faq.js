@@ -21,7 +21,7 @@ export default [
   },
   {
     q: "Is it free?",
-    a: "Yes. The code is also open source, under the MIT licence.",
+    a: "Yes, including sync between your devices. There is no paid version. The code is also open source, under the MIT licence.",
   },
   {
     q: "Is there a mobile app?",

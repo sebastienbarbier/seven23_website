@@ -57,7 +57,7 @@
   if (still.matches || !("IntersectionObserver" in window) || !Element.prototype.animate) return;
 
   const TEXT =
-    ".band-intro .container, .split-copy, .aside-copy, .sealed, .founder > *, .ruled, .footer-closing, .post-teaser, .resource-card, .steps > *, .stack-text > *";
+    ".band-intro .container, .split-copy, .aside-copy, .sealed, .founder > *, .ruled, .footer-closing, .resource-card, .steps > *, .stack-text > *";
   const SHOT = ".shot";
   const EASE = "cubic-bezier(0.22, 0.7, 0.24, 1)";
 

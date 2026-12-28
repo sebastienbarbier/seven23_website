@@ -17,7 +17,7 @@ export default [
   },
   {
     q: "I had an account before 3.0. What do I do?",
-    a: "Sign in with the same email address as before, then enter your old password once. The <a href=\"/blog/26-12-27-seven23-3-0/\">3.0 announcement</a> has the steps.",
+    a: "Sign in with the same email address as before, then enter your old password once. The <a href=\"/upgrade/\">upgrade page</a> has the steps.",
   },
   {
     q: "Is it free?",

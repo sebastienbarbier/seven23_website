@@ -42,7 +42,7 @@ description: Sébastien Barbier started Seven23 in 2011 to track his own expense
   <div class="contributor-row">
     {% for contributor in contributors %}
     <a class="contributor-tile" href="{{ contributor.html_url }}">
-      <img class="avatar" src="{{ contributor.avatar_url }}" width="80" height="80" alt="{{ contributor.login }}">
+      {% if contributor.avatar %}<img class="avatar" src="{{ contributor.avatar }}" width="80" height="80" alt="">{% endif %}
       <span>{{ contributor.login }}</span>
     </a>
     {% else %}

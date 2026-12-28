@@ -1,3 +1,5 @@
+import { copyAvatar } from "../../lib/avatars.js";
+
 const IGNORE_USERS = ["sebastienbarbier", "dependabot[bot]"];
 
 // Without a token, GitHub limits requests by address, and shared CI runners are
@@ -35,8 +37,14 @@ export default async function () {
         return acc;
       }, {});
 
-    return Object.values(merged).sort(
+    const contributors = Object.values(merged).sort(
       (a, b) => b.contributions - a.contributions
+    );
+    return Promise.all(
+      contributors.map(async (contributor) => ({
+        ...contributor,
+        avatar: await copyAvatar(contributor),
+      }))
     );
   } catch (error) {
     console.warn("Could not fetch contributors:", error.message);

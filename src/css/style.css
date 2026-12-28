@@ -49,13 +49,14 @@
 
   /* App light theme, src/app/themes/light.js (MUI palette mains).
      --c-* is the section color. --ink-* is dark enough for text on paper.
-     --fill-* is dark enough for white button labels. */
+     --fill-* is dark enough for white button labels. The page colors use the mains
+     of the dark theme. */
   --c-dashboard: #1e88e5;
   --ink-dashboard: #0d47a1;
   --fill-dashboard: #1565c0;
   --c-transactions: #0097a7;
   --ink-transactions: #006064;
-  --fill-transactions: #006064;
+  --fill-transactions: #00838f;
   --c-categories: #43a047;
   --ink-categories: #1b5e20;
   --fill-categories: #2e7d32;
@@ -64,7 +65,7 @@
   --fill-changes: #bf360c;
   --c-report: #5c6bc0;
   --ink-report: #283593;
-  --fill-report: #3949ab;
+  --fill-report: #3f51b5;
   --c-settings: #607d8b;
   --ink-settings: #37474f;
   --fill-settings: #455a64;
@@ -214,9 +215,28 @@ body {
   padding-top: 0;
 }
 
+/* While an image loads, its placeholder shows (lib/placeholders.js) and its alt text
+   does not. The text stays in the page for search engines and screen readers, and
+   comes back if the image cannot load. */
 img {
   max-width: 100%;
   height: auto;
+  color: transparent;
+  background-position: center top;
+  background-size: cover;
+}
+
+img.is-broken {
+  color: var(--ink);
+  background-image: none !important;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+@media (scripting: none) {
+  img {
+    color: inherit;
+  }
 }
 
 p {
@@ -570,10 +590,9 @@ a:hover {
 }
 
 .nav-dot-dashboard { background: var(--c-dashboard); }
-.nav-dot-settings { background: var(--c-settings); }
-.nav-dot-convertor { background: var(--c-convertor); }
-.nav-dot-report { background: var(--c-report); }
+.nav-dot-transactions { background: var(--c-transactions); }
 .nav-dot-changes { background: var(--c-changes); }
+.nav-dot-report { background: var(--c-report); }
 
 .nav-sheet-nav {
   margin-bottom: auto;

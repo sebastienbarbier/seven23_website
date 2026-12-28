@@ -61,19 +61,6 @@
   const SHOT = ".shot";
   const EASE = "cubic-bezier(0.22, 0.7, 0.24, 1)";
 
-  // A screenshot that is still loading waits a little, so it never pops in empty.
-  function ready(el) {
-    const img = el.matches(SHOT) && el.querySelector("img");
-    if (!img || img.complete) return Promise.resolve();
-    return Promise.race([
-      new Promise((done) => {
-        img.addEventListener("load", done, { once: true });
-        img.addEventListener("error", done, { once: true });
-      }),
-      new Promise((done) => window.setTimeout(done, 700)),
-    ]);
-  }
-
   function appear(el) {
     const shot = el.matches(SHOT);
     const second = shot && el.matches(".phone-pair > :last-child");
@@ -106,7 +93,7 @@
         observer.unobserve(target);
         // Already scrolled past, after a jump to a link: no animation to catch up.
         if (passed) target.classList.remove("is-waiting");
-        else ready(target).then(() => appear(target));
+        else appear(target);
       });
     },
     { rootMargin: "0px 0px -8% 0px" }
@@ -125,4 +112,13 @@
   });
   window.addEventListener("beforeprint", showAll);
   still.addEventListener("change", showAll);
+})();
+
+/* The alt text is hidden while an image loads. Show it if the image cannot load. */
+(() => {
+  const broken = (img) => img.classList.add("is-broken");
+  document.addEventListener("error", (event) => event.target.matches?.("img") && broken(event.target), true);
+  document.querySelectorAll("img").forEach((img) => {
+    if (img.complete && img.currentSrc && !img.naturalWidth) broken(img);
+  });
 })();

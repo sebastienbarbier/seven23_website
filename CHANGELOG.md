@@ -36,6 +36,9 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 - The menu shows the number of stars on GitHub. The site is published again every day to keep it up to date.
 - On a phone, the menu has a cross to close it.
 - On small and short windows, the pictures at the top of the home page no longer cover the text.
+- Pages use the colors of the app: the one of transactions for Privacy, the one of the report for Self-host, the one of changes for About, and blue for all the others.
+- While an image loads, a tiny blurred preview shows in its place instead of its description.
+- The photos of the contributors come from this site instead of GitHub, so a visit to the About page no longer contacts GitHub.
 - Text and screenshots appear softly while scrolling. Articles and legal pages stay still, and nothing moves for people who ask their device to reduce motion.
 
 ### 📚 Documentation

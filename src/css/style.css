@@ -1482,6 +1482,10 @@ body.nav-open {
   margin-top: 0;
 }
 
+.prose > .fine:first-child {
+  margin-bottom: var(--space-3);
+}
+
 .prose > :last-child {
   margin-bottom: 0;
 }

@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
 
+## [Unreleased]
+
+### 🏗 Chore
+
+- The site is published again every week instead of every day to refresh the number of stars on GitHub.
+
 ## [2.5.0] - 2026-12-28
 
 ### ✨ Feature

@@ -17,11 +17,11 @@ export default [
   },
   {
     q: "I had an account before 3.0. What do I do?",
-    a: "Sign in with the same email address as before, then enter your old password once. The <a href=\"/blog/26-12-27-seven23-3-0/\">3.0 announcement</a> has the steps.",
+    a: "Sign in with the same email address as before, then enter your old password once. The <a href=\"/upgrade/\">upgrade page</a> has the steps.",
   },
   {
     q: "Is it free?",
-    a: "Yes. The code is also open source, under the MIT licence.",
+    a: "Yes, including sync between your devices. There is no paid version. The code is also open source, under the MIT licence.",
   },
   {
     q: "Is there a mobile app?",
@@ -46,10 +46,6 @@ export default [
   {
     q: "Is there a dark theme?",
     a: "Yes, you can choose it in the settings.",
-  },
-  {
-    q: "What is Nomads?",
-    a: "Nomads is a section that shows your trips, cities, and countries from Nomad List. It stays hidden until you connect your account.",
   },
   {
     q: "Can I help?",

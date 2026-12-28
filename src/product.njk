@@ -4,7 +4,7 @@ permalink: /product/
 accent: dashboard
 software: true
 title: Features of the Seven23 budget app | Seven23
-description: See the screens of Seven23, a free budget app where you type in your transactions. Dashboard, categories, exchange rates, reports, search, and more.
+description: See the screens of Seven23, a free budget app with sync where you type in your transactions. Dashboard, categories, exchange rates, reports, search, and more.
 ---
 {% from "macros/shot.njk" import shot %}
 
@@ -25,7 +25,6 @@ description: See the screens of Seven23, a free budget app where you type in you
     <li><a href="#report" style="--swatch: var(--c-report)"><span class="swatch" aria-hidden="true"></span>Report</a></li>
     <li><a href="#search" style="--swatch: var(--c-search)"><span class="swatch" aria-hidden="true"></span>Search</a></li>
     <li><a href="#convertor" style="--swatch: var(--c-convertor)"><span class="swatch" aria-hidden="true"></span>Convertor</a></li>
-    <li><a href="#nomads" style="--swatch: var(--c-nomads)"><span class="swatch" aria-hidden="true"></span>Nomads</a></li>
   </ul>
 </div>
 
@@ -96,42 +95,21 @@ description: See the screens of Seven23, a free budget app where you type in you
     {{ shot(features.convertor, "shot-phone", false, "(min-width: 900px) 320px, 78vw") }}
   </article>
 
-  <article class="feature-block split reverse" id="nomads" style="--accent: var(--c-nomads); --accent-ink: var(--ink-nomads)">
-    <div class="split-copy">
-      <p class="eyebrow">Nomads</p>
-      <h2>Your trips from Nomad List</h2>
-      <p>If you have a Nomad List account, connect it to see your trips, cities, and countries in the app. If you do not, this section stays hidden.</p>
-    </div>
-    {{ shot(features.nomads, "shot-phone", false, "(min-width: 900px) 280px, 70vw") }}
-  </article>
-
-  <article class="feature-block" id="also" style="--accent: var(--c-settings); --accent-ink: var(--ink-settings)">
+  <section class="aside-layout ruled" id="also">
     <h2>Also in the app</h2>
-    <div class="card-grid">
-      <article class="color-card" style="--accent: var(--c-settings); --accent-ink: var(--ink-settings)">
-        <h3>Several accounts</h3>
-        <p>Keep several budgets separate, for example yours and a shared one.</p>
-      </article>
-      <article class="color-card" style="--accent: var(--c-dashboard); --accent-ink: var(--ink-dashboard)">
-        <h3>Import and export</h3>
-        <p>Save your data as a JSON file, or start from one.</p>
-      </article>
-      <article class="color-card" style="--accent: var(--c-report); --accent-ink: var(--ink-report)">
-        <h3>Light and dark</h3>
-        <p>Choose the theme you prefer.</p>
-      </article>
-      <article class="color-card" style="--accent: var(--c-convertor); --accent-ink: var(--ink-convertor)">
-        <h3>Your own server</h3>
-        <p>Connect the app to a server you run. See <a href="/self-host/">how to host it</a>.</p>
-      </article>
-    </div>
-  </article>
-</div>
+    <dl class="plain-list">
+      <div><dt>Several accounts</dt><dd>Keep several budgets separate, for example yours and a shared one.</dd></div>
+      <div><dt>Import and export</dt><dd>Save your data as a JSON file, or start from one.</dd></div>
+      <div><dt>Light and dark</dt><dd>Choose the theme you prefer.</dd></div>
+      <div><dt>Your own server</dt><dd>Connect the app to a server you run. See <a href="/self-host/">how to host it</a>.</dd></div>
+    </dl>
+  </section>
 
-<section class="band band-close">
-  <div class="container cta-panel">
-    <h2>Try it for a month</h2>
-    <p class="lede">You do not need an account. Sign in later if you want a backup, or your budget on another device.</p>
-    <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
-  </div>
-</section>
+  <section class="aside-layout ruled" aria-labelledby="start-heading">
+    <h2 id="start-heading">Start today</h2>
+    <div>
+      <p>Seven23 is free, including sync between your devices. You can start without an account and sign in when you want to sync.</p>
+      <p class="start-links"><a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a> <a class="section-link" href="{{ site.appRepo }}">Star on GitHub</a></p>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+permalink: /upgrade/
+accent: dashboard
+title: If you had an account before 3.0 | Seven23
+description: How to sign in to Seven23 3.0 with an account created before December 2026, and what changed in the encryption.
+---
+
+<header class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Help</p>
+    <h1>If you had an account before 3.0</h1>
+    <p class="lede">Seven23 3.0 came out on 27 December 2026. It changes how you sign in and how your data is encrypted. If you use Seven23 without an account, you do not need to do anything.</p>
+  </div>
+</header>
+
+<div class="container prose">
+  <h2>Sign in the first time</h2>
+  <ol>
+    <li>Open <a href="{{ site.appUrl }}">app.seven23.io</a>. If you still see the old version, reload the page once or twice.</li>
+    <li>Choose <strong>I have an account</strong>, then sign in with an email link or with GitHub. Use the email address of your Seven23 account. With GitHub, it has to be the email address of your GitHub account too.</li>
+    <li>On <strong>Unlock your data</strong>, enter your old Seven23 password if the app asks for it. If you had saved your encryption key, you can use that instead.</li>
+    <li>Save the new recovery key somewhere safe. The app only shows it once.</li>
+  </ol>
+  <p>The app then converts your accounts and transactions. If you close the page before it finishes, nothing is lost and you can start again.</p>
+  <p><strong>If the app looks empty or asks you to create an account, stop there.</strong> You probably used another email address, and your data is still on the server. Write to <a href="mailto:contact@seven23.io">contact@seven23.io</a> and we will help you find it.</p>
+
+  <h2>No more passwords</h2>
+  <p>You now receive a link by email, or sign in with GitHub. <a href="https://shellui.com">Shellui</a> manages the accounts, and Seven23 no longer stores passwords.</p>
+
+  <h2>Better encryption</h2>
+  <p>Your encryption key used to be made from your password. The app now creates a random key on your device, and the server only stores a locked copy of it. To use Seven23 on a new device, you open that copy with your recovery key, a passphrase, or a passkey. You can also scan a QR code from a device that is already unlocked.</p>
+  <p>We cannot reset this key. If you lose every way to open it, your data on the server cannot be read anymore, so please save your recovery key. The <a href="/privacy/">privacy page</a> explains how it works and what the server can still see.</p>
+
+  <h2>If you host your own server</h2>
+  <p>The app needs <code>seven23_server</code> 2.0.1 or later, which uses Shellui Identity for sign-in. Back up your database and read the <a href="/self-host/">self-hosting guide</a> before you upgrade.</p>
+</div>

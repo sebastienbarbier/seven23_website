@@ -21,6 +21,41 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
 
+## [2.5.0] - 2026-12-28
+
+### ✨ Feature
+
+- Dark theme, with screenshots of the app in the dark colors of Seven23 3.0.3. It follows the system at first, and a button in the menu bar switches it.
+- A layout made for phones: one large phone at the top of the home page, larger screenshots, lines instead of boxes, and links that are easy to tap.
+- The menu shows the number of stars on GitHub. The site is published again every day to keep it up to date.
+- A page for people who had an account before 3.0, `/upgrade/`.
+
+### 🛠 Improvements
+
+- The site says the app is free, including sync. Search engines get the same information.
+- The gradient of the home page covers its whole frame, with round corners and a soft light behind the text.
+- The home page ends with a simpler layout: what the server really receives, a word from the founder, open source, and questions.
+- Titles are bolder and larger on every page, and text has more space around it next to screenshots.
+- Pages use the colors of the app: transactions for Privacy, report for Self-host, changes for About, and blue for all the others.
+- The menu bar keeps the same height on every page, without a shadow. Its links are centered on computers and tablets, and it has a cross to close it on a phone.
+- The footer is one dark block, the same on every page.
+- Text and screenshots appear softly while scrolling, and questions open and close smoothly. Nothing moves for people who ask their device to reduce motion.
+- While an image loads, a tiny blurred preview shows in its place instead of its description.
+
+### 🔒 Security
+
+- The photos of the contributors come from this site, so a visit to the About page no longer contacts GitHub.
+
+### 📚 Documentation
+
+- The terms and the privacy policy have one page each, with the right numbers. Every title used to show 1.
+- The legal notice says that Shellui manages accounts and sign-in.
+
+### 🗑 Removed
+
+- The blog, its posts, and its RSS feed. Their addresses lead to the home page, or to the upgrade page for the 3.0 announcement.
+- The Nomads section of the product page and its question on the home page, until they are updated.
+
 ## [2.4.0] - 2026-12-27
 
 ### 🛠 Improvements

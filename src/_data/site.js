@@ -14,7 +14,6 @@ export default {
   ogImageHeight: 2048,
   locale: "en_GB",
   logo: "/images/svg/seven23_round.svg",
-  feedPath: "/feed.xml",
   author: {
     name: "Sébastien Barbier",
     url: "https://sebastienbarbier.com",

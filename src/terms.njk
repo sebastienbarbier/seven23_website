@@ -1,21 +1,20 @@
 ---
 layout: layouts/base.njk
 permalink: /terms/
-accent: settings
+accent: dashboard
 title: Terms of service | Seven23
 description: Terms of service for the Seven23 application and website.
 ---
 
 <header class="page-hero">
   <div class="container">
-    <p class="eyebrow">Terms</p>
+    <p class="eyebrow">Legal</p>
     <h1>Terms of service</h1>
-    <p class="lede">These terms apply to this website and to the version of Seven23 that we host.</p>
+    <p class="lede">These terms apply to this website and to the version of Seven23 that we host. The <a href="/privacy-policy/">privacy policy</a> has its own page.</p>
   </div>
 </header>
 
-<div class="container prose prose-terms">
-  {% if terms.terms_and_conditions %}
-  {{ terms.terms_and_conditions | safe }}
-  {% endif %}
+<div class="container prose">
+  {% if terms.updated %}<p class="fine">Last updated: {{ terms.updated }}</p>{% endif %}
+  {{ terms.terms | safe }}
 </div>

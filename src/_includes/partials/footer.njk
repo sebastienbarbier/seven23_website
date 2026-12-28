@@ -1,43 +1,27 @@
 <footer class="site-footer">
-  <div class="container footer-grid">
-    <div class="footer-brand">
-      <a href="/" class="brand" aria-label="Seven23 home">
-        <img src="/images/svg/seven23_logo_white.svg" alt="" width="26" height="26">
-        <img src="/images/svg/seven23_white.svg" alt="Seven23" width="122" height="28">
-      </a>
-      <p>The budget app where you type in every transaction. Free and open source.</p>
-    </div>
+  <div class="footer-grid">
+    <img class="footer-book" src="/images/svg/seven23_logo_white.svg" alt="" width="320" height="320" loading="lazy">
     <nav class="footer-col" aria-label="Explore">
-      <p class="footer-label">Explore</p>
       <a href="/product/">Product</a>
       <a href="/privacy/">Privacy</a>
       <a href="/self-host/">Self-host</a>
-      <a href="/blog/">Blog</a>
       <a href="/about-us/">About</a>
     </nav>
     <nav class="footer-col" aria-label="Project">
-      <p class="footer-label">Project</p>
-      <a href="{{ site.appUrl }}">Open app</a>
+      <a href="{{ site.docsUrl }}">Documentation</a>
       <a href="{{ site.appRepo }}">App source</a>
       <a href="{{ site.serverRepo }}">Server source</a>
-      <a href="{{ site.docsUrl }}">Documentation</a>
       <a href="/resources/">Resources</a>
     </nav>
-    <nav class="footer-col" aria-label="Legal">
-      <p class="footer-label">Legal</p>
+    <nav class="footer-col" aria-label="Legal and contact">
       <a href="/terms/">Terms</a>
-      <a href="/legals/">Legals</a>
-      <a href="{{ site.feedPath }}">RSS</a>
-      <a href="mailto:contact@seven23.io">contact@seven23.io</a>
+      <a href="/privacy-policy/">Privacy policy</a>
+      <a href="/legals/">Legal notice</a>
+      <a href="mailto:contact@seven23.io">Contact</a>
     </nav>
   </div>
-  <div class="container footer-bar">
-    <p class="footer-copy">{{ "" | year }} Seven23</p>
-    <p class="footer-credit">
-      <span>By</span>
-      <a href="https://sebastienbarbier.com">
-        <img src="/images/svg/sebastienbarbier_logo.svg" alt="Sébastien Barbier">
-      </a>
-    </p>
+  <div class="footer-bar">
+    <p><strong>{{ "" | year }}</strong> - Seven23</p>
+    <p class="footer-credit"><span>by</span> <a href="https://sebastienbarbier.com"><img src="/images/svg/sebastienbarbier_logo.svg" alt="sebastienbarbier" width="146" height="18"></a></p>
   </div>
 </footer>

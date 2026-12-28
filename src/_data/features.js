@@ -1,5 +1,9 @@
+// The upright dashboard is not used on the site, so it has no dark version.
+const NO_DARK = ["dashboard-1100.webp"];
+
 function shot(file, webp, width, height, alt, kind) {
   return {
+    dark: NO_DARK.includes(webp) ? null : `/images/screenshots/dark/${webp}`,
     src: `/images/screenshots/${file}`,
     webp: `/images/screenshots/opt/${webp}`,
     width,
@@ -80,14 +84,6 @@ export default {
     1179,
     2556,
     "Seven23 search on iPhone for the word ticket, listing the matching train and bus tickets. Figures are sample data.",
-    "phone"
-  ),
-  nomads: shot(
-    "feature-nomads-iphone.png",
-    "nomads-800.webp",
-    1179,
-    2556,
-    "Seven23 social screen on iPhone, with a Nomad List connection so trips can sit next to expenses.",
     "phone"
   ),
 };

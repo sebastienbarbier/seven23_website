@@ -6,40 +6,42 @@ accent: dashboard
 software: true
 showFaq: true
 title: Seven23, a budget app you fill in yourself
-description: Seven23 is a free, open source budget app where you type in every transaction yourself. Your data is encrypted on your device. Try it without an account.
+description: Seven23 is a free, open source budget app where you type in every transaction yourself. Your data is encrypted on your device. Start without an account.
 ---
 {% from "macros/shot.njk" import shot %}
 
 <section class="hero" aria-label="Introduction">
   <div class="passepartout">
-    {% gradient "hero", 240422, "#1e88e5,#0097a7,#43a047,#ef6c00,#5c6bc0" %}
+    {% gradient "hero", 240422 %}
     <div class="hero-layout">
       <div class="hero-copy">
-        <p class="eyebrow" style="--accent-ink: var(--ink-dashboard)">Fully manual budget</p>
+        <p class="eyebrow">Fully manual budget</p>
         <h1>See where your money goes</h1>
         <p class="lede">Seven23 is a budget app where you type in every transaction yourself. It is free, open source, and encrypted on your device.</p>
         <div class="hero-actions">
           <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
           <a class="btn btn-outlined" href="/product/">See the product</a>
         </div>
-        <p class="fine">You can try it without an account, on your phone or your computer.</p>
+        <p class="fine">It works without an account, on your phone or your computer.</p>
       </div>
       <div class="hero-devices">
         <div class="device device-tablet">
           <div class="device-screen">
             <picture>
+              <source srcset="/images/devices/dark/ipad-dashboard-900.webp 900w, /images/devices/dark/ipad-dashboard-1600.webp 1600w" type="image/webp" sizes="(min-width: 960px) 42vw, 70vw" media="(prefers-color-scheme: dark)" data-dark>
               <source srcset="/images/devices/ipad-dashboard-900.avif 900w, /images/devices/ipad-dashboard-1600.avif 1600w" type="image/avif" sizes="(min-width: 960px) 42vw, 70vw">
               <source srcset="/images/devices/ipad-dashboard-900.webp 900w, /images/devices/ipad-dashboard-1600.webp 1600w" type="image/webp" sizes="(min-width: 960px) 42vw, 70vw">
-              <img src="/images/devices/ipad-dashboard-1600.webp" width="1600" height="1199" alt="Seven23 dashboard on iPad: month and year totals, an income and expense chart, pending payments, and a three-month calendar. Figures are sample data." fetchpriority="high" decoding="async">
+              <img src="/images/devices/ipad-dashboard-1600.webp" width="1600" height="1199" alt="Seven23 dashboard on iPad: month and year totals, an income and expense chart, pending payments, and a three-month calendar. Figures are sample data." loading="lazy" fetchpriority="high" decoding="async">
             </picture>
           </div>
         </div>
         <div class="device device-phone">
           <div class="device-screen">
             <picture>
-              <source srcset="/images/devices/iphone-transactions-420.avif 420w, /images/devices/iphone-transactions-780.avif 780w" type="image/avif" sizes="(min-width: 960px) 16vw, 28vw">
-              <source srcset="/images/devices/iphone-transactions-420.webp 420w, /images/devices/iphone-transactions-780.webp 780w" type="image/webp" sizes="(min-width: 960px) 16vw, 28vw">
-              <img src="/images/devices/iphone-transactions-780.webp" width="780" height="1691" alt="Seven23 transactions for December 2026 on a phone: balance, category count, and a day-by-day list. Figures are sample data." fetchpriority="high" decoding="async">
+              <source srcset="/images/devices/dark/iphone-transactions-420.webp 420w, /images/devices/dark/iphone-transactions-780.webp 780w" type="image/webp" sizes="(min-width: 960px) 16vw, 300px" media="(prefers-color-scheme: dark)" data-dark>
+              <source srcset="/images/devices/iphone-transactions-420.avif 420w, /images/devices/iphone-transactions-780.avif 780w" type="image/avif" sizes="(min-width: 960px) 16vw, 300px">
+              <source srcset="/images/devices/iphone-transactions-420.webp 420w, /images/devices/iphone-transactions-780.webp 780w" type="image/webp" sizes="(min-width: 960px) 16vw, 300px">
+              <img src="/images/devices/iphone-transactions-780.webp" width="780" height="1691" alt="Seven23 transactions for December 2026 on a phone: balance, category count, and a day-by-day list. Figures are sample data." loading="lazy" fetchpriority="high" decoding="async">
             </picture>
           </div>
         </div>
@@ -54,7 +56,7 @@ description: Seven23 is a free, open source budget app where you type in every t
     <p class="promise" id="idea-heading">You type in what you spend. Seven23 adds it up.</p>
     <p class="lede idea-why">There is no bank connection. Adding a transaction takes a few seconds, and it makes you notice what you spend. At the end of the month you know how much went to rent, food, or drinks.</p>
     <ul class="trust-row">
-      <li>Free</li>
+      <li>Free, with sync</li>
       <li>Open source</li>
       <li>End-to-end encrypted</li>
       <li>Hosted in France</li>
@@ -113,89 +115,47 @@ description: Seven23 is a free, open source budget app where you type in every t
   </div>
 </section>
 
-<section class="band band-plain" aria-labelledby="also-heading">
-  <div class="container">
-    <h2 id="also-heading">Also in the app</h2>
-    <div class="card-grid cols-3">
-      <article class="color-card" style="--accent: var(--c-search); --accent-ink: var(--ink-search)">
-        <h3>Search</h3>
-        <p>Find a transaction by its name.</p>
-      </article>
-      <article class="color-card" style="--accent: var(--c-convertor); --accent-ink: var(--ink-convertor)">
-        <h3>Convertor</h3>
-        <p>Convert an amount with your own rates.</p>
-      </article>
-      <article class="color-card" style="--accent: var(--c-nomads); --accent-ink: var(--ink-nomads)">
-        <h3>Nomads</h3>
-        <p>See your trips, if you use Nomad List.</p>
-      </article>
-      <article class="color-card" style="--accent: var(--c-settings); --accent-ink: var(--ink-settings)">
-        <h3>Accounts</h3>
-        <p>Keep several budgets, and import or export them as JSON.</p>
-      </article>
-      <article class="color-card" style="--accent: var(--c-dashboard); --accent-ink: var(--ink-dashboard)">
-        <h3>Themes</h3>
-        <p>Use the light or the dark theme.</p>
-      </article>
-      <article class="color-card" style="--accent: var(--c-report); --accent-ink: var(--ink-report)">
-        <h3>Your server</h3>
-        <p>Use our server, or run your own.</p>
-      </article>
+<section class="band" aria-labelledby="privacy-heading">
+  <div class="container aside-layout">
+    <div class="aside-copy">
+      <h2 id="privacy-heading">We cannot read your transactions</h2>
+      <p>Amounts, names, and notes are encrypted on your device before they reach the server. Only you have the key. The app keeps a readable copy on your device, so keep your phone locked.</p>
+      <a class="section-link" href="/privacy/">What the server can see</a>
     </div>
+    {# A real transaction, encrypted like the app does, with a key that was thrown away. #}
+    <dl class="sealed">
+      <dt>In your app</dt>
+      <dd class="sealed-open"><span>Groceries</span> <span>42.80 CHF</span> <small>24 December 2026</small></dd>
+      <dt>The same transaction on our server</dt>
+      <dd><span class="visually-hidden">Encrypted text that nobody can read without your key.</span><code aria-hidden="true">eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0.iFIbkmJSDjDq6PiQ5F_V-d_12kpxHcSnA6AfVM6DwkaOh8W9Pu_07A.cz6jpV1sXAxnTWSNR_sQrg.alUrqnI5qZKxoBtJeAXr0zjbIzw_GASSTKJxJC_5hj8-XAehJDEVYgg8uZ4wALU4K4Cs_YVXRo4tttxdd35Sbc6ewyNeILfe4BoKoCntTMRWZYcSgKyaHXiGy6gECknUnmY9aFldrfAPO9yZqqrz6w.7YZieZwqhQKDnuNloxeU9w</code></dd>
+    </dl>
   </div>
 </section>
 
-<section class="band band-privacy" aria-labelledby="privacy-heading">
-  <div class="container split halves">
-    <div class="split-copy">
-      <p class="eyebrow">Privacy</p>
-      <h2 id="privacy-heading">We cannot read your transactions</h2>
-      <p>Amounts, names, and notes are encrypted on your device before they reach the server. Only you have the key. The app keeps a readable copy on your device, so keep your phone locked.</p>
-      <a class="section-link" href="/privacy/">How the encryption works</a>
-    </div>
-    <div class="split-copy">
-      <p class="eyebrow">Open source</p>
-      <h2>You can host it yourself</h2>
+<section class="band founder-band" aria-labelledby="founder-heading">
+  <div class="container aside-layout founder">
+    <h2 id="founder-heading" class="visually-hidden">From the founder</h2>
+    <img src="/images/avatar/sebastienbarbier_profile_256.jpg" width="256" height="256" alt="" loading="lazy">
+    <blockquote>
+      <p>“I started this in 2011 to track expenses on a 723€ salary. It is still the tool I open every day.”</p>
+      <footer>Sébastien Barbier, founder. <a href="/about-us/">About the project</a></footer>
+    </blockquote>
+  </div>
+</section>
+
+<section class="band band-ruled" aria-labelledby="source-heading">
+  <div class="container aside-layout ruled">
+    <h2 id="source-heading">Open source</h2>
+    <div>
       <p>The code of the app and the server is public, under the MIT licence. Our servers are in France. If you prefer yours, you can run everything with Docker.</p>
       <a class="section-link" href="/self-host/">How to host Seven23</a>
     </div>
   </div>
 </section>
 
-<section class="band band-plain" aria-labelledby="founder-heading">
-  <div class="container">
-    <p class="eyebrow" style="--accent-ink: var(--ink-changes)">Since 2011</p>
-    <h2 id="founder-heading" class="visually-hidden">From the founder</h2>
-    <div class="quote-block">
-      <img src="/images/avatar/sebastienbarbier_profile_256.jpg" width="256" height="256" alt="Sébastien Barbier">
-      <blockquote>
-        <p>I started this in 2011 to track expenses on a 723€ salary. It is still the tool I open every day.</p>
-        <footer><strong>Sébastien Barbier</strong>, founder. <a href="/about-us/">About the project</a></footer>
-      </blockquote>
-    </div>
-  </div>
-</section>
-
-{% set latestPost = collections.posts | reverse | first %}
-{% if latestPost %}
-<section class="band band-plain" aria-labelledby="home-blog-heading">
-  <div class="container home-blog">
-    <p class="eyebrow" id="home-blog-heading" style="--accent-ink: var(--ink-report)">From the blog</p>
-    <article>
-      <time datetime="{{ latestPost.date | htmlDate }}">{{ latestPost.date | readableDate }}</time>
-      <h2><a href="{{ latestPost.url }}">{{ latestPost.data.title }}</a></h2>
-      {% if latestPost.data.description %}
-      <p class="lede">{{ latestPost.data.description }}</p>
-      {% endif %}
-      <a class="section-link" href="{{ latestPost.url }}">Read the post</a>
-    </article>
-  </div>
-</section>
-{% endif %}
-
-<section class="band band-plain" aria-labelledby="faq-heading">
-  <div class="container aside-layout">
-    <h2 id="faq-heading">Frequently asked questions</h2>
+<section class="band band-ruled" aria-labelledby="faq-heading">
+  <div class="container aside-layout ruled">
+    <h2 id="faq-heading">Questions</h2>
     <div class="faq">
       {% for item in faq %}
       <details>
@@ -207,10 +167,12 @@ description: Seven23 is a free, open source budget app where you type in every t
   </div>
 </section>
 
-<section class="band band-close" aria-labelledby="cta-heading">
-  <div class="container cta-panel">
-    <h2 id="cta-heading">Start with what you spent today</h2>
-    <p class="lede">You do not need an account. Sign in later if you want a backup, or your budget on another device.</p>
-    <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
+<section class="band band-ruled band-last" aria-labelledby="start-heading">
+  <div class="container aside-layout ruled">
+    <h2 id="start-heading">Start today</h2>
+    <div>
+      <p>Seven23 is free, including sync between your devices. You can start without an account.</p>
+      <p class="start-links"><a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a> <a class="section-link" href="{{ site.appRepo }}">Star on GitHub</a></p>
+    </div>
   </div>
 </section>

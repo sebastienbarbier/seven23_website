@@ -1319,21 +1319,55 @@ body.nav-open {
   display: none;
 }
 
+/* A plus made of two bars. The vertical one closes to leave a minus. */
 .faq summary::after {
-  content: "+";
+  content: "";
   flex: none;
-  color: var(--page-ink);
-  font-weight: 500;
+  width: 12px;
+  height: 1lh;
+  background:
+    linear-gradient(var(--page-ink) 0 0) center / 12px 2px no-repeat,
+    linear-gradient(var(--page-ink) 0 0) center / 2px 12px no-repeat;
 }
 
 .faq details[open] summary::after {
-  content: "\2212";
+  background-size: 12px 2px, 2px 0;
 }
 
 .faq .answer {
-  padding: 0 0 var(--space-2);
+  min-height: 0;
   color: var(--muted);
   max-width: 68ch;
+}
+
+/* The space below is part of the content, so the answer can close to nothing. */
+.faq .answer::after {
+  content: "";
+  display: block;
+  height: var(--space-2);
+}
+
+/* Browsers without ::details-content open and close the answer at once. */
+@media (prefers-reduced-motion: no-preference) {
+  .faq details::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.28s cubic-bezier(0.22, 0.7, 0.24, 1),
+      opacity 0.2s ease,
+      content-visibility 0.28s allow-discrete;
+  }
+
+  .faq details[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq summary::after {
+    transition: background-size 0.28s ease;
+  }
 }
 
 .page-hero {

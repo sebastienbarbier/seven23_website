@@ -113,89 +113,63 @@ description: Seven23 is a free, open source budget app where you type in every t
   </div>
 </section>
 
-<section class="band band-plain" aria-labelledby="also-heading">
-  <div class="container">
-    <h2 id="also-heading">Also in the app</h2>
-    <div class="card-grid cols-3">
-      <article class="color-card" style="--accent: var(--c-search); --accent-ink: var(--ink-search)">
-        <h3>Search</h3>
-        <p>Find a transaction by its name.</p>
-      </article>
-      <article class="color-card" style="--accent: var(--c-convertor); --accent-ink: var(--ink-convertor)">
-        <h3>Convertor</h3>
-        <p>Convert an amount with your own rates.</p>
-      </article>
-      <article class="color-card" style="--accent: var(--c-nomads); --accent-ink: var(--ink-nomads)">
-        <h3>Nomads</h3>
-        <p>See your trips, if you use Nomad List.</p>
-      </article>
-      <article class="color-card" style="--accent: var(--c-settings); --accent-ink: var(--ink-settings)">
-        <h3>Accounts</h3>
-        <p>Keep several budgets, and import or export them as JSON.</p>
-      </article>
-      <article class="color-card" style="--accent: var(--c-dashboard); --accent-ink: var(--ink-dashboard)">
-        <h3>Themes</h3>
-        <p>Use the light or the dark theme.</p>
-      </article>
-      <article class="color-card" style="--accent: var(--c-report); --accent-ink: var(--ink-report)">
-        <h3>Your server</h3>
-        <p>Use our server, or run your own.</p>
-      </article>
+<section class="band" aria-labelledby="privacy-heading">
+  <div class="container aside-layout">
+    <div class="aside-copy">
+      <h2 id="privacy-heading">We cannot read your transactions</h2>
+      <p>Amounts, names, and notes are encrypted on your device before they reach the server. Only you have the key. The app keeps a readable copy on your device, so keep your phone locked.</p>
+      <a class="section-link" href="/privacy/">What the server can see</a>
     </div>
+    {# A real transaction, encrypted like the app does, with a key that was thrown away. #}
+    <dl class="sealed">
+      <dt>In your app</dt>
+      <dd class="sealed-open"><span>Groceries</span> <span>42.80 CHF</span> <small>24 December 2026</small></dd>
+      <dt>The same transaction on our server</dt>
+      <dd><span class="visually-hidden">Encrypted text that nobody can read without your key.</span><code aria-hidden="true">eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMTI4Q0JDLUhTMjU2In0.iFIbkmJSDjDq6PiQ5F_V-d_12kpxHcSnA6AfVM6DwkaOh8W9Pu_07A.cz6jpV1sXAxnTWSNR_sQrg.alUrqnI5qZKxoBtJeAXr0zjbIzw_GASSTKJxJC_5hj8-XAehJDEVYgg8uZ4wALU4K4Cs_YVXRo4tttxdd35Sbc6ewyNeILfe4BoKoCntTMRWZYcSgKyaHXiGy6gECknUnmY9aFldrfAPO9yZqqrz6w.7YZieZwqhQKDnuNloxeU9w</code></dd>
+    </dl>
   </div>
 </section>
 
-<section class="band band-privacy" aria-labelledby="privacy-heading">
-  <div class="container split halves">
-    <div class="split-copy">
-      <p class="eyebrow">Privacy</p>
-      <h2 id="privacy-heading">We cannot read your transactions</h2>
-      <p>Amounts, names, and notes are encrypted on your device before they reach the server. Only you have the key. The app keeps a readable copy on your device, so keep your phone locked.</p>
-      <a class="section-link" href="/privacy/">How the encryption works</a>
-    </div>
-    <div class="split-copy">
-      <p class="eyebrow">Open source</p>
-      <h2>You can host it yourself</h2>
+<section class="band founder-band" aria-labelledby="founder-heading">
+  <div class="container aside-layout founder">
+    <h2 id="founder-heading" class="visually-hidden">From the founder</h2>
+    <img src="/images/avatar/sebastienbarbier_profile_256.jpg" width="256" height="256" alt="" loading="lazy">
+    <blockquote>
+      <p>“I started this in 2011 to track expenses on a 723€ salary. It is still the tool I open every day.”</p>
+      <footer>Sébastien Barbier, founder. <a href="/about-us/">About the project</a></footer>
+    </blockquote>
+  </div>
+</section>
+
+<section class="band band-ruled" aria-labelledby="source-heading">
+  <div class="container aside-layout ruled">
+    <h2 id="source-heading">Open source</h2>
+    <div>
       <p>The code of the app and the server is public, under the MIT licence. Our servers are in France. If you prefer yours, you can run everything with Docker.</p>
       <a class="section-link" href="/self-host/">How to host Seven23</a>
     </div>
   </div>
 </section>
 
-<section class="band band-plain" aria-labelledby="founder-heading">
-  <div class="container">
-    <p class="eyebrow" style="--accent-ink: var(--ink-changes)">Since 2011</p>
-    <h2 id="founder-heading" class="visually-hidden">From the founder</h2>
-    <div class="quote-block">
-      <img src="/images/avatar/sebastienbarbier_profile_256.jpg" width="256" height="256" alt="Sébastien Barbier">
-      <blockquote>
-        <p>I started this in 2011 to track expenses on a 723€ salary. It is still the tool I open every day.</p>
-        <footer><strong>Sébastien Barbier</strong>, founder. <a href="/about-us/">About the project</a></footer>
-      </blockquote>
+<section class="band band-ruled" aria-labelledby="news-heading">
+  <div class="container aside-layout ruled">
+    <h2 id="news-heading">News</h2>
+    <div class="news">
+      {% for post in (collections.posts | reverse).slice(0, 2) %}
+      <article>
+        <time datetime="{{ post.date | htmlDate }}">{{ post.date | readableDate }}</time>
+        <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+        {% if loop.first and post.data.description %}<p>{{ post.data.description }}</p>{% endif %}
+      </article>
+      {% endfor %}
+      <a class="section-link" href="/blog/">All posts</a>
     </div>
   </div>
 </section>
 
-{% set latestPost = collections.posts | reverse | first %}
-{% if latestPost %}
-<section class="band band-plain" aria-labelledby="home-blog-heading">
-  <div class="container home-blog">
-    <p class="eyebrow" id="home-blog-heading" style="--accent-ink: var(--ink-report)">From the blog</p>
-    <article>
-      <time datetime="{{ latestPost.date | htmlDate }}">{{ latestPost.date | readableDate }}</time>
-      <h2><a href="{{ latestPost.url }}">{{ latestPost.data.title }}</a></h2>
-      {% if latestPost.data.description %}
-      <p class="lede">{{ latestPost.data.description }}</p>
-      {% endif %}
-      <a class="section-link" href="{{ latestPost.url }}">Read the post</a>
-    </article>
-  </div>
-</section>
-{% endif %}
-
-<section class="band band-plain" aria-labelledby="faq-heading">
-  <div class="container aside-layout">
-    <h2 id="faq-heading">Frequently asked questions</h2>
+<section class="band band-ruled" aria-labelledby="faq-heading">
+  <div class="container aside-layout ruled">
+    <h2 id="faq-heading">Questions</h2>
     <div class="faq">
       {% for item in faq %}
       <details>

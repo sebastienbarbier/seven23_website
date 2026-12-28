@@ -80,9 +80,6 @@
   --c-convertor: #795548;
   --ink-convertor: #5d4037;
   --fill-convertor: #5d4037;
-  --c-nomads: #ff4742;
-  --ink-nomads: #b71c1c;
-  --fill-nomads: #c62828;
 
   --page: var(--c-dashboard);
   --page-ink: var(--ink-dashboard);
@@ -164,7 +161,6 @@
   --ink-search: #f48fb1;
   --c-convertor: #8d6e63;
   --ink-convertor: #bcaaa4;
-  --ink-nomads: #ff8a80;
 }
 
 @media (min-width: 600px) {

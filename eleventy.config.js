@@ -172,7 +172,6 @@ function buildJsonLd(ctx) {
         "Multiple accounts",
         "Free sync between devices",
         "JSON import and export",
-        "Optional Nomad List view",
         "End-to-end encryption",
         "Sign-in with an email link or GitHub",
         "Unlock with a passkey, passphrase, or QR code",

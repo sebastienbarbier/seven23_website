@@ -53,6 +53,7 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 ### 🗑 Removed
 
+- The Nomads section of the product page and its question on the home page, until they are updated.
 - The blog, its posts, and its RSS feed. Their addresses lead to the home page, or to the upgrade page for the 3.0 announcement.
 
 ## [2.4.0] - 2026-12-27

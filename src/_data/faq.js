@@ -48,10 +48,6 @@ export default [
     a: "Yes, you can choose it in the settings.",
   },
   {
-    q: "What is Nomads?",
-    a: "Nomads is a section that shows your trips, cities, and countries from Nomad List. It stays hidden until you connect your account.",
-  },
-  {
     q: "Can I help?",
     a: "Yes, please. You can report a bug, fix a typo, or send code on <a href=\"https://github.com/sebastienbarbier/seven23\">GitHub</a>.",
   },

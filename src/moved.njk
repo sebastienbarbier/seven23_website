@@ -1,14 +1,15 @@
 ---js
 {
-  // Old addresses that people and search engines may still open.
+  // Old addresses that people and search engines may still open. The pages have no
+  // "noindex", so that search engines follow the move to the new address.
   moved: [
     { from: "pricing/", to: "/self-host/" },
     { from: "blog/", to: "/" },
     { from: "blog/22-06-13-release-1-0-0/", to: "/" },
     { from: "blog/22-12-14-releasing-better-UX-for-new-users/", to: "/" },
-    { from: "blog/23-04-25-improving-self-hosting/", to: "/" },
+    { from: "blog/23-04-25-improving-self-hosting/", to: "/self-host/" },
     { from: "blog/23-07-06-preparing-v-2-with-v1-2/", to: "/" },
-    { from: "blog/23-09-08-using-docker/", to: "/" },
+    { from: "blog/23-09-08-using-docker/", to: "/self-host/" },
     { from: "blog/26-08-23-a-new-website/", to: "/" },
     { from: "blog/26-12-27-seven23-3-0/", to: "/upgrade/" },
   ],
@@ -16,7 +17,6 @@
   permalink: "/{{ item.from }}index.html",
   layout: false,
   eleventyExcludeFromCollections: true,
-  robots: "noindex",
 }
 ---
 <!DOCTYPE html>
@@ -24,7 +24,6 @@
 <head>
   <meta charset="utf-8">
   <title>This page has moved | Seven23</title>
-  <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="{{ site.url }}{{ item.to }}">
   <meta http-equiv="refresh" content="0; url={{ item.to }}">

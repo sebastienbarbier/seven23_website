@@ -1,5 +1,5 @@
 export default {
-  title: "Seven23, a budget app you fill in yourself",
+  title: "Seven23: a free, open source budget app you fill in yourself",
   description:
     "Seven23 is a free, open source budget app where you type in every transaction yourself. Your data is encrypted on your device, and you can host the server yourself.",
   shelluiIdentityUrl: "https://id.shellui.com",
@@ -7,11 +7,12 @@ export default {
   shelluiIdentityRepo: "https://github.com/shellui/identity-service",
   url: "https://seven23.io",
   appUrl: "https://app.seven23.io",
-  ogImage: "/images/screenshots/hero-dashboard-ipad.png",
+  ogImage: "/images/og/home.jpg",
   ogImageAlt:
-    "Seven23 dashboard on iPad: monthly totals, an income and expense chart, pending payments, and a spending calendar",
-  ogImageWidth: 2732,
-  ogImageHeight: 2048,
+    "Seven23, a budget app you fill in yourself, on a tablet and a phone",
+  screenshot: "/images/screenshots/hero-dashboard-ipad.png",
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
   locale: "en_GB",
   logo: "/images/svg/seven23_round.svg",
   author: {

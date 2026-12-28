@@ -1,4 +1,6 @@
 import { createRequire } from "node:module";
+import { writeAvatars } from "./lib/avatars.js";
+import { addPlaceholders } from "./lib/placeholders.js";
 
 const require = createRequire(import.meta.url);
 const { renderSvg } = require("./src/js/gradient.cjs");
@@ -19,6 +21,8 @@ export default function (eleventyConfig) {
     });
     return `<div class="grad grad-${mode}" data-grad="${mode}" data-seed="${Number(seed) || 1}" data-colors="${list.join(",")}" aria-hidden="true">${svg}</div>`;
   });
+  eleventyConfig.addTransform("placeholders", addPlaceholders);
+  eleventyConfig.on("eleventy.after", writeAvatars);
   eleventyConfig.addPassthroughCopy({ public: "/" });
   eleventyConfig.addPassthroughCopy("src/css");
   eleventyConfig.addPassthroughCopy("src/js");

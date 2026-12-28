@@ -9,6 +9,7 @@
       {% for item in nav %}
       <a href="{{ item.href }}" {% if page.url == item.href or (item.match and item.match in page.url) %}aria-current="page"{% endif %}>{{ item.label }}</a>
       {% endfor %}
+      <a class="nav-star" href="{{ site.appRepo }}" aria-label="Star Seven23 on GitHub{% if github.stars %}, {{ github.stars }} stars{% endif %}">{% include "partials/star.njk" %}<span>{{ github.stars or "GitHub" }}</span></a>
       <a class="btn btn-contained" href="{{ site.appUrl }}">Open app</a>
     </nav>
 
@@ -30,5 +31,6 @@
       {% endfor %}
     </nav>
     <a class="btn btn-contained nav-sheet-cta" href="{{ site.appUrl }}">Open app</a>
+    <a class="btn btn-outlined nav-sheet-cta" href="{{ site.appRepo }}">{% include "partials/star.njk" %} Star on GitHub{% if github.stars %} ({{ github.stars }}){% endif %}</a>
   </div>
 </div>

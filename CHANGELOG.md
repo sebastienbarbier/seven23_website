@@ -31,6 +31,11 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 - The site says the app is free, including sync, and invites people to start using it instead of trying it. Search engines get the same information.
 - Text next to a screenshot has more space around it, on the home and product pages.
 - The home page ends with one simple layout: what the server really receives, a word from the founder, open source, news, and questions. The boxes with colored borders are gone, there and on the product page.
+- The footer closes every page with an invitation to start, on the same gradient as the top of the home page.
+- The gradient covers its whole frame in clear colors, with a soft light only behind the text.
+- The menu shows the number of stars on GitHub.
+- On a phone, the menu has a cross to close it.
+- On small and short windows, the pictures at the top of the home page no longer cover the text.
 - Text and screenshots appear softly while scrolling. Articles and legal pages stay still, and nothing moves for people who ask their device to reduce motion.
 
 ### 📚 Documentation

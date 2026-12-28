@@ -25,9 +25,10 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 ### 🛠 Improvements
 
-- The home gradient starts right under the menu bar, with an even white edge around it.
-- The menu bar is plain white and keeps the same height on every page, with no shadow while scrolling.
+- The home gradient starts right under the menu bar, with an even white edge around it and rounder corners.
+- The menu bar is plain white and keeps the same height on every page, with no shadow while scrolling. It uses the full width of the home gradient.
 - Titles use the same bolder style and sizes as sebastienbarbier.com on every page.
+- The site says the app is free, including sync, and invites people to start using it instead of trying it. Search engines get the same information.
 - Text next to a screenshot has more space around it, on the home and product pages.
 
 ## [2.4.0] - 2026-12-27

@@ -182,6 +182,8 @@ function buildJsonLd(ctx) {
       screenshot: image,
       inLanguage: "en",
       license: "https://opensource.org/license/mit",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
       codeRepository: site.appRepo,
       featureList: [
         "Manual transactions",
@@ -193,6 +195,7 @@ function buildJsonLd(ctx) {
         "Search",
         "Recurrent transactions",
         "Multiple accounts",
+        "Free sync between devices",
         "JSON import and export",
         "Optional Nomad List view",
         "End-to-end encryption",

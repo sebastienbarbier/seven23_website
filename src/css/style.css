@@ -107,9 +107,10 @@
   --grid-max: 1120px;
   --page-pad: var(--space-3);
   --gutter: var(--space-2);
-  --header-h: var(--space-8);
-  /* White edge around the home gradient. */
-  --hero-mat: var(--space-1);
+  --header-h: calc(var(--space-8) + var(--space-1));
+  /* White edge around the home gradient, and how far inside it the menu bar starts. */
+  --hero-mat: var(--space-2);
+  --header-inset: var(--space-1);
   /* Vertical rhythm, one value per job: half the gap between home sections, the gap
      between blocks, the gap under a page title, and the gap above the footer. */
   --section-y: var(--space-5);
@@ -154,8 +155,9 @@
 @media (min-width: 960px) {
   :root {
     --page-pad: var(--space-4);
-    --hero-mat: var(--space-2);
-    --header-h: calc(var(--space-8) + var(--space-1));
+    --hero-mat: var(--space-4);
+    --header-inset: var(--space-2);
+    --header-h: var(--space-10);
     --gutter: var(--space-3);
     --section-y: var(--space-8);
     --block-y: var(--space-12);
@@ -271,10 +273,9 @@ a:hover {
   color: var(--paper);
 }
 
-/* Shell width shared by the header, hero frame, sections, and footer. */
+/* Shell width shared by the sections and footer. */
 .container,
 .container-wide,
-.header-inner,
 .shell {
   width: min(100% - (var(--page-pad) * 2), var(--grid-max));
   margin-inline: auto;
@@ -404,12 +405,17 @@ a:hover {
   z-index: 40;
   height: var(--header-h);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
+  padding-bottom: var(--header-inset);
   /* Plain white at rest and while scrolling: no shadow, line, or size change. */
   background: var(--white);
 }
 
+/* Full width, set slightly inside the edges of the home gradient and its round corners. */
 .header-inner {
+  width: 100%;
+  padding-left: calc(max(var(--hero-mat), env(safe-area-inset-left)) + var(--header-inset));
+  padding-right: calc(max(var(--hero-mat), env(safe-area-inset-right)) + var(--header-inset));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -459,6 +465,8 @@ a:hover {
 }
 
 .nav-toggle {
+  /* Lines the 18px icon up with the edge, and keeps the 48px tap area. */
+  margin-right: -15px;
   width: var(--space-6);
   height: var(--space-6);
   border: 0;
@@ -615,7 +623,7 @@ body.nav-open {
   width: 100%;
   min-height: 0;
   overflow: hidden;
-  border-radius: var(--space-1);
+  border-radius: var(--space-2);
   background: #ffffff;
   box-shadow: 0 0 0 1px rgba(28, 27, 25, 0.08);
 }
@@ -631,7 +639,7 @@ body.nav-open {
   column-gap: var(--gutter);
   row-gap: var(--space-3);
   align-items: center;
-  padding: var(--space-3) calc(var(--page-pad) - var(--hero-mat));
+  padding: var(--space-3) var(--space-2);
 }
 
 .hero-copy,
@@ -855,13 +863,14 @@ body.nav-open {
   .hero {
     height: 100dvh;
     max-height: 100dvh;
+    padding-top: calc(var(--header-h) + var(--space-1));
   }
 
   .hero-layout {
     grid-template-rows: 1fr;
     align-items: center;
-    width: min(calc(100vw - (var(--page-pad) * 2)), var(--grid-max));
-    margin-left: calc(max(var(--page-pad), (100vw - var(--grid-max)) / 2) - var(--hero-mat));
+    width: min(100% - (var(--space-4) * 2), var(--grid-max));
+    margin-inline: auto;
     padding: var(--space-2) 0;
   }
 

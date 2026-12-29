@@ -4,6 +4,13 @@
 
 Static marketing site for [Seven23](https://seven23.io), built with [Eleventy](https://www.11ty.dev/).
 
+<a href="https://seven23.io/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/home-dark.webp">
+    <img alt="Home page of seven23.io, with the app on a tablet and a phone" src="assets/readme/home-light.webp">
+  </picture>
+</a>
+
 ## Installation
 
 ```bash
